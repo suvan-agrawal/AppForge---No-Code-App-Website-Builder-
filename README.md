@@ -14,6 +14,13 @@ Drag-and-drop builder that lets non-programmers create small websites and data-d
 3. **Bindings.** A component (list, chart, table) is bound to a collection.
 4. **Publish.** A renderer turns the saved JSON into a live site at `/site/{slug}`.
 
+## Run locally
+```powershell
+cd backend;  .\mvnw.cmd spring-boot:run    # http://localhost:8081/api/health
+cd frontend; npm install; npx ng serve     # http://localhost:4200
+```
+The backend uses port 8081 (change `server.port` in `application.properties` and `frontend/proxy.conf.json` together).
+
 ## Roadmap (one commit/PR per step)
 1. Project skeleton and docs
 2. Spring Boot backend skeleton + health endpoint
