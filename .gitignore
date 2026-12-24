@@ -1,0 +1,23 @@
+# IDE
+.idea/
+.junie/
+*.iml
+.vscode/
+
+# Backend
+backend/target/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# Env / secrets
+.env
+*.env.local
+application-local.properties
+
+# OS
+.DS_Store
+Thumbs.db

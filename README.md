@@ -1,0 +1,28 @@
+# AppForge - No-Code App & Website Builder
+
+Drag-and-drop builder that lets non-programmers create small websites and data-driven apps
+(portfolio, to-do, health tracker, stock dashboard, cafe manager) and publish them at a live URL.
+
+## Stack
+- **Frontend:** Angular (builder UI: palette, canvas, properties panel)
+- **Backend:** Spring Boot (REST API, auth, projects, publishing)
+- **Database:** PostgreSQL (`jsonb` for page trees, relational tables for users/projects)
+
+## Core ideas
+1. **A page is JSON.** The canvas is a tree: `{ "type": "navbar", "props": {...}, "children": [...] }`.
+2. **Data collections.** Users define collections (Tasks, Orders...) and the backend stores their records.
+3. **Bindings.** A component (list, chart, table) is bound to a collection.
+4. **Publish.** A renderer turns the saved JSON into a live site at `/site/{slug}`.
+
+## Roadmap (one commit/PR per step)
+1. Project skeleton and docs
+2. Spring Boot backend skeleton + health endpoint
+3. Angular frontend skeleton
+4. Auth (register/login, JWT)
+5. Projects and pages API (JSON in Postgres)
+6. Builder canvas with drag-and-drop (5 core components)
+7. Save/load pages
+8. Data collections and bindings
+9. Publish and render
+10. Templates (portfolio, to-do, health tracker, stock dashboard, cafe manager)
+11. Site analyzer (tips to keep the site good)
