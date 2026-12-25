@@ -21,6 +21,16 @@ cd frontend; npm install; npx ng serve     # http://localhost:4200
 ```
 The backend uses port 8081 (change `server.port` in `application.properties` and `frontend/proxy.conf.json` together).
 
+## API (so far)
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| GET | `/api/health` | public | liveness check |
+| POST | `/api/auth/register` | public | create account, returns JWT |
+| POST | `/api/auth/login` | public | returns JWT |
+| GET | `/api/auth/me` | `Authorization: Bearer <token>` | current user |
+
+Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local dev only.
+
 ## Roadmap (one commit/PR per step)
 1. Project skeleton and docs
 2. Spring Boot backend skeleton + health endpoint
