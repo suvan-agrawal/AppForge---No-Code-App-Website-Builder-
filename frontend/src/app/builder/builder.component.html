@@ -16,6 +16,7 @@
   <button type="button" (click)="store.redo()" [disabled]="!store.canRedo()" title="Redo (Ctrl+Y)">↷ Redo</button>
 
   <span class="sep"></span>
+  <button type="button" (click)="showData.set(true)" title="Manage your data collections">🗄 Data</button>
   <div class="devices" role="group" aria-label="Preview width">
     @for (d of devices; track d) {
       <button type="button" [class.active]="store.device() === d" (click)="store.device.set(d)">{{ d }}</button>
@@ -38,6 +39,14 @@
     Save
   </button>
 </header>
+
+@if (showData()) {
+  <app-data-manager (closed)="showData.set(false)" />
+}
+
+@if (store.preview()) {
+  <div class="banner info">Preview uses your real data: forms add records and lists can be ticked or deleted.</div>
+}
 
 @if (error() || store.notice()) {
   <div class="banner" role="alert">{{ error() || store.notice() }}</div>

@@ -1,5 +1,9 @@
-/** 'link' = pick a page or type a URL; 'links' = multi-line list of "Label | url" with a page picker. */
-export type FieldKind = 'text' | 'textarea' | 'number' | 'color' | 'select' | 'link' | 'links';
+/**
+ * 'link' = pick a page or type a URL; 'links' = multi-line list of "Label | url" with a page picker;
+ * 'collection' = pick one of the project's data collections; 'field' = pick a field of the collection
+ * chosen in the prop named by `fieldOf`.
+ */
+export type FieldKind = 'text' | 'textarea' | 'number' | 'color' | 'select' | 'link' | 'links' | 'collection' | 'field';
 
 export interface FieldDef {
   key: string;
@@ -9,6 +13,10 @@ export interface FieldDef {
   min?: number;
   max?: number;
   hint?: string;
+  /** For kind 'field': the key of the 'collection' prop whose fields are offered. */
+  fieldOf?: string;
+  /** For kind 'field': only offer fields of this type. */
+  fieldType?: 'text' | 'number' | 'boolean' | 'date';
 }
 
 export interface ComponentDef {
@@ -92,6 +100,73 @@ export const COMPONENTS: ComponentDef[] = [
       { key: 'padding', label: 'Padding (px)', kind: 'number', min: 0, max: 200 },
       { key: 'direction', label: 'Layout', kind: 'select', options: ['column', 'row'] },
       { key: 'gap', label: 'Gap (px)', kind: 'number', min: 0, max: 100 },
+    ],
+  },
+  {
+    type: 'list',
+    label: 'List',
+    icon: '📋',
+    container: false,
+    defaults: () => ({ title: 'My list', collection: '', titleField: '', subtitleField: '', checkField: '', allowDelete: 'yes' }),
+    fields: [
+      { key: 'title', label: 'Heading', kind: 'text' },
+      { key: 'collection', label: 'Collection', kind: 'collection' },
+      { key: 'titleField', label: 'Main text field', kind: 'field', fieldOf: 'collection' },
+      { key: 'subtitleField', label: 'Small text field', kind: 'field', fieldOf: 'collection' },
+      { key: 'checkField', label: 'Checkbox field', kind: 'field', fieldOf: 'collection', fieldType: 'boolean', hint: 'A yes/no field, e.g. done' },
+      { key: 'allowDelete', label: 'Delete button', kind: 'select', options: ['yes', 'no'] },
+    ],
+  },
+  {
+    type: 'form',
+    label: 'Form',
+    icon: '📝',
+    container: false,
+    defaults: () => ({ title: 'Add an item', collection: '', buttonLabel: 'Add' }),
+    fields: [
+      { key: 'title', label: 'Heading', kind: 'text' },
+      { key: 'collection', label: 'Collection', kind: 'collection', hint: 'One input per field is created automatically' },
+      { key: 'buttonLabel', label: 'Button label', kind: 'text' },
+    ],
+  },
+  {
+    type: 'table',
+    label: 'Table',
+    icon: '🗂️',
+    container: false,
+    defaults: () => ({ title: 'My table', collection: '', columns: '' }),
+    fields: [
+      { key: 'title', label: 'Heading', kind: 'text' },
+      { key: 'collection', label: 'Collection', kind: 'collection' },
+      { key: 'columns', label: 'Columns', kind: 'text', hint: 'Comma-separated field names; empty = all fields' },
+    ],
+  },
+  {
+    type: 'chart',
+    label: 'Chart',
+    icon: '📊',
+    container: false,
+    defaults: () => ({ title: 'My chart', collection: '', kind: 'bar', labelField: '', valueField: '', color: '#2563eb' }),
+    fields: [
+      { key: 'title', label: 'Heading', kind: 'text' },
+      { key: 'collection', label: 'Collection', kind: 'collection' },
+      { key: 'kind', label: 'Chart type', kind: 'select', options: ['bar', 'line'] },
+      { key: 'labelField', label: 'Label field (x axis)', kind: 'field', fieldOf: 'collection' },
+      { key: 'valueField', label: 'Value field (y axis)', kind: 'field', fieldOf: 'collection', fieldType: 'number', hint: 'Empty = count the rows per label' },
+      { key: 'color', label: 'Colour', kind: 'color' },
+    ],
+  },
+  {
+    type: 'stat',
+    label: 'Stat',
+    icon: '🔢',
+    container: false,
+    defaults: () => ({ label: 'Total', collection: '', field: '', aggregate: 'count' }),
+    fields: [
+      { key: 'label', label: 'Label', kind: 'text' },
+      { key: 'collection', label: 'Collection', kind: 'collection' },
+      { key: 'aggregate', label: 'Calculation', kind: 'select', options: ['count', 'sum', 'avg', 'min', 'max'] },
+      { key: 'field', label: 'Number field', kind: 'field', fieldOf: 'collection', fieldType: 'number', hint: 'Not needed for count' },
     ],
   },
 ];

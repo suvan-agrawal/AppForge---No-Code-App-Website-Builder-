@@ -79,6 +79,21 @@
         }
       </div>
     }
+    @case ('list') {
+      <app-data-widget [node]="node()" />
+    }
+    @case ('form') {
+      <app-data-widget [node]="node()" />
+    }
+    @case ('table') {
+      <app-data-widget [node]="node()" />
+    }
+    @case ('chart') {
+      <app-data-widget [node]="node()" />
+    }
+    @case ('stat') {
+      <app-data-widget [node]="node()" />
+    }
     @default {
       <div class="unknown">Unknown component: {{ node().type }}</div>
     }

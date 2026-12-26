@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { ComponentNode, PageDetail, PageSummary, Project } from './models';
+import { Collection, CollectionField, ComponentNode, DataRecord, PageDetail, PageSummary, Project } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -50,5 +50,39 @@ export class ApiService {
 
   deletePage(projectId: number, pageId: number): Observable<void> {
     return this.http.delete<void>(`/api/projects/${projectId}/pages/${pageId}`);
+  }
+
+  // ----- data collections -----
+
+  listCollections(projectId: number): Observable<Collection[]> {
+    return this.http.get<Collection[]>(`/api/projects/${projectId}/collections`);
+  }
+
+  createCollection(projectId: number, name: string, fields: CollectionField[]): Observable<Collection> {
+    return this.http.post<Collection>(`/api/projects/${projectId}/collections`, { name, fields });
+  }
+
+  updateCollection(projectId: number, id: number, name: string, fields: CollectionField[]): Observable<Collection> {
+    return this.http.put<Collection>(`/api/projects/${projectId}/collections/${id}`, { name, fields });
+  }
+
+  deleteCollection(projectId: number, id: number): Observable<void> {
+    return this.http.delete<void>(`/api/projects/${projectId}/collections/${id}`);
+  }
+
+  listRecords(projectId: number, collectionId: number): Observable<DataRecord[]> {
+    return this.http.get<DataRecord[]>(`/api/projects/${projectId}/collections/${collectionId}/records`);
+  }
+
+  createRecord(projectId: number, collectionId: number, data: Record<string, unknown>): Observable<DataRecord> {
+    return this.http.post<DataRecord>(`/api/projects/${projectId}/collections/${collectionId}/records`, { data });
+  }
+
+  updateRecord(projectId: number, collectionId: number, id: number, data: Record<string, unknown>): Observable<DataRecord> {
+    return this.http.put<DataRecord>(`/api/projects/${projectId}/collections/${collectionId}/records/${id}`, { data });
+  }
+
+  deleteRecord(projectId: number, collectionId: number, id: number): Observable<void> {
+    return this.http.delete<void>(`/api/projects/${projectId}/collections/${collectionId}/records/${id}`);
   }
 }

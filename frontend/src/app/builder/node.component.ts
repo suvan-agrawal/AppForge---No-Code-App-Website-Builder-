@@ -3,6 +3,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { ComponentNode } from '../core/models';
 import { BuilderStore, DropTarget } from './builder.store';
 import { getDef, parseLinks, resolveHref } from './component-registry';
+import { DataWidgetComponent } from './data-widget.component';
 
 /**
  * Renders one node of the component tree and, for containers, renders its children by
@@ -11,6 +12,7 @@ import { getDef, parseLinks, resolveHref } from './component-registry';
 @Component({
   selector: 'app-node',
   standalone: true,
+  imports: [DataWidgetComponent],
   templateUrl: './node.component.html',
   styleUrl: './node.component.scss',
 })

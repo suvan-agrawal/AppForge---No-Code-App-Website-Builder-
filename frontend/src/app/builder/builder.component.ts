@@ -6,6 +6,8 @@ import { ApiService } from '../core/api.service';
 import { errorMessage } from '../core/errors';
 import { Project } from '../core/models';
 import { BuilderStore, DeviceWidth } from './builder.store';
+import { DataManagerComponent } from './data-manager.component';
+import { DataStore } from './data.store';
 import { Debounce } from './debounce';
 import { NodeComponent } from './node.component';
 import { PaletteComponent } from './palette.component';
@@ -19,13 +21,15 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent],
-  providers: [BuilderStore], // one store per open builder, destroyed with it
+  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent],
+  providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',
 })
 export class BuilderComponent implements OnInit, OnDestroy {
   readonly store = inject(BuilderStore);
+  readonly data = inject(DataStore);
+  readonly showData = signal(false);
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -48,6 +52,7 @@ export class BuilderComponent implements OnInit, OnDestroy {
       void this.router.navigate(['/projects']);
       return;
     }
+    this.data.init(this.projectId);
     forkJoin({ project: this.api.getProject(this.projectId), pages: this.api.listPages(this.projectId) }).subscribe({
       next: ({ project, pages }) => {
         this.project.set(project);

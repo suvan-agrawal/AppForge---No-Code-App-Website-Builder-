@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 
 import { BuilderStore } from './builder.store';
 import { FieldDef, PAGE_LINK_PREFIX, getDef } from './component-registry';
+import { DataStore } from './data.store';
 
 @Component({
   selector: 'app-properties',
@@ -42,6 +43,22 @@ import { FieldDef, PAGE_LINK_PREFIX, getDef } from './component-registry';
               <select [value]="text(f)" (change)="setText(f, $event)">
                 @for (o of f.options ?? []; track o) {
                   <option [value]="o" [selected]="o === text(f)">{{ o }}</option>
+                }
+              </select>
+            }
+            @case ('collection') {
+              <select [value]="text(f)" (change)="setText(f, $event)">
+                <option value="" [selected]="text(f) === ''">— choose —</option>
+                @for (c of data.collections(); track c.id) {
+                  <option [value]="c.name" [selected]="c.name === text(f)">{{ c.name }}</option>
+                }
+              </select>
+            }
+            @case ('field') {
+              <select [value]="text(f)" (change)="setText(f, $event)">
+                <option value="" [selected]="text(f) === ''">— none —</option>
+                @for (name of fieldNames(f); track name) {
+                  <option [value]="name" [selected]="name === text(f)">{{ name }}</option>
                 }
               </select>
             }
@@ -88,11 +105,18 @@ import { FieldDef, PAGE_LINK_PREFIX, getDef } from './component-registry';
 })
 export class PropertiesComponent {
   readonly store = inject(BuilderStore);
+  readonly data = inject(DataStore);
   readonly node = this.store.selected;
   readonly def = computed(() => {
     const n = this.node();
     return n ? getDef(n.type) : undefined;
   });
+
+  /** Field names of the collection chosen in the prop `f.fieldOf`, filtered by type if asked. */
+  fieldNames(f: FieldDef): string[] {
+    const collection = this.data.byName(String(this.node()?.props[f.fieldOf ?? ''] ?? ''));
+    return (collection?.fields ?? []).filter((x) => !f.fieldType || x.type === f.fieldType).map((x) => x.name);
+  }
 
   text(f: FieldDef): string {
     const v = this.node()?.props[f.key];
