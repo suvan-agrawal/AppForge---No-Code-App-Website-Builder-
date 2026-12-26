@@ -83,6 +83,12 @@
   color: #991b1b;
   border-bottom: 1px solid #fecaca;
   font-size: 0.9rem;
+
+  &.info {
+    background: #eff6ff;
+    color: #1e40af;
+    border-bottom-color: #bfdbfe;
+  }
 }
 
 .workspace {

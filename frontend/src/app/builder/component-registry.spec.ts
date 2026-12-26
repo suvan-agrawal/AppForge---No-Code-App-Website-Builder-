@@ -1,4 +1,24 @@
-import { PAGE_LINK_PREFIX, parseLinks, resolveHref } from './component-registry';
+import { COMPONENTS, PAGE_LINK_PREFIX, parseLinks, resolveHref } from './component-registry';
+
+describe('component registry', () => {
+  it('has unique types and a default for every field', () => {
+    const types = COMPONENTS.map((c) => c.type);
+    expect(new Set(types).size).toBe(types.length);
+    for (const c of COMPONENTS) {
+      const defaults = c.defaults();
+      for (const f of c.fields) {
+        expect(f.key in defaults).withContext(`${c.type}.${f.key}`).toBeTrue();
+        if (f.kind === 'field') {
+          expect(c.fields.some((o) => o.key === f.fieldOf && o.kind === 'collection')).withContext(`${c.type}.${f.key} fieldOf`).toBeTrue();
+        }
+      }
+    }
+  });
+
+  it('includes the data-bound components', () => {
+    expect(COMPONENTS.map((c) => c.type)).toEqual(jasmine.arrayContaining(['list', 'form', 'table', 'chart', 'stat']));
+  });
+});
 
 describe('page links', () => {
   it('keeps normal URLs and neutralises page: links in the editor', () => {

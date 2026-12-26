@@ -46,8 +46,8 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
             <p class="hint">Letters, digits and underscores; must start with a letter.</p>
             @for (f of draftFields(); track $index; let i = $index) {
               <div class="frow">
-                <input [name]="'f' + i" [ngModel]="f.name" (ngModelChange)="setField(i, { name: $event })" maxlength="30" placeholder="field name" />
-                <select [ngModel]="f.type" (ngModelChange)="setField(i, { type: $event })" [name]="'t' + i">
+                <input [name]="'f' + i" [attr.aria-label]="'Field name ' + (i + 1)" [ngModel]="f.name" (ngModelChange)="setField(i, { name: $event })" maxlength="30" placeholder="field name" />
+                <select [ngModel]="f.type" (ngModelChange)="setField(i, { type: $event })" [name]="'t' + i" [attr.aria-label]="'Field type ' + (i + 1)">
                   @for (t of types; track t) {
                     <option [value]="t">{{ t }}</option>
                   }
@@ -90,9 +90,9 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
                     @for (f of c.fields; track f.name) {
                       <td>
                         @if (f.type === 'boolean') {
-                          <input type="checkbox" [name]="'n' + f.name" [ngModel]="newRow()[f.name] === true" (ngModelChange)="setCell(f.name, $event)" />
+                          <input type="checkbox" [attr.aria-label]="'New ' + f.name" [name]="'n' + f.name" [ngModel]="newRow()[f.name] === true" (ngModelChange)="setCell(f.name, $event)" />
                         } @else {
-                          <input [type]="type(f.type)" [name]="'n' + f.name" [ngModel]="newRow()[f.name] ?? ''" (ngModelChange)="setCell(f.name, f.type === 'number' && $event !== '' && $event !== null ? +$event : $event)" (keydown.enter)="addRecord(c)" />
+                          <input [type]="type(f.type)" [attr.aria-label]="'New ' + f.name" [name]="'n' + f.name" [ngModel]="newRow()[f.name] ?? ''" (ngModelChange)="setCell(f.name, f.type === 'number' && $event !== '' && $event !== null ? +$event : $event)" (keydown.enter)="addRecord(c)" />
                         }
                       </td>
                     }

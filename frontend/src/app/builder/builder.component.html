@@ -44,6 +44,10 @@
   <app-data-manager (closed)="showData.set(false)" />
 }
 
+@if (store.preview()) {
+  <div class="banner info">Preview uses your real data: forms add records and lists can be ticked or deleted.</div>
+}
+
 @if (error() || store.notice()) {
   <div class="banner" role="alert">{{ error() || store.notice() }}</div>
 }

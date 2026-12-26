@@ -9,6 +9,10 @@
   &.editing {
     cursor: pointer;
 
+    app-data-widget {
+      pointer-events: none; // in the editor a click selects the node instead of using the widget
+    }
+
     &:hover {
       outline: 1px dashed #60a5fa;
       outline-offset: -1px;
