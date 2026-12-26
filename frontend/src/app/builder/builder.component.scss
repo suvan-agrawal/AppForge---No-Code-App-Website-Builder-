@@ -38,6 +38,11 @@
       color: #fff;
     }
 
+    &.danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
     &.link {
       border: none;
       background: none;

@@ -1,4 +1,5 @@
-export type FieldKind = 'text' | 'textarea' | 'number' | 'color' | 'select';
+/** 'link' = pick a page or type a URL; 'links' = multi-line list of "Label | url" with a page picker. */
+export type FieldKind = 'text' | 'textarea' | 'number' | 'color' | 'select' | 'link' | 'links';
 
 export interface FieldDef {
   key: string;
@@ -35,7 +36,7 @@ export const COMPONENTS: ComponentDef[] = [
     defaults: () => ({ brand: 'My Site', links: 'Home\nAbout\nContact', background: '#1f2937', color: '#ffffff' }),
     fields: [
       { key: 'brand', label: 'Brand name', kind: 'text' },
-      { key: 'links', label: 'Links', kind: 'textarea', hint: 'One per line. Optional target: Label | /url' },
+      { key: 'links', label: 'Links', kind: 'links', hint: 'One per line: Label | url (or Label | page:path)' },
       { key: 'background', label: 'Background', kind: 'color' },
       { key: 'color', label: 'Text colour', kind: 'color' },
     ],
@@ -74,7 +75,7 @@ export const COMPONENTS: ComponentDef[] = [
     defaults: () => ({ label: 'Click me', link: '#', background: '#2563eb', color: '#ffffff', align: 'left' }),
     fields: [
       { key: 'label', label: 'Label', kind: 'text' },
-      { key: 'link', label: 'Link', kind: 'text' },
+      { key: 'link', label: 'Link', kind: 'link' },
       { key: 'background', label: 'Background', kind: 'color' },
       { key: 'color', label: 'Text colour', kind: 'color' },
       { key: 'align', label: 'Alignment', kind: 'select', options: ALIGN },
@@ -97,6 +98,16 @@ export const COMPONENTS: ComponentDef[] = [
 
 export function getDef(type: string): ComponentDef | undefined {
   return COMPONENTS.find((c) => c.type === type);
+}
+
+export const PAGE_LINK_PREFIX = 'page:';
+
+/**
+ * Links to other pages are stored as "page:<path>" so they survive renames of the site URL.
+ * The editor can't navigate, so they render as "#" here; the publish step will resolve them.
+ */
+export function resolveHref(url: string): string {
+  return url.startsWith(PAGE_LINK_PREFIX) ? '#' : url;
 }
 
 export interface NavLink {

@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 
-import { ComponentNode } from '../core/models';
+import { ComponentNode, PageSummary } from '../core/models';
 import { getDef } from './component-registry';
 import {
   ROOT_ID,
@@ -41,6 +41,8 @@ export class BuilderStore {
   readonly preview = signal(false);
   readonly device = signal<DeviceWidth>('desktop');
   readonly notice = signal<string | null>(null);
+  /** Pages of the open project; the properties panel uses them for link pickers. */
+  readonly pages = signal<PageSummary[]>([]);
 
   readonly dragging = signal<DragPayload | null>(null);
   readonly dropTarget = signal<DropTarget | null>(null);
