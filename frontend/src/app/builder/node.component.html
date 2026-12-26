@@ -1,0 +1,86 @@
+<div
+  class="node"
+  [class.editing]="editing"
+  [class.selected]="isSelected()"
+  [class.drag-source]="isDragSource()"
+  [class.drop-before]="dropBefore()"
+  [class.drop-after]="dropAfter()"
+  [class.drop-inside]="dropInside()"
+  [attr.draggable]="editing ? 'true' : null"
+  (click)="onClick($event)"
+  (dragstart)="onDragStart($event)"
+  (dragend)="onDragEnd()"
+  (dragover)="onDragOver($event)"
+  (drop)="onDrop($event)"
+>
+  @switch (node().type) {
+    @case ('navbar') {
+      <nav class="navbar" [style.background]="str('background')" [style.color]="str('color')">
+        <strong class="brand">{{ str('brand') }}</strong>
+        <ul>
+          @for (link of links(); track $index) {
+            <li>
+              <a [href]="link.url" draggable="false" [style.color]="str('color')">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
+    @case ('text') {
+      <div class="text" [style.text-align]="str('align', 'left')" [style.color]="str('color')">
+        @switch (str('tag', 'p')) {
+          @case ('h1') {
+            <h1>{{ str('value') }}</h1>
+          }
+          @case ('h2') {
+            <h2>{{ str('value') }}</h2>
+          }
+          @case ('h3') {
+            <h3>{{ str('value') }}</h3>
+          }
+          @default {
+            <p>{{ str('value') }}</p>
+          }
+        }
+      </div>
+    }
+    @case ('image') {
+      <div class="image" [style.text-align]="str('align', 'center')">
+        <img [src]="str('src')" [alt]="str('alt')" [style.width.%]="num('width', 100)" draggable="false" />
+      </div>
+    }
+    @case ('button') {
+      <div class="button-wrap" [style.text-align]="str('align', 'left')">
+        <a
+          class="btn"
+          [href]="str('link', '#')"
+          draggable="false"
+          [style.background]="str('background')"
+          [style.color]="str('color')"
+          >{{ str('label') }}</a
+        >
+      </div>
+    }
+    @case ('container') {
+      <div
+        class="container-box"
+        [class.row]="direction() === 'row'"
+        [style.background]="str('background')"
+        [style.padding.px]="num('padding', 16)"
+        [style.flex-direction]="direction()"
+        [style.gap.px]="num('gap', 12)"
+      >
+        @for (child of node().children ?? []; track child.id; let i = $index; let isLast = $last) {
+          <app-node [node]="child" [parentId]="node().id" [index]="i" [last]="isLast" [axis]="direction()" />
+        } @empty {
+          @if (editing) {
+            <div class="placeholder">Drop components here</div>
+          }
+        }
+      </div>
+    }
+    @default {
+      <div class="unknown">Unknown component: {{ node().type }}</div>
+    }
+  }
+</div>

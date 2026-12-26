@@ -1,0 +1,77 @@
+<header class="toolbar">
+  <button type="button" class="link" (click)="back()">← Projects</button>
+  <strong class="title">{{ project()?.name }}</strong>
+
+  <select class="pages" [value]="pageId() ?? ''" (change)="onPageSelect($event)" aria-label="Page">
+    @for (p of pages(); track p.id) {
+      <option [value]="p.id" [selected]="p.id === pageId()">{{ p.name }} (/{{ p.path }})</option>
+    }
+  </select>
+  <button type="button" (click)="addPage()">+ Page</button>
+
+  <span class="sep"></span>
+  <button type="button" (click)="store.undo()" [disabled]="!store.canUndo()" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button type="button" (click)="store.redo()" [disabled]="!store.canRedo()" title="Redo (Ctrl+Y)">↷ Redo</button>
+
+  <span class="sep"></span>
+  <div class="devices" role="group" aria-label="Preview width">
+    @for (d of devices; track d) {
+      <button type="button" [class.active]="store.device() === d" (click)="store.device.set(d)">{{ d }}</button>
+    }
+  </div>
+  <button type="button" [class.active]="store.preview()" (click)="store.preview.set(!store.preview())">
+    {{ store.preview() ? 'Edit' : 'Preview' }}
+  </button>
+
+  <span class="spacer"></span>
+  <span class="status" [class.err]="saveState() === 'error'">
+    @switch (true) {
+      @case (saveState() === 'saving') { Saving… }
+      @case (saveState() === 'error') { Save failed }
+      @case (store.dirty()) { Unsaved changes }
+      @case (saveState() === 'saved') { All changes saved }
+    }
+  </span>
+  <button type="button" class="primary" (click)="save()" [disabled]="loading() || pageId() === null || saveState() === 'saving'" title="Save (Ctrl+S)">
+    Save
+  </button>
+</header>
+
+@if (error() || store.notice()) {
+  <div class="banner" role="alert">{{ error() || store.notice() }}</div>
+}
+
+<div class="workspace">
+  @if (!store.preview()) {
+    <aside class="left"><app-palette /></aside>
+  }
+
+  <main
+    class="canvas"
+    (dragover)="onCanvasDragOver($event)"
+    (drop)="onCanvasDrop($event)"
+    (dragleave)="onCanvasDragLeave($event)"
+    (click)="onCanvasClick()"
+  >
+    @if (loading()) {
+      <p class="loading">Loading…</p>
+    } @else {
+      <div class="sheet" [class.tablet]="store.device() === 'tablet'" [class.mobile]="store.device() === 'mobile'" [class.drop-end]="store.dropTarget()?.parentId === rootId && !(store.root().children?.length)">
+        @for (child of store.root().children ?? []; track child.id; let i = $index; let isLast = $last) {
+          <app-node [node]="child" [parentId]="rootId" [index]="i" [last]="isLast" axis="column" />
+        } @empty {
+          @if (!store.preview()) {
+            <div class="empty">
+              <p><strong>Your page is empty.</strong></p>
+              <p>Drag a component from the left, or click one to add it.</p>
+            </div>
+          }
+        }
+      </div>
+    }
+  </main>
+
+  @if (!store.preview()) {
+    <aside class="right"><app-properties /></aside>
+  }
+</div>
