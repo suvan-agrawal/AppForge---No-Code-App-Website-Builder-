@@ -1,0 +1,135 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.node {
+  position: relative;
+
+  &.editing {
+    cursor: pointer;
+
+    &:hover {
+      outline: 1px dashed #60a5fa;
+      outline-offset: -1px;
+    }
+  }
+
+  &.selected {
+    outline: 2px solid #2563eb !important;
+    outline-offset: -2px;
+  }
+
+  &.drag-source {
+    opacity: 0.4;
+  }
+
+  // Drop indicators are drawn with pseudo-elements so they never shift the layout while dragging
+  &.drop-before::before,
+  &.drop-after::after {
+    content: '';
+    position: absolute;
+    background: #16a34a;
+    z-index: 5;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+
+  &.drop-before::before {
+    top: -2px;
+  }
+
+  &.drop-after::after {
+    bottom: -2px;
+  }
+
+  &.drop-inside {
+    outline: 2px dashed #16a34a !important;
+    outline-offset: -2px;
+  }
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+
+  ul {
+    display: flex;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.text {
+  padding: 4px 8px;
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.image {
+  padding: 4px 8px;
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: inline-block;
+  }
+}
+
+.button-wrap {
+  padding: 4px 8px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.container-box {
+  display: flex;
+  min-height: 48px;
+
+  // In a row layout the children share the width equally
+  &.row > app-node {
+    flex: 1 1 0;
+  }
+}
+
+.placeholder {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  border: 2px dashed #cbd5e1;
+  border-radius: 6px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.unknown {
+  padding: 8px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.85rem;
+}

@@ -44,9 +44,18 @@ Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local d
 3. Angular frontend skeleton
 4. Auth (register/login, JWT)
 5. Projects and pages API (JSON in Postgres)
-6. Builder canvas with drag-and-drop (5 core components)
-7. Save/load pages
-8. Data collections and bindings
+6. Builder canvas with drag-and-drop (5 core components: navbar, heading/text, image, button, container) ✅
+7. Save/load polish (autosave, page rename/delete, page links)
+8. Data collections and bindings, plus the data-driven components that need them:
+   - **Forms and lists** (to-do app, cafe manager): input, checkbox, form, list
+   - **Charts and tables** (health tracker, stock dashboard): table, line/bar chart, stat card
 9. Publish and render
 10. Templates (portfolio, to-do, health tracker, stock dashboard, cafe manager)
 11. Site analyzer (tips to keep the site good)
+
+## Using the builder
+Register, create a project, open it. Drag components from the left palette (or click them) onto the canvas;
+drop inside a **Container** to nest. Click a component to edit it on the right. Drag placed components to reorder
+or move them. Shortcuts: `Ctrl+S` save, `Ctrl+Z` undo, `Ctrl+Y` / `Ctrl+Shift+Z` redo, `Delete` remove.
+
+Frontend tests: `cd frontend; npm run test:ci` (needs Chrome/Edge; set `CHROME_BIN` if it isn't found).
