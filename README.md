@@ -28,6 +28,13 @@ The backend uses port 8081 (change `server.port` in `application.properties` and
 | POST | `/api/auth/register` | public | create account, returns JWT |
 | POST | `/api/auth/login` | public | returns JWT |
 | GET | `/api/auth/me` | `Authorization: Bearer <token>` | current user |
+| POST / GET | `/api/projects` | Bearer | create / list my projects (new project gets a `home` page) |
+| GET / PUT / DELETE | `/api/projects/{id}` | Bearer | read / rename / delete (deletes its pages) |
+| GET / POST | `/api/projects/{id}/pages` | Bearer | list pages / add a page |
+| GET / PUT / DELETE | `/api/projects/{id}/pages/{pageId}` | Bearer | load / save canvas JSON / delete |
+
+Page `content` is the canvas tree, e.g. `{"type":"root","props":{},"children":[{"type":"navbar","props":{}}]}`.
+Limits: 20 projects per user, 20 pages per project, 2000 components and 20 levels of nesting per page.
 
 Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local dev only.
 
