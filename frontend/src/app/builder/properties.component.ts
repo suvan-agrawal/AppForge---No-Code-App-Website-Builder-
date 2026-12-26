@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 
 import { BuilderStore } from './builder.store';
-import { FieldDef, getDef } from './component-registry';
+import { FieldDef, PAGE_LINK_PREFIX, getDef } from './component-registry';
 
 @Component({
   selector: 'app-properties',
@@ -17,6 +17,26 @@ import { FieldDef, getDef } from './component-registry';
           @switch (f.kind) {
             @case ('textarea') {
               <textarea rows="4" [value]="text(f)" (input)="setText(f, $event)"></textarea>
+            }
+            @case ('link') {
+              <select [value]="pageValue(f)" (change)="pickPage(f, $event)" aria-label="Link target">
+                <option value="" [selected]="pageValue(f) === ''">Custom URL…</option>
+                @for (p of store.pages(); track p.id) {
+                  <option [value]="prefix + p.path" [selected]="pageValue(f) === prefix + p.path">Page: {{ p.name }}</option>
+                }
+              </select>
+              @if (pageValue(f) === '') {
+                <input type="text" [value]="text(f)" placeholder="https://…" (input)="setText(f, $event)" />
+              }
+            }
+            @case ('links') {
+              <textarea rows="4" [value]="text(f)" (input)="setText(f, $event)"></textarea>
+              <select (change)="addPageLink(f, $event)" aria-label="Add a link to a page">
+                <option value="">+ Add link to a page…</option>
+                @for (p of store.pages(); track p.id) {
+                  <option [value]="p.id">{{ p.name }}</option>
+                }
+              </select>
             }
             @case ('select') {
               <select [value]="text(f)" (change)="setText(f, $event)">
@@ -77,6 +97,33 @@ export class PropertiesComponent {
   text(f: FieldDef): string {
     const v = this.node()?.props[f.key];
     return v == null ? '' : String(v);
+  }
+
+  readonly prefix = PAGE_LINK_PREFIX;
+
+  /** The "page:<path>" value when the field points at a page, otherwise '' (custom URL). */
+  pageValue(f: FieldDef): string {
+    return this.text(f).startsWith(PAGE_LINK_PREFIX) ? this.text(f) : '';
+  }
+
+  pickPage(f: FieldDef, event: Event): void {
+    const n = this.node();
+    if (n) {
+      this.store.updateProp(n.id, f.key, (event.target as HTMLSelectElement).value);
+    }
+  }
+
+  addPageLink(f: FieldDef, event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    const page = this.store.pages().find((p) => String(p.id) === select.value);
+    select.value = '';
+    const n = this.node();
+    if (!page || !n) {
+      return;
+    }
+    const current = this.text(f).replace(/\s+$/, '');
+    const line = `${page.name} | ${PAGE_LINK_PREFIX}${page.path}`;
+    this.store.updateProp(n.id, f.key, current ? `${current}\n${line}` : line);
   }
 
   setText(f: FieldDef, event: Event): void {

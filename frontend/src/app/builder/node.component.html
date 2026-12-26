@@ -20,7 +20,7 @@
         <ul>
           @for (link of links(); track $index) {
             <li>
-              <a [href]="link.url" draggable="false" [style.color]="str('color')">{{ link.label }}</a>
+              <a [href]="href(link.url)" draggable="false" [style.color]="str('color')">{{ link.label }}</a>
             </li>
           }
         </ul>
@@ -53,7 +53,7 @@
       <div class="button-wrap" [style.text-align]="str('align', 'left')">
         <a
           class="btn"
-          [href]="str('link', '#')"
+          [href]="href(str('link', '#'))"
           draggable="false"
           [style.background]="str('background')"
           [style.color]="str('color')"

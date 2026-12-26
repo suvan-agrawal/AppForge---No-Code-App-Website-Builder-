@@ -8,6 +8,8 @@
     }
   </select>
   <button type="button" (click)="addPage()">+ Page</button>
+  <button type="button" (click)="renamePage()" [disabled]="pageId() === null">Rename</button>
+  <button type="button" class="danger" (click)="deletePage()" [disabled]="pageId() === null || currentPage?.path === 'home'" title="The home page cannot be deleted">Delete</button>
 
   <span class="sep"></span>
   <button type="button" (click)="store.undo()" [disabled]="!store.canUndo()" title="Undo (Ctrl+Z)">↶ Undo</button>
@@ -28,7 +30,7 @@
     @switch (true) {
       @case (saveState() === 'saving') { Saving… }
       @case (saveState() === 'error') { Save failed }
-      @case (store.dirty()) { Unsaved changes }
+      @case (store.dirty()) { Unsaved changes (autosaves shortly) }
       @case (saveState() === 'saved') { All changes saved }
     }
   </span>

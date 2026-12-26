@@ -45,7 +45,7 @@ Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local d
 4. Auth (register/login, JWT)
 5. Projects and pages API (JSON in Postgres)
 6. Builder canvas with drag-and-drop (5 core components: navbar, heading/text, image, button, container) ✅
-7. Save/load polish (autosave, page rename/delete, page links)
+7. Save/load polish (autosave, page rename/delete, page links) ✅
 8. Data collections and bindings, plus the data-driven components that need them:
    - **Forms and lists** (to-do app, cafe manager): input, checkbox, form, list
    - **Charts and tables** (health tracker, stock dashboard): table, line/bar chart, stat card
@@ -57,5 +57,9 @@ Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local d
 Register, create a project, open it. Drag components from the left palette (or click them) onto the canvas;
 drop inside a **Container** to nest. Click a component to edit it on the right. Drag placed components to reorder
 or move them. Shortcuts: `Ctrl+S` save, `Ctrl+Z` undo, `Ctrl+Y` / `Ctrl+Shift+Z` redo, `Delete` remove.
+
+Changes **autosave** about 2.5 s after your last edit (the toolbar shows the status). Use **Rename** / **Delete** next to
+the page dropdown (the `home` page can't be deleted). Navbar and Button links have a page picker; page links are stored
+as `page:<path>` and resolved when the site is published (step 9). Projects can be renamed from the projects screen.
 
 Frontend tests: `cd frontend; npm run test:ci` (needs Chrome/Edge; set `CHROME_BIN` if it isn't found).

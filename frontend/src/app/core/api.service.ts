@@ -20,6 +20,10 @@ export class ApiService {
     return this.http.post<Project>('/api/projects', { name });
   }
 
+  renameProject(id: number, name: string): Observable<Project> {
+    return this.http.put<Project>(`/api/projects/${id}`, { name });
+  }
+
   deleteProject(id: number): Observable<void> {
     return this.http.delete<void>(`/api/projects/${id}`);
   }
@@ -38,6 +42,10 @@ export class ApiService {
 
   savePage(projectId: number, pageId: number, content: ComponentNode): Observable<PageDetail> {
     return this.http.put<PageDetail>(`/api/projects/${projectId}/pages/${pageId}`, { content });
+  }
+
+  renamePage(projectId: number, pageId: number, name: string): Observable<PageDetail> {
+    return this.http.put<PageDetail>(`/api/projects/${projectId}/pages/${pageId}`, { name });
   }
 
   deletePage(projectId: number, pageId: number): Observable<void> {

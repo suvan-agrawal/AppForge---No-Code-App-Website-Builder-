@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 
 import { ComponentNode } from '../core/models';
 import { BuilderStore, DropTarget } from './builder.store';
-import { getDef, parseLinks } from './component-registry';
+import { getDef, parseLinks, resolveHref } from './component-registry';
 
 /**
  * Renders one node of the component tree and, for containers, renders its children by
@@ -30,6 +30,10 @@ export class NodeComponent {
     this.node().props['direction'] === 'row' ? 'row' : 'column',
   );
   readonly links = computed(() => parseLinks(this.str('links')));
+
+  href(url: string): string {
+    return resolveHref(url);
+  }
 
   str(key: string, fallback = ''): string {
     const v = this.node().props[key];

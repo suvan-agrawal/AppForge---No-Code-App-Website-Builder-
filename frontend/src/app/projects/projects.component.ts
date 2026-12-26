@@ -44,6 +44,7 @@ import { Project } from '../core/models';
                 <strong>{{ p.name }}</strong>
                 <small>Updated {{ p.updatedAt | date: 'mediumDate' }}</small>
               </a>
+              <button type="button" (click)="rename(p)">Rename</button>
               <button type="button" class="danger" (click)="remove(p)">Delete</button>
             </li>
           }
@@ -67,7 +68,9 @@ import { Project } from '../core/models';
     .list a { flex: 1; display: grid; padding: 12px 16px; color: inherit; text-decoration: none; }
     .list li:hover { border-color: #2563eb; }
     small { color: #94a3b8; }
-    .danger { margin-right: 12px; color: #b91c1c; border-color: #fecaca; }
+    .danger { color: #b91c1c; border-color: #fecaca; }
+    .list li button:nth-last-child(2) { margin-right: 0; }
+    .list li button:last-child { margin-right: 12px; }
     .error { color: #b91c1c; }
     .muted { color: #64748b; }
   `,
@@ -112,6 +115,20 @@ export class ProjectsComponent implements OnInit {
         this.busy.set(false);
         this.error.set(errorMessage(e));
       },
+    });
+  }
+
+  rename(p: Project): void {
+    const name = prompt('New project name', p.name)?.trim();
+    if (!name || name === p.name) {
+      return;
+    }
+    this.api.renameProject(p.id, name).subscribe({
+      next: (updated) => {
+        this.projects.update((list) => list.map((x) => (x.id === p.id ? updated : x)));
+        this.error.set(null);
+      },
+      error: (e) => this.error.set(errorMessage(e)),
     });
   }
 

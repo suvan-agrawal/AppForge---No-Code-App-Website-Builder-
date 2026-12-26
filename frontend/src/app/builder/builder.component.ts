@@ -1,17 +1,20 @@
-import { Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
 import { ApiService } from '../core/api.service';
 import { errorMessage } from '../core/errors';
-import { PageSummary, Project } from '../core/models';
+import { Project } from '../core/models';
 import { BuilderStore, DeviceWidth } from './builder.store';
+import { Debounce } from './debounce';
 import { NodeComponent } from './node.component';
 import { PaletteComponent } from './palette.component';
 import { PropertiesComponent } from './properties.component';
 import { ROOT_ID } from './tree-utils';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
+
+const AUTOSAVE_DELAY_MS = 2500;
 
 @Component({
   selector: 'app-builder',
@@ -28,7 +31,7 @@ export class BuilderComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
 
   readonly project = signal<Project | null>(null);
-  readonly pages = signal<PageSummary[]>([]);
+  readonly pages = this.store.pages;
   readonly pageId = signal<number | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
@@ -37,6 +40,7 @@ export class BuilderComponent implements OnInit, OnDestroy {
   readonly devices: DeviceWidth[] = ['desktop', 'tablet', 'mobile'];
 
   private projectId = 0;
+  private readonly autosave = new Debounce(AUTOSAVE_DELAY_MS, () => this.save());
 
   ngOnInit(): void {
     this.projectId = Number(this.route.snapshot.paramMap.get('id'));
@@ -64,7 +68,49 @@ export class BuilderComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.autosave.cancel();
     window.removeEventListener('beforeunload', this.warnOnUnload);
+  }
+
+  get currentPage() {
+    return this.pages().find((p) => p.id === this.pageId());
+  }
+
+  renamePage(): void {
+    const page = this.currentPage;
+    const name = page && prompt('New name for this page', page.name)?.trim();
+    if (!page || !name || name === page.name) {
+      return;
+    }
+    this.api.renamePage(this.projectId, page.id, name).subscribe({
+      next: (updated) => {
+        this.pages.update((list) => list.map((p) => (p.id === page.id ? { ...p, name: updated.name } : p)));
+        this.error.set(null);
+      },
+      error: (e) => this.error.set(errorMessage(e)),
+    });
+  }
+
+  deletePage(): void {
+    const page = this.currentPage;
+    if (!page || page.path === 'home') {
+      return;
+    }
+    if (!confirm(`Delete the page "${page.name}"? This cannot be undone.`)) {
+      return;
+    }
+    this.autosave.cancel();
+    this.api.deletePage(this.projectId, page.id).subscribe({
+      next: () => {
+        const remaining = this.pages().filter((p) => p.id !== page.id);
+        this.pages.set(remaining);
+        const next = remaining.find((p) => p.path === 'home') ?? remaining[0];
+        if (next) {
+          this.openPage(next.id);
+        }
+      },
+      error: (e) => this.error.set(errorMessage(e)),
+    });
   }
 
   openPage(id: number): void {
@@ -122,6 +168,7 @@ export class BuilderComponent implements OnInit, OnDestroy {
   }
 
   save(): void {
+    this.autosave.cancel();
     const id = this.pageId();
     if (id === null || this.saveState() === 'saving') {
       return;
@@ -130,9 +177,14 @@ export class BuilderComponent implements OnInit, OnDestroy {
     const snapshot = this.store.root();
     this.api.savePage(this.projectId, id, snapshot).subscribe({
       next: () => {
-        // If the user kept editing while the request was in flight, stay dirty
+        // The user may have switched pages or kept editing while the request was in flight
+        if (this.pageId() !== id) {
+          return;
+        }
         if (this.store.root() === snapshot) {
           this.store.markSaved();
+        } else {
+          this.autosave.schedule();
         }
         this.saveState.set('saved');
         this.error.set(null);
@@ -220,6 +272,17 @@ export class BuilderComponent implements OnInit, OnDestroy {
 
   constructor() {
     window.addEventListener('beforeunload', this.warnOnUnload);
+    // Autosave: every edit restarts the countdown; loading a page (dirty = false) cancels it.
+    // A failed save is not retried until the next edit, so errors never loop.
+    effect(() => {
+      this.store.root();
+      const dirty = this.store.dirty();
+      if (dirty && !this.loading()) {
+        this.autosave.schedule();
+      } else {
+        this.autosave.cancel();
+      }
+    });
   }
 
   private isTyping(target: EventTarget | null): boolean {
