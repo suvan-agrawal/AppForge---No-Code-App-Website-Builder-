@@ -1,0 +1,35 @@
+# AppForge roadmap (after step 11)
+
+Steps 1-11 are done: auth, projects/pages, builder, data collections, publish, templates, UI redesign and the site analyzer.
+Order chosen: **C → D → B → A**, then deployment.
+
+## Step 12 - Phase C: Modern components
+- New blocks: hero, feature grid, pricing table, testimonials, FAQ accordion, footer, gallery, contact section, video embed.
+- More style props: gradient backgrounds, font family and size, spacing presets.
+- Site-wide theme editor (colors and fonts) applied on the builder canvas and the published site.
+- Tests: registry/spec updates, rendering of each new block, analyzer rules for the new blocks.
+
+## Step 13 - Phase D: Business templates
+- Restaurant, gym, salon, photographer, agency, online store landing, event, real estate, school/course.
+- Built from the Phase C blocks; each template has sample content and, where useful, collections with sample records.
+- Template spec keeps checking that bindings match collections and fields.
+
+## Step 14 - Phase B: Modern UI polish
+- Design system: consistent spacing, SVG icons instead of emoji, light/dark option, smooth transitions.
+- Toasts and proper dialogs instead of `prompt()` / `confirm()` / banners.
+- Builder: cleaner toolbar, collapsible sectioned properties panel, Canva-like hover and selection outlines.
+
+## Step 15 - Phase A: Onboarding tutorial
+- Animated guided tour (spotlight + tooltip) over palette, canvas, properties, Data, Preview, Check and Publish; custom Angular component, no library.
+- Runs on first project; skippable; "Take the tour" button in the toolbar; completion stored in localStorage.
+- Dashboard "Getting started" checklist with progress, friendlier empty states, animated drag hint on the empty canvas.
+
+## Step 16 - Deployment (Postgres + Docker)
+- `postgres` Spring profile, Flyway migrations, secrets (JWT key, DB password) from environment variables.
+- Dockerfile for the backend and for the frontend (nginx serves Angular and proxies `/api`).
+- `docker-compose.yml` starting Postgres + backend + frontend with one command: `docker compose up`.
+- CI builds the images; README/HOW-IT-WORKS updated with the deployment steps.
+
+## Working rules
+- One feature branch and PR per step, branched from the latest `origin/main`; CI must pass before merge.
+- After each step: explain what was built, how to try it, and the push/PR commands.
