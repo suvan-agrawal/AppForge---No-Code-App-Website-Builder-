@@ -34,7 +34,7 @@ export class NodeComponent {
   readonly links = computed(() => parseLinks(this.str('links')));
 
   href(url: string): string {
-    return resolveHref(url);
+    return resolveHref(url, this.store.siteSlug());
   }
 
   str(key: string, fallback = ''): string {
@@ -73,7 +73,7 @@ export class NodeComponent {
   }
 
   onClick(event: Event): void {
-    if ((event.target as HTMLElement).closest('a')) {
+    if (this.store.siteSlug() === null && (event.target as HTMLElement).closest('a')) {
       event.preventDefault(); // links should not navigate away from the builder
     }
     if (this.editing) {

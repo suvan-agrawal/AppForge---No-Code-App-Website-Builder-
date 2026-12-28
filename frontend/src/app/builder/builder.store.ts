@@ -39,6 +39,8 @@ export class BuilderStore {
   readonly selectedId = signal<string | null>(null);
   readonly dirty = signal(false);
   readonly preview = signal(false);
+  /** Set only when rendering a published site; makes page links real and lets links navigate. */
+  readonly siteSlug = signal<string | null>(null);
   readonly device = signal<DeviceWidth>('desktop');
   readonly notice = signal<string | null>(null);
   /** Pages of the open project; the properties panel uses them for link pickers. */

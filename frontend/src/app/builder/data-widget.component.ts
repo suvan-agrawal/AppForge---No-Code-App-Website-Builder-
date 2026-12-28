@@ -30,7 +30,7 @@ import { DataStore } from './data.store';
               @for (r of rows(); track r.id) {
                 <li>
                   @if (str('checkField')) {
-                    <input type="checkbox" [checked]="r.data[str('checkField')] === true" [disabled]="!live()" (change)="toggle(r)" [attr.aria-label]="'Toggle'" />
+                    <input type="checkbox" [checked]="r.data[str('checkField')] === true" [disabled]="!live() || !canModify" (change)="toggle(r)" [attr.aria-label]="'Toggle'" />
                   }
                   <span class="text" [class.done]="str('checkField') && r.data[str('checkField')] === true">
                     <span>{{ show(r.data[str('titleField')]) }}</span>
@@ -38,7 +38,7 @@ import { DataStore } from './data.store';
                       <small>{{ show(r.data[str('subtitleField')]) }}</small>
                     }
                   </span>
-                  @if (str('allowDelete') !== 'no' && live()) {
+                  @if (str('allowDelete') !== 'no' && live() && canModify) {
                     <button type="button" class="x" (click)="remove(r)" aria-label="Delete">✕</button>
                   }
                 </li>
@@ -156,6 +156,8 @@ export class DataWidgetComponent {
   private readonly data = inject(DataStore);
 
   readonly live = computed(() => this.store.preview());
+  /** false on published sites: visitors can't change or delete existing records. */
+  readonly canModify = this.data.canModify;
   readonly values = signal<Record<string, unknown>>({});
   readonly formError = signal<string | null>(null);
 

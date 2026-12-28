@@ -27,6 +27,11 @@ describe('page links', () => {
     expect(resolveHref(`${PAGE_LINK_PREFIX}about`)).toBe('#');
   });
 
+  it('turns page: links into /site/<slug>/<path> on a published site', () => {
+    expect(resolveHref(`${PAGE_LINK_PREFIX}about`, 'my-cafe')).toBe('/site/my-cafe/about');
+    expect(resolveHref('https://example.com', 'my-cafe')).toBe('https://example.com');
+  });
+
   it('parses page links in a navbar list', () => {
     const links = parseLinks('Home | page:home\nAbout | page:about');
     expect(links.map((l) => l.url)).toEqual(['page:home', 'page:about']);

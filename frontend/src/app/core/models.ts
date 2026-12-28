@@ -22,6 +22,7 @@ export interface Project {
   id: number;
   name: string;
   slug: string;
+  published: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -53,6 +54,14 @@ export interface Collection {
   fields: CollectionField[];
   recordCount: number;
   updatedAt: string;
+}
+
+/** What GET /api/public/sites/{slug} returns: the whole published site in one request. */
+export interface PublicSite {
+  name: string;
+  slug: string;
+  pages: { name: string; path: string; content: ComponentNode }[];
+  collections: { name: string; fields: CollectionField[] }[];
 }
 
 export interface DataRecord {

@@ -14,6 +14,14 @@ export const routes: Routes = [
     // Lazy-loaded: the builder code is only downloaded when someone opens it
     loadComponent: () => import('./builder/builder.component').then((m) => m.BuilderComponent),
   },
+  {
+    path: 'site/:slug',
+    loadComponent: () => import('./site/site.component').then((m) => m.SiteComponent),
+  },
+  {
+    path: 'site/:slug/:path',
+    loadComponent: () => import('./site/site.component').then((m) => m.SiteComponent),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'projects' },
   { path: '**', redirectTo: 'projects' },
 ];

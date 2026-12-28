@@ -18,7 +18,13 @@ export class DataStore {
   readonly error = signal<string | null>(null);
 
   private projectId = 0;
+  private publicSlug: string | null = null;
   private readonly requested = new Set<number>();
+
+  /** On a published site visitors may read and add records, but never edit or delete. */
+  get canModify(): boolean {
+    return this.publicSlug === null;
+  }
 
   init(projectId: number): void {
     this.projectId = projectId;
@@ -26,6 +32,21 @@ export class DataStore {
       next: (list) => this.collections.set(list),
       error: (e) => this.error.set(errorMessage(e)),
     });
+  }
+
+  /** Public sites get collections in the site payload; ids are made up (the public API uses names). */
+  initPublic(slug: string, collections: { name: string; fields: CollectionField[] }[]): void {
+    this.publicSlug = slug;
+    this.collections.set(
+      collections.map((c, i) => ({
+        id: i + 1,
+        projectId: 0,
+        name: c.name,
+        fields: c.fields,
+        recordCount: 0,
+        updatedAt: '',
+      })),
+    );
   }
 
   byName(name: string): Collection | undefined {
@@ -42,7 +63,10 @@ export class DataStore {
       return;
     }
     this.requested.add(collectionId);
-    this.api.listRecords(this.projectId, collectionId).subscribe({
+    const rows$ = this.publicSlug
+      ? this.api.listPublicRecords(this.publicSlug, this.nameOf(collectionId))
+      : this.api.listRecords(this.projectId, collectionId);
+    rows$.subscribe({
       next: (rows) => this.setRecords(collectionId, rows),
       error: (e) => {
         this.requested.delete(collectionId);
@@ -85,9 +109,10 @@ export class DataStore {
   // ----- records -----
 
   addRecord(collectionId: number, data: Record<string, unknown>): Observable<DataRecord> {
-    return this.api
-      .createRecord(this.projectId, collectionId, data)
-      .pipe(tap((r) => this.setRecords(collectionId, [...this.recordsOf(collectionId), r])));
+    const created$ = this.publicSlug
+      ? this.api.createPublicRecord(this.publicSlug, this.nameOf(collectionId), data)
+      : this.api.createRecord(this.projectId, collectionId, data);
+    return created$.pipe(tap((r) => this.setRecords(collectionId, [...this.recordsOf(collectionId), r])));
   }
 
   updateRecord(collectionId: number, id: number, data: Record<string, unknown>): Observable<DataRecord> {
@@ -110,6 +135,10 @@ export class DataStore {
         ),
       ),
     );
+  }
+
+  private nameOf(collectionId: number): string {
+    return this.collections().find((c) => c.id === collectionId)?.name ?? '';
   }
 
   private setRecords(collectionId: number, rows: DataRecord[]): void {
