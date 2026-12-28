@@ -46,7 +46,7 @@
     }
     @case ('image') {
       <div class="image" [style.text-align]="str('align', 'center')">
-        <img [src]="str('src')" [alt]="str('alt')" [style.width.%]="num('width', 100)" draggable="false" />
+        <img [src]="str('src')" [alt]="str('alt')" [style.width.%]="num('width', 100)" [style.border-radius.px]="num('radius', 0)" draggable="false" />
       </div>
     }
     @case ('button') {
@@ -65,6 +65,10 @@
       <div
         class="container-box"
         [class.row]="direction() === 'row'"
+        [class.center]="str('align') === 'center'"
+        [class.shadow-soft]="str('shadow') === 'soft'"
+        [class.shadow-strong]="str('shadow') === 'strong'"
+        [style.border-radius.px]="num('radius', 0)"
         [style.background]="str('background')"
         [style.padding.px]="num('padding', 16)"
         [style.flex-direction]="direction()"

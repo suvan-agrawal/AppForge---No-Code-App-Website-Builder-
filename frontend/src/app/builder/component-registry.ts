@@ -67,8 +67,9 @@ export const COMPONENTS: ComponentDef[] = [
     label: 'Image',
     icon: '🖼️',
     container: false,
-    defaults: () => ({ src: 'https://placehold.co/600x300', alt: 'Placeholder image', width: 100, align: 'center' }),
+    defaults: () => ({ src: 'https://placehold.co/600x300', alt: 'Placeholder image',     width: 100, align: 'center', radius: 0 }),
     fields: [
+          { key: 'radius', label: 'Rounded corners (px)', kind: 'number', min: 0, max: 200 },
       { key: 'src', label: 'Image URL', kind: 'text' },
       { key: 'alt', label: 'Alt text', kind: 'text', hint: 'Describe the image for screen readers and SEO' },
       { key: 'width', label: 'Width (%)', kind: 'number', min: 5, max: 100 },
@@ -94,12 +95,15 @@ export const COMPONENTS: ComponentDef[] = [
     label: 'Container',
     icon: '📦',
     container: true,
-    defaults: () => ({ background: '#f3f4f6', padding: 16, direction: 'column', gap: 12 }),
+    defaults: () => ({ background: '#f3f4f6', padding: 16, direction: 'column', gap: 12, radius: 0, shadow: 'none', align: 'stretch' }),
     fields: [
       { key: 'background', label: 'Background', kind: 'color' },
       { key: 'padding', label: 'Padding (px)', kind: 'number', min: 0, max: 200 },
       { key: 'direction', label: 'Layout', kind: 'select', options: ['column', 'row'] },
       { key: 'gap', label: 'Gap (px)', kind: 'number', min: 0, max: 100 },
+      { key: 'radius', label: 'Rounded corners (px)', kind: 'number', min: 0, max: 60 },
+      { key: 'shadow', label: 'Shadow', kind: 'select', options: ['none', 'soft', 'strong'] },
+      { key: 'align', label: 'Align items', kind: 'select', options: ['stretch', 'center'] },
     ],
   },
   {

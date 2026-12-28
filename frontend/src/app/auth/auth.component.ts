@@ -11,9 +11,19 @@ import { errorMessage } from '../core/errors';
   standalone: true,
   imports: [FormsModule, RouterLink],
   template: `
+    <div class="split">
+      <aside class="brand">
+        <div class="logo"><span class="mark">A</span> AppForge</div>
+        <h2>Build websites &amp; apps.<br />No code. Just drag, drop, publish.</h2>
+        <ul>
+          <li>🎨 Ready-made templates</li>
+          <li>🧩 Forms, lists, charts &amp; dashboards</li>
+          <li>🚀 One-click publishing</li>
+        </ul>
+      </aside>
     <main class="auth">
-      <h1>AppForge</h1>
-      <p class="sub">{{ register ? 'Create your account' : 'Sign in to continue' }}</p>
+      <h1>{{ register ? 'Create your account' : 'Welcome back' }}</h1>
+      <p class="sub">{{ register ? 'Start building in under a minute' : 'Sign in to continue' }}</p>
 
       <form (ngSubmit)="submit()" #f="ngForm">
         @if (register) {
@@ -55,18 +65,29 @@ import { errorMessage } from '../core/errors';
         }
       </p>
     </main>
+    </div>
   `,
   styles: `
-    .auth { max-width: 360px; margin: 10vh auto; padding: 32px; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(15,23,42,.1); }
-    h1 { margin: 0; }
-    .sub { color: #64748b; margin: 4px 0 20px; }
-    label { display: grid; gap: 4px; margin-bottom: 14px; font-size: 0.9rem; font-weight: 600; color: #334155; }
-    input { font: inherit; padding: 9px 10px; border: 1px solid #cbd5e1; border-radius: 6px; }
-    small { font-weight: 400; color: #94a3b8; }
-    button { width: 100%; padding: 10px; font: inherit; font-weight: 600; background: #2563eb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    .split { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+    .brand { color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: radial-gradient(circle at 20% 15%, #8b6bff, transparent 55%), radial-gradient(circle at 85% 85%, #ff6b9d, transparent 55%), #4a2fd0; }
+    .logo { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
+    .mark { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.2); display: grid; place-items: center; }
+    .brand h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; margin: 12px 0; letter-spacing: -0.02em; }
+    .brand ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 1.05rem; opacity: .95; }
+    .auth { align-self: center; justify-self: center; width: min(380px, 90%); padding: 24px 0; animation: fade-up .4s both; }
+    h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); margin: 6px 0 24px; }
+    label { display: grid; gap: 6px; margin-bottom: 16px; font-size: 0.85rem; font-weight: 600; }
+    input { font: inherit; padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+    input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(109,74,255,.18); }
+    small { font-weight: 400; color: var(--muted); }
+    button { width: 100%; padding: 12px; font: inherit; font-weight: 700; background: var(--brand); color: #fff; border: 0; border-radius: 10px; cursor: pointer; box-shadow: 0 6px 18px rgba(109,74,255,.35); transition: transform .15s, background .15s; }
+    button:hover:not(:disabled) { background: var(--brand-dark); transform: translateY(-1px); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .error { color: #b91c1c; font-size: 0.9rem; }
-    .switch { text-align: center; margin: 16px 0 0; font-size: 0.9rem; }
+    .error { color: var(--danger); font-size: 0.9rem; }
+    .switch { text-align: center; margin: 18px 0 0; font-size: 0.9rem; color: var(--muted); }
+    .switch a { color: var(--brand); font-weight: 600; text-decoration: none; }
+    @media (max-width: 800px) { .split { grid-template-columns: 1fr; } .brand { display: none; } .auth { margin: 10vh 0; } }
   `,
 })
 export class AuthComponent {

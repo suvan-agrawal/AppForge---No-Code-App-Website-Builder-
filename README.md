@@ -50,7 +50,7 @@ Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local d
    - **Forms and lists** (to-do app, cafe manager): form, list (with checkbox and delete)
    - **Charts and tables** (health tracker, stock dashboard): table, bar/line chart, stat card
 9. Publish and render ✅
-10. Templates (portfolio, to-do, health tracker, stock dashboard, cafe manager)
+10. ? Templates (portfolio, cafe site, to-do, health tracker, stock dashboard, cafe manager) + UI redesign
 11. Site analyzer (tips to keep the site good)
 
 ## Using the builder

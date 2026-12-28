@@ -10,17 +10,26 @@
   gap: 8px;
   padding: 8px 12px;
   background: #fff;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 10px rgba(20, 20, 43, 0.05);
+  position: relative;
+  z-index: 3;
   flex-wrap: wrap;
 
   button,
   select {
     font: inherit;
-    padding: 6px 10px;
-    border: 1px solid #cbd5e1;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
     background: #fff;
-    border-radius: 6px;
+    border-radius: 9px;
     cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.15s;
+
+    &:hover:not(:disabled) {
+      background: var(--brand-soft);
+      border-color: #cdbfff;
+    }
 
     &:disabled {
       opacity: 0.5;
@@ -28,14 +37,21 @@
     }
 
     &.active {
-      background: #dbeafe;
-      border-color: #2563eb;
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand-dark);
     }
 
     &.primary {
-      background: #2563eb;
-      border-color: #2563eb;
+      background: var(--brand);
+      border-color: var(--brand);
       color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(109, 74, 255, 0.35);
+
+      &:hover:not(:disabled) {
+        background: var(--brand-dark);
+      }
     }
 
     &.danger {
@@ -46,7 +62,8 @@
     &.link {
       border: none;
       background: none;
-      color: #2563eb;
+      color: var(--brand);
+      font-weight: 600;
     }
   }
 
@@ -110,7 +127,7 @@
 .right {
   width: 240px;
   padding: 16px;
-  background: #f8fafc;
+  background: #fff;
   overflow-y: auto;
   box-sizing: border-box;
 }
@@ -127,8 +144,8 @@
 .canvas {
   flex: 1;
   overflow: auto;
-  padding: 24px;
-  background: #e2e8f0;
+  padding: 28px;
+  background: #eceef6 radial-gradient(#d5d8e6 1px, transparent 1px) 0 0 / 18px 18px;
 }
 
 .loading {
@@ -143,7 +160,9 @@
   max-width: 1100px;
   min-height: 600px;
   background: #fff;
-  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.15);
+  box-shadow: var(--shadow-md);
+  border-radius: 8px;
+  overflow: hidden;
   transition: max-width 0.15s;
 
   &.tablet {
