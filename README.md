@@ -49,7 +49,7 @@ Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local d
 8. Data collections and bindings, plus the data-driven components that need them ✅
    - **Forms and lists** (to-do app, cafe manager): form, list (with checkbox and delete)
    - **Charts and tables** (health tracker, stock dashboard): table, bar/line chart, stat card
-9. Publish and render
+9. Publish and render ✅
 10. Templates (portfolio, to-do, health tracker, stock dashboard, cafe manager)
 11. Site analyzer (tips to keep the site good)
 
@@ -60,7 +60,7 @@ or move them. Shortcuts: `Ctrl+S` save, `Ctrl+Z` undo, `Ctrl+Y` / `Ctrl+Shift+Z`
 
 Changes **autosave** about 2.5 s after your last edit (the toolbar shows the status). Use **Rename** / **Delete** next to
 the page dropdown (the `home` page can't be deleted). Navbar and Button links have a page picker; page links are stored
-as `page:<path>` and resolved when the site is published (step 9). Projects can be renamed from the projects screen.
+as `page:<path>` and resolved when the site is published. Projects can be renamed from the projects screen.
 
 ### Data
 Click **🗄 Data** in the toolbar to create **collections** (your own tables, e.g. `tasks` with `title` text,
@@ -68,6 +68,13 @@ Click **🗄 Data** in the toolbar to create **collections** (your own tables, e
 Then drag a **List**, **Form**, **Table**, **Chart** or **Stat** onto the page and pick its collection (and fields)
 in the properties panel. In the editor they show your data read-only; in **Preview** they are live: forms add
 records, list checkboxes toggle and the ✕ deletes. Limits: 10 collections per project, 15 fields each, 1000 records each.
-Public (published) sites reading this data come in step 9.
+
+### Publish
+Click **Publish** in the toolbar (save first; it autosaves for you). Your site goes live at `/site/<slug>` and the
+link appears next to the button; **Unpublish** takes it offline (visitors then get "Site not found"). Visitors need no
+login. On a published site they can read your data and **add** records through forms (max 30 per minute per visitor),
+but cannot tick, edit or delete existing records. Navbar and Button `page:` links become real URLs.
+Re-publishing is not needed after edits: the public site always shows your latest saved pages.
+
 
 Frontend tests: `cd frontend; npm run test:ci` (needs Chrome/Edge; set `CHROME_BIN` if it isn't found).

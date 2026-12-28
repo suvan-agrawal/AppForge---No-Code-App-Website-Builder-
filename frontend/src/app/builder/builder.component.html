@@ -27,6 +27,12 @@
   </button>
 
   <span class="spacer"></span>
+  @if (project()?.published) {
+    <a class="live-link" [href]="siteUrl()" target="_blank" rel="noopener" title="Open your published site">{{ siteUrl() }}</a>
+  }
+  <button type="button" (click)="togglePublish()" [disabled]="project() === null || publishing()" [title]="project()?.published ? 'Take the site offline' : 'Make the site public'">
+    {{ project()?.published ? 'Unpublish' : 'Publish' }}
+  </button>
   <span class="status" [class.err]="saveState() === 'error'">
     @switch (true) {
       @case (saveState() === 'saving') { Saving… }

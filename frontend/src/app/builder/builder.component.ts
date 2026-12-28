@@ -39,6 +39,42 @@ export class BuilderComponent implements OnInit, OnDestroy {
   readonly pageId = signal<number | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly publishing = signal(false);
+
+  siteUrl(): string {
+    return `${location.origin}/site/${this.project()?.slug ?? ''}`;
+  }
+
+  /** Publishing makes the SAVED pages public, so save pending edits first. */
+  togglePublish(): void {
+    const p = this.project();
+    if (!p || this.publishing()) {
+      return;
+    }
+    const publish = !p.published;
+    if (publish && !confirm('Publish this site? Anyone with the link will be able to view it and submit your forms.')) {
+      return;
+    }
+    this.publishing.set(true);
+    const go = () =>
+      this.api.setPublished(p.id, publish).subscribe({
+        next: (updated) => {
+          this.project.set(updated);
+          this.publishing.set(false);
+          this.store.notice.set(null);
+        },
+        error: (e) => {
+          this.publishing.set(false);
+          this.error.set(errorMessage(e));
+        },
+      });
+    if (publish && this.store.dirty()) {
+      this.save();
+      setTimeout(go, 800);
+    } else {
+      go();
+    }
+  }
   readonly saveState = signal<SaveState>('idle');
   readonly rootId = ROOT_ID;
   readonly devices: DeviceWidth[] = ['desktop', 'tablet', 'mobile'];
