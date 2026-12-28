@@ -27,6 +27,7 @@
   </button>
 
   <span class="spacer"></span>
+  <button type="button" (click)="showCheck.set(true)" title="Get tips to improve this page">✔ Check</button>
   @if (project()?.published) {
     <a class="live-link" [href]="siteUrl()" target="_blank" rel="noopener" title="Open your published site">{{ siteUrl() }}</a>
   }
@@ -45,6 +46,10 @@
     Save
   </button>
 </header>
+
+@if (showCheck()) {
+  <app-analyzer-panel [published]="!!project()?.published" (closed)="showCheck.set(false)" />
+}
 
 @if (showData()) {
   <app-data-manager (closed)="showData.set(false)" />

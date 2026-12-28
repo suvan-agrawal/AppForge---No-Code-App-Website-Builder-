@@ -13,6 +13,7 @@ import { NodeComponent } from './node.component';
 import { PaletteComponent } from './palette.component';
 import { PropertiesComponent } from './properties.component';
 import { ROOT_ID } from './tree-utils';
+import { AnalyzerPanelComponent } from './analyzer-panel.component';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -21,7 +22,7 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent],
+  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent],
   providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',
@@ -30,6 +31,7 @@ export class BuilderComponent implements OnInit, OnDestroy {
   readonly store = inject(BuilderStore);
   readonly data = inject(DataStore);
   readonly showData = signal(false);
+  readonly showCheck = signal(false);
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
