@@ -18,6 +18,7 @@ import com.appforge.backend.common.ApiException;
 import com.appforge.backend.data.DataDtos.CollectionRequest;
 import com.appforge.backend.data.DataDtos.CollectionResponse;
 import com.appforge.backend.data.DataDtos.FieldDef;
+import com.appforge.backend.data.DataDtos.PublicCollection;
 import com.appforge.backend.data.DataDtos.RecordRequest;
 import com.appforge.backend.data.DataDtos.RecordResponse;
 import com.appforge.backend.project.ProjectRepository;
@@ -139,6 +140,36 @@ public class DataService {
         owned(userId, projectId);
         collection(projectId, collectionId);
         records.delete(record(collectionId, recordId));
+    }
+
+    // ---------- public access (the caller has already checked that the project is published) ----------
+
+    @Transactional(readOnly = true)
+    public List<PublicCollection> publicCollections(long projectId) {
+        return collections.findByProjectIdOrderByIdAsc(projectId).stream()
+                .map(c -> new PublicCollection(c.getName(), json.readTree(c.getFields()))).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<RecordResponse> publicRecords(long projectId, String collectionName) {
+        DataCollection c = byName(projectId, collectionName);
+        return records.findByCollectionIdOrderByIdAsc(c.getId()).stream().map(this::toResponse).toList();
+    }
+
+    /** Visitors may only add records (same validation and limits as the owner); never edit or delete. */
+    @Transactional
+    public RecordResponse publicCreateRecord(long projectId, String collectionName, RecordRequest req) {
+        DataCollection c = byName(projectId, collectionName);
+        if (records.countByCollectionId(c.getId()) >= MAX_RECORDS_PER_COLLECTION) {
+            throw new ApiException(HttpStatus.CONFLICT, "Record limit reached (" + MAX_RECORDS_PER_COLLECTION + ")");
+        }
+        validateRecord(c, req.data());
+        return toResponse(records.save(new DataRecord(c.getId(), req.data().toString())));
+    }
+
+    private DataCollection byName(long projectId, String name) {
+        return collections.findByProjectIdAndName(projectId, name)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Collection not found"));
     }
 
     // ---------- validation ----------

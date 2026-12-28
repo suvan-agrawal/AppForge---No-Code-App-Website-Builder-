@@ -75,6 +75,13 @@ public class ProjectService {
     }
 
     @Transactional
+    public ProjectResponse setPublished(long userId, long projectId, boolean published) {
+        Project project = owned(userId, projectId);
+        project.setPublished(published);
+        return ProjectResponse.of(project);
+    }
+
+    @Transactional
     public void delete(long userId, long projectId) {
         Project project = owned(userId, projectId);
         pages.deleteByProjectId(project.getId());
