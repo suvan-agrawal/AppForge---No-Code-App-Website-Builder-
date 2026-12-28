@@ -15,9 +15,14 @@ public final class ProjectDtos {
     public record ProjectRequest(@NotBlank @Size(max = 100) String name) {
     }
 
-    public record ProjectResponse(Long id, String name, String slug, Instant createdAt, Instant updatedAt) {
+    public record PublishRequest(boolean published) {
+    }
+
+    public record ProjectResponse(Long id, String name, String slug, boolean published, Instant createdAt,
+            Instant updatedAt) {
         static ProjectResponse of(Project p) {
-            return new ProjectResponse(p.getId(), p.getName(), p.getSlug(), p.getCreatedAt(), p.getUpdatedAt());
+            return new ProjectResponse(p.getId(), p.getName(), p.getSlug(), p.isPublished(), p.getCreatedAt(),
+                    p.getUpdatedAt());
         }
     }
 

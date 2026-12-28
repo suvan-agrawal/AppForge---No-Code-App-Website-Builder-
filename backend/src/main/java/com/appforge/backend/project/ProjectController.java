@@ -20,6 +20,7 @@ import com.appforge.backend.project.ProjectDtos.PageResponse;
 import com.appforge.backend.project.ProjectDtos.PageSummary;
 import com.appforge.backend.project.ProjectDtos.ProjectRequest;
 import com.appforge.backend.project.ProjectDtos.ProjectResponse;
+import com.appforge.backend.project.ProjectDtos.PublishRequest;
 import com.appforge.backend.project.ProjectDtos.UpdatePageRequest;
 
 import jakarta.validation.Valid;
@@ -58,6 +59,12 @@ public class ProjectController {
     public ProjectResponse rename(@AuthenticationPrincipal Jwt jwt, @PathVariable long projectId,
             @Valid @RequestBody ProjectRequest req) {
         return service.rename(uid(jwt), projectId, req);
+    }
+
+    @PutMapping("/{projectId}/published")
+    public ProjectResponse setPublished(@AuthenticationPrincipal Jwt jwt, @PathVariable long projectId,
+            @RequestBody PublishRequest req) {
+        return service.setPublished(uid(jwt), projectId, req.published());
     }
 
     @DeleteMapping("/{projectId}")

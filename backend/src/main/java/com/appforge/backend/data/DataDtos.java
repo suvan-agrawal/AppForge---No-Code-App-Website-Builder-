@@ -37,6 +37,10 @@ public final class DataDtos {
         }
     }
 
+    /** What a visitor of a published site needs to know about a collection. */
+    public record PublicCollection(String name, JsonNode fields) {
+    }
+
     public record RecordRequest(@NotNull JsonNode data) {
     }
 

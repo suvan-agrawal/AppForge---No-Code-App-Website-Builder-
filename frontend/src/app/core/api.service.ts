@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { Collection, CollectionField, ComponentNode, DataRecord, PageDetail, PageSummary, Project } from './models';
+import { Collection, CollectionField, ComponentNode, DataRecord, PageDetail, PageSummary, Project, PublicSite } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class ApiService {
@@ -84,5 +84,27 @@ export class ApiService {
 
   deleteRecord(projectId: number, collectionId: number, id: number): Observable<void> {
     return this.http.delete<void>(`/api/projects/${projectId}/collections/${collectionId}/records/${id}`);
+  }
+
+  setPublished(id: number, published: boolean): Observable<Project> {
+    return this.http.put<Project>(`/api/projects/${id}/published`, { published });
+  }
+
+  // ----- public (no login) -----
+
+  getPublicSite(slug: string): Observable<PublicSite> {
+    return this.http.get<PublicSite>(`/api/public/sites/${encodeURIComponent(slug)}`);
+  }
+
+  listPublicRecords(slug: string, collection: string): Observable<DataRecord[]> {
+    return this.http.get<DataRecord[]>(this.publicRecordsUrl(slug, collection));
+  }
+
+  createPublicRecord(slug: string, collection: string, data: Record<string, unknown>): Observable<DataRecord> {
+    return this.http.post<DataRecord>(this.publicRecordsUrl(slug, collection), { data });
+  }
+
+  private publicRecordsUrl(slug: string, collection: string): string {
+    return `/api/public/sites/${encodeURIComponent(slug)}/collections/${encodeURIComponent(collection)}/records`;
   }
 }

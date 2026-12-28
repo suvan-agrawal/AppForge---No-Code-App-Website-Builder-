@@ -179,10 +179,17 @@ export const PAGE_LINK_PREFIX = 'page:';
 
 /**
  * Links to other pages are stored as "page:<path>" so they survive renames of the site URL.
- * The editor can't navigate, so they render as "#" here; the publish step will resolve them.
+ * The editor can't navigate, so they render as "#" there; on a published site they become /site/<slug>/<path>.
  */
-export function resolveHref(url: string): string {
-  return url.startsWith(PAGE_LINK_PREFIX) ? '#' : url;
+export function resolveHref(url: string, siteSlug: string | null = null): string {
+  if (!url.startsWith(PAGE_LINK_PREFIX)) {
+    return url;
+  }
+  if (siteSlug === null) {
+    return '#';
+  }
+  const path = url.slice(PAGE_LINK_PREFIX.length);
+  return `/site/${encodeURIComponent(siteSlug)}/${encodeURIComponent(path)}`;
 }
 
 export interface NavLink {

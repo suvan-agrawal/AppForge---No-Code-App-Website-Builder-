@@ -27,6 +27,10 @@ public class Project {
     @Column(nullable = false, unique = true, length = 80)
     private String slug;
 
+    // The default lets "ddl-auto=update" add this column to a table that already has rows
+    @Column(nullable = false, columnDefinition = "boolean not null default false")
+    private boolean published;
+
     @Column(nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
 
@@ -47,6 +51,11 @@ public class Project {
         this.updatedAt = Instant.now();
     }
 
+    public void setPublished(boolean published) {
+        this.published = published;
+    }
+
+    public boolean isPublished() { return published; }
     public Long getId() { return id; }
     public Long getOwnerId() { return ownerId; }
     public String getName() { return name; }

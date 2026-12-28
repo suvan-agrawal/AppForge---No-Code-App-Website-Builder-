@@ -11,6 +11,8 @@ public interface DataCollectionRepository extends JpaRepository<DataCollection, 
 
     Optional<DataCollection> findByIdAndProjectId(Long id, Long projectId);
 
+    Optional<DataCollection> findByProjectIdAndName(Long projectId, String name);
+
     boolean existsByProjectIdAndName(Long projectId, String name);
 
     long countByProjectId(Long projectId);

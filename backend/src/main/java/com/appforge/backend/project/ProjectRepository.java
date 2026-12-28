@@ -15,4 +15,7 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     long countByOwnerId(Long ownerId);
 
     boolean existsBySlug(String slug);
+
+    // Public lookups only ever see published projects
+    Optional<Project> findBySlugAndPublishedTrue(String slug);
 }
