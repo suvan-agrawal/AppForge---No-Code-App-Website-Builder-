@@ -48,6 +48,7 @@ import { COMPONENTS } from './component-registry';
   private readonly categories: [string, string[]][] = [
     ['Layout', ['container']],
     ['Content', ['navbar', 'text', 'image', 'button']],
+    ['Sections', ['hero', 'features', 'pricing', 'testimonials', 'faq', 'gallery', 'video', 'contact', 'footer']],
     ['Data', ['form', 'list', 'table', 'chart', 'stat']],
   ];
   readonly groups = this.categories.map(([title, types]) => ({
