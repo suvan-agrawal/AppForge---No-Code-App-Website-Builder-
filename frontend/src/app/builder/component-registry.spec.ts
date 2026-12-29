@@ -15,6 +15,12 @@ describe('component registry', () => {
     }
   });
 
+  it('includes the section blocks', () => {
+    expect(COMPONENTS.map((c) => c.type)).toEqual(
+      jasmine.arrayContaining(['hero', 'features', 'pricing', 'testimonials', 'faq', 'gallery', 'video', 'contact', 'footer']),
+    );
+  });
+
   it('includes the data-bound components', () => {
     expect(COMPONENTS.map((c) => c.type)).toEqual(jasmine.arrayContaining(['list', 'form', 'table', 'chart', 'stat']));
   });

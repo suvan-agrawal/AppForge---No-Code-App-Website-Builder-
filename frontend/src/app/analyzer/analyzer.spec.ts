@@ -13,6 +13,22 @@ const col = (name: string, recordCount = 1): Collection => ({
 });
 
 describe('analyze', () => {
+  it('counts a hero as the main heading and checks section blocks', () => {
+    const page = root([
+      node('navbar'),
+      node('hero', { heading: 'Welcome', buttonLabel: 'Go', buttonLink: '#' }),
+      node('features', { items: '' }),
+      node('video', { url: 'https://evil.example/x' }),
+      node('contact', { email: 'nope' }),
+    ]);
+    const messages = analyze(page, [], true).issues.map((i) => i.message).join('|');
+    expect(messages).not.toContain('main heading');
+    expect(messages).toContain('hero button');
+    expect(messages).toContain('no items');
+    expect(messages).toContain('YouTube or Vimeo');
+    expect(messages).toContain('valid email');
+  });
+
   it('flags an empty page with score 0', () => {
     const r = analyze(root([]), [], true);
     expect(r.score).toBe(0);

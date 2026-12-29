@@ -1,3 +1,4 @@
+import { mailtoHref, parseItems, parseLines, videoEmbedUrl } from '../builder/blocks';
 import { Collection, ComponentNode } from '../core/models';
 
 export type Severity = 'error' | 'warning' | 'tip';
@@ -44,11 +45,11 @@ export function analyze(root: ComponentNode, collections: Collection[], publishe
     add('warning', 'Add a navbar so visitors can find their way around.');
   }
 
-  const h1s = nodes.filter((n) => n.type === 'text' && s(n, 'tag') === 'h1');
+  const h1s = nodes.filter((n) => (n.type === 'text' && s(n, 'tag') === 'h1') || (n.type === 'hero' && s(n, 'heading')));
   if (h1s.length === 0) {
-    add('warning', 'Add one main heading (Heading / Text set to h1) so visitors and search engines know what the page is about.');
+    add('warning', 'Add one main heading (Heading / Text set to h1, or a Hero) so visitors and search engines know what the page is about.');
   } else if (h1s.length > 1) {
-    h1s.slice(1).forEach((n) => add('warning', 'Use only one h1 per page; make this an h2.', n));
+    h1s.slice(1).forEach((n) => add('warning', 'Use only one h1 per page (a Hero counts as one); make this an h2.', n));
   }
 
   for (const n of nodes) {
@@ -68,6 +69,36 @@ export function analyze(root: ComponentNode, collections: Collection[], publishe
         }
         break;
       }
+      case 'hero': {
+        const link = s(n, 'buttonLink');
+        if (s(n, 'buttonLabel') && (!link || link === '#')) {
+          add('warning', `The hero button "${s(n, 'buttonLabel')}" does not link anywhere yet.`, n);
+        }
+        break;
+      }
+      case 'features':
+      case 'pricing':
+      case 'testimonials':
+      case 'faq':
+        if (parseItems(s(n, 'items')).length === 0) {
+          add('tip', `This ${n.type} block has no items yet. Add one per line in Properties.`, n);
+        }
+        break;
+      case 'gallery':
+        if (parseLines(s(n, 'images')).length === 0) {
+          add('tip', 'This gallery has no images yet.', n);
+        }
+        break;
+      case 'video':
+        if (!videoEmbedUrl(s(n, 'url'))) {
+          add('error', 'The video link is not a valid YouTube or Vimeo link.', n);
+        }
+        break;
+      case 'contact':
+        if (!mailtoHref(s(n, 'email'))) {
+          add('warning', 'The contact block has no valid email address, so visitors cannot reach you.', n);
+        }
+        break;
       case 'text':
         if (!s(n, 'value')) {
           add('tip', 'This text block is empty.', n);

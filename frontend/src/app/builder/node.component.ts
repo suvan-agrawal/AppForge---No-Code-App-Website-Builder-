@@ -1,8 +1,10 @@
 import { Component, computed, inject, input } from '@angular/core';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import { ComponentNode } from '../core/models';
+import { backgroundOf, mailtoHref, parseItems, parseLines, splitList, videoEmbedUrl } from './blocks';
 import { BuilderStore, DropTarget } from './builder.store';
-import { getDef, parseLinks, resolveHref } from './component-registry';
+import { FONT_STACKS, getDef, parseLinks, resolveHref } from './component-registry';
 import { DataWidgetComponent } from './data-widget.component';
 
 /**
@@ -32,6 +34,32 @@ export class NodeComponent {
     this.node().props['direction'] === 'row' ? 'row' : 'column',
   );
   readonly links = computed(() => parseLinks(this.str('links')));
+  readonly items = computed(() => parseItems(this.str('items')));
+  readonly images = computed(() => parseLines(this.str('images')));
+  readonly video = computed<SafeResourceUrl | null>(() => {
+    const embed = videoEmbedUrl(this.str('url'));
+    // Only URLs built by videoEmbedUrl (YouTube/Vimeo with a validated id) are ever trusted
+    return embed ? this.sanitizer.bypassSecurityTrustResourceUrl(embed) : null;
+  });
+  readonly mailto = computed(() => mailtoHref(this.str('email')));
+  private readonly sanitizer = inject(DomSanitizer);
+
+  fill(from = 'background', to = 'background2'): string {
+    return backgroundOf(this.str(from), this.str(to));
+  }
+
+  font(): string {
+    return FONT_STACKS[this.str('font', 'default')] ?? 'inherit';
+  }
+
+  features(item: string[]): string[] {
+    // "Icon | Title | Text"; with only two parts there is no icon
+    return item.length >= 3 ? item : ['', item[0] ?? '', item[1] ?? ''];
+  }
+
+  list(text: string | undefined): string[] {
+    return splitList(text ?? '');
+  }
 
   href(url: string): string {
     return resolveHref(url, this.store.siteSlug());

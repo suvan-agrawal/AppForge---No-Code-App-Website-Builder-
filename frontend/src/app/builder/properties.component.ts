@@ -68,6 +68,12 @@ import { DataStore } from './data.store';
             @case ('color') {
               <input type="color" [value]="text(f)" (input)="setText(f, $event)" />
             }
+            @case ('optcolor') {
+              <div class="optcolor">
+                <input type="color" [value]="text(f) || '#ffffff'" (input)="setText(f, $event)" />
+                <button type="button" [disabled]="!text(f)" (click)="clear(f)">{{ text(f) ? 'Clear' : 'Not set' }}</button>
+              </div>
+            }
             @default {
               <input type="text" [value]="text(f)" (input)="setText(f, $event)" />
             }
@@ -96,6 +102,9 @@ import { DataStore } from './data.store';
     input, textarea, select {
       font: inherit; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; box-sizing: border-box;
     }
+    .optcolor { display: flex; gap: 8px; align-items: center; }
+    .optcolor button { padding: 6px 10px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; }
+    .optcolor button:disabled { opacity: 0.5; cursor: default; }
     input[type='color'] { padding: 2px; height: 34px; }
     .actions { display: flex; gap: 8px; margin-top: 8px; }
     .actions button { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; }
@@ -154,6 +163,13 @@ export class PropertiesComponent {
     const n = this.node();
     if (n) {
       this.store.updateProp(n.id, f.key, (event.target as HTMLInputElement).value);
+    }
+  }
+
+  clear(f: FieldDef): void {
+    const n = this.node();
+    if (n) {
+      this.store.updateProp(n.id, f.key, '');
     }
   }
 

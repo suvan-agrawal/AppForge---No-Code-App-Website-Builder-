@@ -27,7 +27,7 @@
       </nav>
     }
     @case ('text') {
-      <div class="text" [style.text-align]="str('align', 'left')" [style.color]="str('color')">
+      <div class="text" [style.text-align]="str('align', 'left')" [style.color]="str('color')" [style.font-family]="font()">
         @switch (str('tag', 'p')) {
           @case ('h1') {
             <h1>{{ str('value') }}</h1>
@@ -69,7 +69,7 @@
         [class.shadow-soft]="str('shadow') === 'soft'"
         [class.shadow-strong]="str('shadow') === 'strong'"
         [style.border-radius.px]="num('radius', 0)"
-        [style.background]="str('background')"
+        [style.background]="fill()"
         [style.padding.px]="num('padding', 16)"
         [style.flex-direction]="direction()"
         [style.gap.px]="num('gap', 12)"
@@ -97,6 +97,157 @@
     }
     @case ('stat') {
       <app-data-widget [node]="node()" />
+    }
+    @case ('hero') {
+      <section class="hero" [class.left]="str('align') === 'left'" [style.background]="fill()" [style.color]="str('color')">
+        <div class="hero-text">
+          <h1>{{ str('heading') }}</h1>
+          <p>{{ str('subheading') }}</p>
+          @if (str('buttonLabel')) {
+            <a class="btn hero-btn" [href]="href(str('buttonLink', '#'))" draggable="false" [style.color]="str('background')">{{
+              str('buttonLabel')
+            }}</a>
+          }
+        </div>
+        @if (str('image')) {
+          <img class="hero-img" [src]="str('image')" [alt]="str('heading')" draggable="false" />
+        }
+      </section>
+    }
+    @case ('features') {
+      <section class="block" [style.background]="str('background')" [style.color]="str('color')">
+        @if (str('title')) {
+          <h2 class="block-title">{{ str('title') }}</h2>
+        }
+        <div class="grid" [style.grid-template-columns]="'repeat(' + num('columns', 3) + ', minmax(0, 1fr))'">
+          @for (item of items(); track $index) {
+            <article class="card">
+              @if (features(item)[0]) {
+                <div class="card-icon">{{ features(item)[0] }}</div>
+              }
+              <h3>{{ features(item)[1] }}</h3>
+              <p>{{ features(item)[2] }}</p>
+            </article>
+          }
+        </div>
+      </section>
+    }
+    @case ('pricing') {
+      <section class="block" [style.background]="str('background')" [style.color]="str('color')">
+        @if (str('title')) {
+          <h2 class="block-title">{{ str('title') }}</h2>
+        }
+        <div class="grid pricing">
+          @for (item of items(); track $index; let i = $index) {
+            <article class="card plan" [class.highlight]="num('highlight', 0) === i + 1">
+              <h3>{{ item[0] }}</h3>
+              <div class="price">{{ item[1] }}</div>
+              <ul>
+                @for (feature of list(item[2]); track $index) {
+                  <li>{{ feature }}</li>
+                }
+              </ul>
+              @if (str('buttonLabel')) {
+                <a class="btn plan-btn" [href]="href(str('buttonLink', '#'))" draggable="false">{{ str('buttonLabel') }}</a>
+              }
+            </article>
+          }
+        </div>
+      </section>
+    }
+    @case ('testimonials') {
+      <section class="block" [style.background]="str('background')" [style.color]="str('color')">
+        @if (str('title')) {
+          <h2 class="block-title">{{ str('title') }}</h2>
+        }
+        <div class="grid quotes">
+          @for (item of items(); track $index) {
+            <figure class="card quote">
+              <blockquote>“{{ item[0] }}”</blockquote>
+              <figcaption>
+                <strong>{{ item[1] }}</strong>
+                @if (item[2]) {
+                  <span>{{ item[2] }}</span>
+                }
+              </figcaption>
+            </figure>
+          }
+        </div>
+      </section>
+    }
+    @case ('faq') {
+      <section class="block narrow" [style.background]="str('background')" [style.color]="str('color')">
+        @if (str('title')) {
+          <h2 class="block-title">{{ str('title') }}</h2>
+        }
+        @for (item of items(); track $index) {
+          <details class="faq-item">
+            <summary>{{ item[0] }}</summary>
+            <p>{{ item[1] }}</p>
+          </details>
+        }
+      </section>
+    }
+    @case ('gallery') {
+      <section class="block" [style.background]="str('background')" [style.color]="str('color')">
+        @if (str('title')) {
+          <h2 class="block-title">{{ str('title') }}</h2>
+        }
+        <div class="grid" [style.grid-template-columns]="'repeat(' + num('columns', 2) + ', minmax(0, 1fr))'">
+          @for (src of images(); track $index) {
+            <img class="gallery-img" [src]="src" alt="" [style.border-radius.px]="num('radius', 12)" draggable="false" />
+          }
+        </div>
+      </section>
+    }
+    @case ('video') {
+      <section class="block narrow">
+        @if (str('title')) {
+          <h2 class="block-title">{{ str('title') }}</h2>
+        }
+        @if (video(); as src) {
+          <div class="video-frame">
+            <iframe [src]="src" title="Video" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        } @else {
+          <p class="video-missing">Paste a YouTube or Vimeo link in Properties.</p>
+        }
+      </section>
+    }
+    @case ('contact') {
+      <section class="block narrow" [style.background]="str('background')" [style.color]="str('color')">
+        <h2 class="block-title">{{ str('title') }}</h2>
+        <p class="contact-text">{{ str('text') }}</p>
+        <ul class="contact-list">
+          @if (str('email')) {
+            <li>✉️ {{ str('email') }}</li>
+          }
+          @if (str('phone')) {
+            <li>📞 {{ str('phone') }}</li>
+          }
+          @if (str('address')) {
+            <li>📍 {{ str('address') }}</li>
+          }
+        </ul>
+        @if (str('buttonLabel') && mailto()) {
+          <a class="btn contact-btn" [href]="mailto()" draggable="false">{{ str('buttonLabel') }}</a>
+        }
+      </section>
+    }
+    @case ('footer') {
+      <footer class="footer" [style.background]="str('background')" [style.color]="str('color')">
+        <div class="footer-top">
+          <strong>{{ str('brand') }}</strong>
+          <ul>
+            @for (link of links(); track $index) {
+              <li>
+                <a [href]="href(link.url)" draggable="false" [style.color]="str('color')">{{ link.label }}</a>
+              </li>
+            }
+          </ul>
+        </div>
+        <small>{{ str('text') }}</small>
+      </footer>
     }
     @default {
       <div class="unknown">Unknown component: {{ node().type }}</div>
