@@ -196,6 +196,19 @@ export class BuilderStore {
     }
   }
 
+  /** Sets several props in one undo step (used by theme presets). */
+  updateProps(id: string, patch: Record<string, unknown>): void {
+    this.commit((draft) => {
+      const node = findNode(draft, id);
+      if (!node) {
+        return false;
+      }
+      node.props = { ...node.props, ...patch };
+      return true;
+    });
+    this.lastEdit = null;
+  }
+
   // ---------- undo / redo ----------
 
   undo(): void {

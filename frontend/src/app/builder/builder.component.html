@@ -27,6 +27,7 @@
   </button>
 
   <span class="spacer"></span>
+  <button type="button" (click)="showTheme.set(true)" title="Colours and font for the whole site">🎨 Theme</button>
   <button type="button" (click)="showCheck.set(true)" title="Get tips to improve this page">✔ Check</button>
   @if (project()?.published) {
     <a class="live-link" [href]="siteUrl()" target="_blank" rel="noopener" title="Open your published site">{{ siteUrl() }}</a>
@@ -49,6 +50,10 @@
 
 @if (showCheck()) {
   <app-analyzer-panel [published]="!!project()?.published" (closed)="showCheck.set(false)" />
+}
+
+@if (showTheme()) {
+  <app-theme-panel [projectId]="projectIdValue" [currentPageId]="pageId()" (closed)="showTheme.set(false)" />
 }
 
 @if (showData()) {
@@ -78,7 +83,7 @@
     @if (loading()) {
       <p class="loading">Loading…</p>
     } @else {
-      <div class="sheet" [class.tablet]="store.device() === 'tablet'" [class.mobile]="store.device() === 'mobile'" [class.drop-end]="store.dropTarget()?.parentId === rootId && !(store.root().children?.length)">
+      <div class="sheet" [style]="themeStyle()" [class.tablet]="store.device() === 'tablet'" [class.mobile]="store.device() === 'mobile'" [class.drop-end]="store.dropTarget()?.parentId === rootId && !(store.root().children?.length)">
         @for (child of store.root().children ?? []; track child.id; let i = $index; let isLast = $last) {
           <app-node [node]="child" [parentId]="rootId" [index]="i" [last]="isLast" axis="column" />
         } @empty {

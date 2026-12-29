@@ -1,9 +1,10 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
 import { BuilderStore } from '../builder/builder.store';
 import { DataStore } from '../builder/data.store';
 import { NodeComponent } from '../builder/node.component';
+import { readTheme, themeStyle } from '../builder/theme';
 import { ROOT_ID } from '../builder/tree-utils';
 import { ApiService } from '../core/api.service';
 import { PublicSite } from '../core/models';
@@ -40,7 +41,7 @@ export function pickPage<T extends { path: string }>(pages: T[], path: string | 
           <p><a [href]="'/site/' + site()!.slug">Back to the home page</a></p>
         </div>
       } @else {
-        <main class="page">
+        <main class="page" [style]="themeStyle()">
           @for (child of store.root().children ?? []; track child.id; let i = $index; let isLast = $last) {
             <app-node [node]="child" [parentId]="rootId" [index]="i" [last]="isLast" axis="column" />
           }
@@ -60,6 +61,7 @@ export class SiteComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
 
   readonly rootId = ROOT_ID;
+  readonly themeStyle = computed(() => themeStyle(readTheme(this.store.root().props)));
   readonly site = signal<PublicSite | null>(null);
   readonly state = signal<'loading' | 'ready' | 'notfound' | 'error'>('loading');
   readonly pageMissing = signal(false);

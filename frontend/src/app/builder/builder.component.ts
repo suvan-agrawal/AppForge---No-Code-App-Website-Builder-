@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
@@ -14,6 +14,8 @@ import { PaletteComponent } from './palette.component';
 import { PropertiesComponent } from './properties.component';
 import { ROOT_ID } from './tree-utils';
 import { AnalyzerPanelComponent } from './analyzer-panel.component';
+import { ThemePanelComponent } from './theme-panel.component';
+import { readTheme, themeStyle } from './theme';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
@@ -22,7 +24,7 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent],
+  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
   providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',
@@ -32,6 +34,8 @@ export class BuilderComponent implements OnInit, OnDestroy {
   readonly data = inject(DataStore);
   readonly showData = signal(false);
   readonly showCheck = signal(false);
+  readonly showTheme = signal(false);
+  readonly themeStyle = computed(() => themeStyle(readTheme(this.store.root().props)));
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -82,6 +86,10 @@ export class BuilderComponent implements OnInit, OnDestroy {
   readonly devices: DeviceWidth[] = ['desktop', 'tablet', 'mobile'];
 
   private projectId = 0;
+
+  get projectIdValue(): number {
+    return this.projectId;
+  }
   private readonly autosave = new Debounce(AUTOSAVE_DELAY_MS, () => this.save());
 
   ngOnInit(): void {
