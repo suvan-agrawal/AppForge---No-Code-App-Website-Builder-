@@ -58,6 +58,12 @@ Manage collections and records from the **Data** button in the builder.
 
 The **Check** button in the builder runs `analyzer/analyzer.ts` on the current page. It is a pure function: it walks the page tree and your collections and returns a score (0-100) plus tips, each with a severity (error / warning / tip). Rules include: no navbar, missing or multiple main headings, images without alt text or still using placeholder images, buttons with no link, forms/lists/charts bound to a missing collection or field, empty forms, very long pages, and unpublished sites. Nothing is sent to the server.
 
+## 6b. Section blocks, themes and business templates (steps 12-13)
+
+- **Section blocks** (hero, features, pricing, testimonials, FAQ, gallery, video, contact, footer) are ready-made page sections. Multi-item blocks store their content as one line per item, e.g. `Name | Price | feature; feature`, parsed by `builder/blocks.ts`. Video accepts only YouTube/Vimeo links, turned into a safe embed URL.
+- **Theme** (🎨 Theme button): accent colour, page background, text colour and font are saved as `themePrimary`, `themeBackground`, `themeText`, `themeFont` props on the page's root node, so no backend change is needed. `builder/theme.ts` turns them into inline styles (including the CSS variable `--af-primary`) on the builder sheet and the published page. Values are checked against a hex regex and a font allowlist. "Apply to all pages" copies the theme to every page.
+- **Business templates** (`templates/business-templates.ts`) are built from section blocks and carry a `theme`; `buildPageContent(page, theme)` writes it onto the root when a project is created.
+
 ## 7. Security in short
 
 - Passwords are hashed; login returns a JWT that the frontend sends on every owner request.

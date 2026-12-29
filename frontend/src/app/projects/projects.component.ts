@@ -182,7 +182,7 @@ export class ProjectsComponent implements OnInit {
   private readonly router = inject(Router);
 
   readonly templates = TEMPLATES;
-  readonly categories = ['All', 'Website', 'App', 'Dashboard'];
+  readonly categories = ['All', 'Website', 'Business', 'App', 'Dashboard'];
   readonly category = signal('All');
   readonly visibleTemplates = computed(() =>
     this.templates.filter((t) => t.id !== 'blank' && (this.category() === 'All' || t.category === this.category())),

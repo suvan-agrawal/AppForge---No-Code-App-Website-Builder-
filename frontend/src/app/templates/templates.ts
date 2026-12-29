@@ -1,5 +1,7 @@
 import { ComponentNode, CollectionField } from '../core/models';
 import { ROOT_ID, cloneWithNewIds } from '../builder/tree-utils';
+import { Theme, themeToProps } from '../builder/theme';
+import { BUSINESS_TEMPLATES } from './business-templates';
 
 export interface TemplatePage {
   name: string;
@@ -18,12 +20,14 @@ export interface Template {
   id: string;
   name: string;
   description: string;
-  category: 'Start' | 'Website' | 'App' | 'Dashboard';
+  category: 'Start' | 'Website' | 'Business' | 'App' | 'Dashboard';
   emoji: string;
   /** CSS gradient used for the card thumbnail. */
   gradient: string;
   collections: TemplateCollection[];
   pages: TemplatePage[];
+  /** Site-wide look applied to every page of the template. */
+  theme?: Theme;
 }
 
 const n = (type: string, props: Record<string, unknown>, children?: ComponentNode[]): ComponentNode => ({
@@ -50,7 +54,7 @@ const statRow = (collection: string, stats: [string, string, string?][]) =>
     '#f6f7fb',
   );
 
-export const TEMPLATES: Template[] = [
+const CORE_TEMPLATES: Template[] = [
   {
     id: 'blank',
     name: 'Blank canvas',
@@ -275,6 +279,8 @@ export const TEMPLATES: Template[] = [
 ];
 
 /** Builds a page root (with fresh unique ids) from a template page. */
-export function buildPageContent(page: TemplatePage): ComponentNode {
-  return { id: ROOT_ID, type: 'root', props: {}, children: page.content.map(cloneWithNewIds) };
+export const TEMPLATES: Template[] = [...CORE_TEMPLATES, ...BUSINESS_TEMPLATES];
+
+export function buildPageContent(page: TemplatePage, theme?: Theme): ComponentNode {
+  return { id: ROOT_ID, type: 'root', props: theme ? themeToProps(theme) : {}, children: page.content.map(cloneWithNewIds) };
 }

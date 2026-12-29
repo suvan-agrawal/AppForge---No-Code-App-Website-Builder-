@@ -1,4 +1,5 @@
 import { COMPONENTS } from '../builder/component-registry';
+import { readTheme } from '../builder/theme';
 import { ComponentNode } from '../core/models';
 import { TEMPLATES, buildPageContent } from './templates';
 
@@ -12,6 +13,18 @@ describe('templates', () => {
     expect(new Set(TEMPLATES.map((t) => t.id)).size).toBe(TEMPLATES.length);
     for (const t of TEMPLATES) {
       expect(t.pages[0].path).toBe('home');
+    }
+  });
+
+  it('business templates carry a valid theme and use section blocks', () => {
+    const business = TEMPLATES.filter((t) => t.category === 'Business');
+    expect(business.length).toBeGreaterThanOrEqual(6);
+    for (const t of business) {
+      expect(t.theme).withContext(t.id).toBeDefined();
+      const root = buildPageContent(t.pages[0], t.theme);
+      expect(readTheme(root.props).primary).toBe(t.theme!.primary);
+      expect(root.children!.some((c) => c.type === 'hero')).withContext(t.id).toBeTrue();
+      expect(root.children!.some((c) => c.type === 'footer')).withContext(t.id).toBeTrue();
     }
   });
 

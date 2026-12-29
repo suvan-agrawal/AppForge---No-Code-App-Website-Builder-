@@ -25,7 +25,7 @@ export class TemplateService {
       const pages = await firstValueFrom(this.api.listPages(project.id));
       const home = pages[0];
       for (const [i, tp] of template.pages.entries()) {
-        const content = buildPageContent(tp);
+        const content = buildPageContent(tp, template.theme);
         if (i === 0) {
           await firstValueFrom(this.api.savePage(project.id, home.id, content));
         } else {
