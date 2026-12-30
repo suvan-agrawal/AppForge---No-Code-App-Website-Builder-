@@ -67,17 +67,91 @@
     }
   }
 
-  .devices {
+  .group {
     display: flex;
-    gap: 4px;
-    text-transform: capitalize;
+    align-items: center;
+    gap: 6px;
   }
 
-  .sep {
-    width: 1px;
-    align-self: stretch;
-    background: #e2e8f0;
-    margin: 0 4px;
+  .title {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pages {
+    max-width: 170px;
+  }
+
+  button.icon {
+    width: 34px;
+    padding: 7px 0;
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  .segmented {
+    display: flex;
+    background: #f1f2f8;
+    border-radius: 10px;
+    padding: 3px;
+    text-transform: capitalize;
+
+    button {
+      border-color: transparent;
+      background: transparent;
+      padding: 4px 10px;
+      font-size: 0.85rem;
+
+      &.active {
+        background: #fff;
+        box-shadow: var(--shadow-sm);
+        border-color: transparent;
+      }
+    }
+  }
+
+  .menu {
+    position: relative;
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 7px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      user-select: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background: var(--brand-soft);
+      }
+    }
+
+    .menu-list {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 160px;
+      display: grid;
+      gap: 2px;
+      padding: 6px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      z-index: 10;
+      animation: fade-up 0.15s both;
+
+      button {
+        text-align: left;
+        border-color: transparent;
+      }
+    }
   }
 
   .spacer {
@@ -86,16 +160,24 @@
 
   .live-link {
     font-size: 0.8rem;
-    color: #2563eb;
-    max-width: 260px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-weight: 600;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 5px 10px;
+    border-radius: 999px;
+    text-decoration: none;
     white-space: nowrap;
   }
 
   .status {
     font-size: 0.85rem;
     color: #64748b;
+    min-width: 56px;
+    text-align: right;
+
+    &.dirty {
+      color: #b45309;
+    }
 
     &.err {
       color: #b91c1c;
