@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.appforge.backend.asset.AssetService;
 import com.appforge.backend.common.ApiException;
 import com.appforge.backend.data.DataService;
 import com.appforge.backend.project.ProjectDtos.CreatePageRequest;
@@ -35,12 +36,15 @@ public class ProjectService {
     private final ProjectRepository projects;
     private final PageRepository pages;
     private final DataService data;
+    private final AssetService assets;
     private final ObjectMapper json;
 
-    public ProjectService(ProjectRepository projects, PageRepository pages, DataService data, ObjectMapper json) {
+    public ProjectService(ProjectRepository projects, PageRepository pages, DataService data, AssetService assets,
+            ObjectMapper json) {
         this.projects = projects;
         this.pages = pages;
         this.data = data;
+        this.assets = assets;
         this.json = json;
     }
 
@@ -86,6 +90,7 @@ public class ProjectService {
         Project project = owned(userId, projectId);
         pages.deleteByProjectId(project.getId());
         data.deleteAllForProject(project.getId());
+        assets.deleteAllForProject(project.getId());
         projects.delete(project);
     }
 
