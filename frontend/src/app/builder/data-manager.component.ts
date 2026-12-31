@@ -117,8 +117,14 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
   styles: [
     `
       :host { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; }
-      .backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
-      .panel { position: relative; background: #fff; border-radius: 10px; width: min(900px, 94vw); height: min(620px, 88vh); display: flex; flex-direction: column; padding: 1rem 1.25rem; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+      .backdrop { position: absolute; inset: 0; background: rgba(15, 16, 36, 0.55); backdrop-filter: blur(3px); }
+      .panel { position: relative; background: #fff; border-radius: 16px; width: min(900px, 94vw); height: min(620px, 88vh); display: flex; flex-direction: column; padding: 1.2rem 1.4rem; box-shadow: 0 30px 80px rgba(15,16,36,.4); }
+      button, input, select { font: inherit; border: 1px solid var(--line, #e4e6f5); border-radius: 8px; padding: 0.4rem 0.7rem; background: #fff; cursor: pointer; }
+      input, select { cursor: text; }
+      button:hover:not(:disabled) { border-color: var(--brand, #6d4aff); }
+      input:focus, select:focus { outline: 2px solid var(--brand-soft, #e9e4ff); border-color: var(--brand, #6d4aff); }
+      header button { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
+      th { background: #f6f6fc; }
       header { display: flex; justify-content: space-between; align-items: center; }
       h2, h3 { margin: 0; }
       .hint { color: #666; font-size: 0.85rem; margin: 0.4rem 0; }
@@ -126,8 +132,8 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
       .body { display: flex; gap: 1rem; flex: 1; min-height: 0; }
       .list { display: flex; flex-direction: column; gap: 0.3rem; width: 190px; overflow-y: auto; }
       .list button { text-align: left; display: flex; justify-content: space-between; }
-      .list button.active { background: #e8eefc; border-color: #4a6cf7; }
-      .list .new { color: #4a6cf7; }
+      .list button.active { background: var(--brand-soft, #e9e4ff); border-color: var(--brand, #6d4aff); font-weight: 600; }
+      .list .new { color: var(--brand, #6d4aff); border-style: dashed; }
       .detail { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.5rem; overflow-y: auto; }
       .dhead { display: flex; gap: 0.5rem; align-items: center; }
       .dhead h3 { flex: 1; }
@@ -141,7 +147,7 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
       .frow input { flex: 1; }
       .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
       .danger { color: #b3261e; }
-      .primary { background: #4a6cf7; color: #fff; border-color: #4a6cf7; }
+      .primary { background: var(--brand, #6d4aff); color: #fff; border-color: var(--brand, #6d4aff); }
     `,
   ],
 })
