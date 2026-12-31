@@ -21,6 +21,17 @@ describe('BuilderStore', () => {
     expect(store.dirty()).toBeTrue();
   });
 
+  it('resize merges a drag gesture into one undo step', () => {
+    const id = store.add('image', ROOT_ID)!;
+    store.resize(id, { boxW: 200 });
+    store.resize(id, { boxW: 260, boxH: 120 });
+    const props = () => store.root().children![0].props;
+    expect(props()['boxW']).toBe(260);
+    expect(props()['boxH']).toBe(120);
+    store.undo();
+    expect(props()['boxW']).toBeUndefined();
+  });
+
   it('ignores unknown component types', () => {
     expect(store.add('nope', ROOT_ID)).toBeNull();
     expect(kids()).toEqual([]);

@@ -4,7 +4,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { ComponentNode } from '../core/models';
 import { backgroundOf, mailtoHref, parseItems, parseLines, splitList, videoEmbedUrl } from './blocks';
 import { BuilderStore, DropTarget } from './builder.store';
-import { FONT_STACKS, getDef, parseLinks, resolveHref } from './component-registry';
+import { FONT_STACKS, PAGE_LINK_PREFIX, getDef, parseLinks, resolveHref } from './component-registry';
 import { DataWidgetComponent } from './data-widget.component';
 
 /**
@@ -17,6 +17,7 @@ import { DataWidgetComponent } from './data-widget.component';
   imports: [DataWidgetComponent],
   templateUrl: './node.component.html',
   styleUrl: './node.component.scss',
+  host: { '[class.is-footer]': "node().type === 'footer'" },
 })
 export class NodeComponent {
   readonly store = inject(BuilderStore);
@@ -76,6 +77,43 @@ export class NodeComponent {
     return Number.isFinite(v) ? v : fallback;
   }
 
+  readonly boxW = computed(() => Math.max(0, this.num('boxW')));
+  readonly boxH = computed(() => Math.max(0, this.num('boxH')));
+  resizing = false;
+
+  /** PowerPoint-style resize: dragging a handle sets boxW/boxH (px); 0 means "automatic". */
+  startResize(event: PointerEvent, edge: 'e' | 's' | 'se'): void {
+    event.preventDefault();
+    event.stopPropagation();
+    const handle = event.currentTarget as HTMLElement;
+    const box = handle.parentElement!.getBoundingClientRect();
+    const maxW = Math.round(handle.parentElement!.parentElement?.getBoundingClientRect().width ?? 1100);
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const id = this.node().id;
+    this.resizing = true;
+    handle.setPointerCapture(event.pointerId);
+    const move = (e: PointerEvent): void => {
+      const patch: Record<string, number> = {};
+      if (edge !== 's') {
+        patch['boxW'] = Math.min(Math.max(Math.round(box.width + e.clientX - startX), 40), Math.max(maxW, 40));
+      }
+      if (edge !== 'e') {
+        patch['boxH'] = Math.min(Math.max(Math.round(box.height + e.clientY - startY), 24), 3000);
+      }
+      this.store.resize(id, patch);
+    };
+    const stop = (): void => {
+      this.resizing = false;
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', stop);
+      handle.removeEventListener('pointercancel', stop);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', stop);
+    handle.addEventListener('pointercancel', stop);
+  }
+
   get editing(): boolean {
     return !this.store.preview();
   }
@@ -102,8 +140,13 @@ export class NodeComponent {
   }
 
   onClick(event: Event): void {
-    if (this.store.siteSlug() === null && (event.target as HTMLElement).closest('a')) {
+    const anchor = (event.target as HTMLElement).closest('a');
+    if (this.store.siteSlug() === null && anchor) {
       event.preventDefault(); // links should not navigate away from the builder
+      const target = anchor.getAttribute('href') ?? '';
+      if (this.store.preview() && target.startsWith('#' + PAGE_LINK_PREFIX)) {
+        this.store.navRequest.set({ path: target.slice(1 + PAGE_LINK_PREFIX.length) });
+      }
     }
     if (this.editing) {
       event.stopPropagation();

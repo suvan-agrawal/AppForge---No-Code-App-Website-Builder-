@@ -1,5 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, HostListener, computed, inject, signal } from '@angular/core';
 
+import { ApiService } from '../core/api.service';
+import { ToastService } from '../core/toast.service';
 import { IconComponent } from '../ui/icon.component';
 import { BuilderStore } from './builder.store';
 import { FieldDef, PAGE_LINK_PREFIX, getDef } from './component-registry';
@@ -33,6 +35,23 @@ function sectionOf(f: FieldDef): string {
         <label class="field">
           <span>{{ f.label }}</span>
           @switch (f.kind) {
+            @case ('image') {
+              <input type="text" [value]="text(f)" placeholder="https://… or upload" (input)="setText(f, $event)" />
+              @if (text(f)) {
+                <img class="thumb" [src]="text(f)" alt="" />
+              }
+              <button type="button" class="upload" [disabled]="uploading()" (click)="picker.click()">
+                {{ uploading() ? 'Uploading…' : 'Upload from device' }}
+              </button>
+              <input #picker type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden (change)="onPick(f, $event)" />
+            }
+            @case ('images') {
+              <textarea rows="4" [value]="text(f)" (input)="setText(f, $event)"></textarea>
+              <button type="button" class="upload" [disabled]="uploading()" (click)="picker.click()">
+                {{ uploading() ? 'Uploading…' : '+ Upload image' }}
+              </button>
+              <input #picker type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden (change)="onPick(f, $event)" />
+            }
             @case ('textarea') {
               <textarea rows="4" [value]="text(f)" (input)="setText(f, $event)"></textarea>
             }
@@ -103,6 +122,22 @@ function sectionOf(f: FieldDef): string {
         </details>
       }
 
+      @if (n.type !== 'root') {
+        <details class="section" open>
+          <summary>Size <em>px</em></summary>
+          <div class="size">
+            <label class="field"><span>Width</span>
+              <input type="number" min="0" placeholder="auto" [value]="sizeVal('boxW')" (input)="setSize('boxW', $event)" />
+            </label>
+            <label class="field"><span>Height</span>
+              <input type="number" min="0" placeholder="auto" [value]="sizeVal('boxH')" (input)="setSize('boxH', $event)" />
+            </label>
+          </div>
+          <small>Tip: drag the square handles on the canvas to resize.</small>
+          <button type="button" class="upload" (click)="resetSize()">Reset size</button>
+        </details>
+      }
+
       <div class="actions">
         <button type="button" (click)="store.duplicate(n.id)">Duplicate</button>
         <button type="button" class="danger" (click)="store.remove(n.id)">Delete</button>
@@ -132,6 +167,10 @@ function sectionOf(f: FieldDef): string {
     .optcolor button:disabled { opacity: 0.5; cursor: default; }
     input[type='color'] { padding: 2px; height: 34px; }
     .actions { display: flex; gap: 8px; margin-top: 8px; }
+    .thumb { max-width: 100%; max-height: 90px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; }
+    .upload { padding: 7px 10px; border: 1px dashed var(--brand, #6d4aff); color: var(--brand, #6d4aff); background: var(--brand-soft, #f3f0ff); border-radius: 6px; cursor: pointer; font: inherit; font-size: 0.82rem; margin-bottom: 8px; }
+    .upload:disabled { opacity: 0.6; cursor: default; }
+    .size { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .actions button { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; }
     .actions .danger { color: #b91c1c; border-color: #fecaca; }
     .actions .danger:hover { background: #fef2f2; }
@@ -140,6 +179,8 @@ function sectionOf(f: FieldDef): string {
 export class PropertiesComponent {
   readonly store = inject(BuilderStore);
   readonly data = inject(DataStore);
+  private readonly api = inject(ApiService);
+  private readonly toast = inject(ToastService);
   readonly node = this.store.selected;
   readonly def = computed(() => {
     const n = this.node();
@@ -167,6 +208,78 @@ export class PropertiesComponent {
   }
 
   readonly prefix = PAGE_LINK_PREFIX;
+  readonly uploading = signal(false);
+
+  sizeVal(key: string): string {
+    const v = Number(this.node()?.props[key]);
+    return v > 0 ? String(v) : '';
+  }
+
+  setSize(key: string, event: Event): void {
+    const n = this.node();
+    const v = Number((event.target as HTMLInputElement).value);
+    if (n && Number.isFinite(v)) {
+      this.store.updateProp(n.id, key, Math.max(0, Math.round(v)));
+    }
+  }
+
+  resetSize(): void {
+    const n = this.node();
+    if (n) {
+      this.store.updateProps(n.id, { boxW: 0, boxH: 0 });
+    }
+  }
+
+  onPick(f: FieldDef, event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) {
+      this.upload(file, f);
+    }
+  }
+
+  /** Paste an image from the clipboard (e.g. a screenshot) into the selected image field. */
+  @HostListener('document:paste', ['$event'])
+  onPaste(event: ClipboardEvent): void {
+    const target = event.target as HTMLElement | null;
+    const typing = target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+    const file = Array.from(event.clipboardData?.files ?? []).find((x) => x.type.startsWith('image/'));
+    const field = (this.def()?.fields ?? []).find((x) => x.kind === 'image' || x.kind === 'images');
+    if (!file || !field || (typing && event.clipboardData?.getData('text'))) {
+      return;
+    }
+    event.preventDefault();
+    this.upload(file, field);
+  }
+
+  private upload(file: File, f: FieldDef): void {
+    const n = this.node();
+    if (!n) {
+      return;
+    }
+    if (!/^image\/(png|jpeg|gif|webp)$/.test(file.type)) {
+      this.toast.error('Please choose a PNG, JPG, GIF or WebP image.');
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      this.toast.error('Image is too large (max 3 MB).');
+      return;
+    }
+    this.uploading.set(true);
+    this.api.uploadAsset(this.store.projectId(), file).subscribe({
+      next: ({ url }) => {
+        this.uploading.set(false);
+        const current = this.text(f).replace(/\s+$/, '');
+        this.store.updateProp(n.id, f.key, f.kind === 'images' && current ? `${current}\n${url}` : url);
+        this.toast.success('Image uploaded');
+      },
+      error: () => {
+        this.uploading.set(false);
+        this.toast.error('Upload failed. Is the image under 3 MB?');
+      },
+    });
+  }
 
   /** The "page:<path>" value when the field points at a page, otherwise '' (custom URL). */
   pageValue(f: FieldDef): string {

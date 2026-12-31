@@ -6,7 +6,11 @@
   [class.drop-before]="dropBefore()"
   [class.drop-after]="dropAfter()"
   [class.drop-inside]="dropInside()"
-  [attr.draggable]="editing ? 'true' : null"
+  [class.sized]="boxW() > 0 || boxH() > 0"
+  [class.sized-h]="boxH() > 0"
+  [style.width.px]="boxW() > 0 ? boxW() : null"
+  [style.height.px]="boxH() > 0 ? boxH() : null"
+  [attr.draggable]="editing && !resizing ? 'true' : null"
   (click)="onClick($event)"
   (dragstart)="onDragStart($event)"
   (dragend)="onDragEnd()"
@@ -15,6 +19,9 @@
 >
   @if (editing && isSelected() && node().type !== 'root') {
     <span class="type-tag">{{ typeLabel() }}</span>
+    <span class="handle h-e" (pointerdown)="startResize($event, 'e')" aria-label="Resize width"></span>
+    <span class="handle h-s" (pointerdown)="startResize($event, 's')" aria-label="Resize height"></span>
+    <span class="handle h-se" (pointerdown)="startResize($event, 'se')" aria-label="Resize"></span>
   }
   @switch (node().type) {
     @case ('navbar') {

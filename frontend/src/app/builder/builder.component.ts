@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, computed, effect, inject, signal, untracked } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { forkJoin } from 'rxjs';
 
@@ -125,6 +125,7 @@ export class BuilderComponent implements OnInit, OnDestroy {
       return;
     }
     this.data.init(this.projectId);
+    this.store.projectId.set(this.projectId);
     forkJoin({ project: this.api.getProject(this.projectId), pages: this.api.listPages(this.projectId) }).subscribe({
       next: ({ project, pages }) => {
         this.project.set(project);
@@ -220,6 +221,23 @@ export class BuilderComponent implements OnInit, OnDestroy {
         this.error.set(errorMessage(e));
       },
     });
+  }
+
+  /** Opens a page, saving the current one first so nothing is lost. */
+  private navigateTo(id: number): void {
+    const current = this.pageId();
+    if (current !== null && this.store.dirty()) {
+      this.autosave.cancel();
+      this.api.savePage(this.projectId, current, this.store.root()).subscribe({
+        next: () => {
+          this.store.markSaved();
+          this.openPage(id);
+        },
+        error: (e) => this.error.set(errorMessage(e)),
+      });
+    } else {
+      this.openPage(id);
+    }
   }
 
   /** Resolves true when it is safe to replace the current page content. */
@@ -391,6 +409,22 @@ export class BuilderComponent implements OnInit, OnDestroy {
       if (e && !this.loading() && this.pageId() !== null) {
         this.toast.error(e);
       }
+    });
+    // A link to another page was clicked in Preview: save pending edits, then open that page
+    effect(() => {
+      const req = this.store.navRequest();
+      if (!req) {
+        return;
+      }
+      untracked(() => {
+        this.store.navRequest.set(null);
+        const target = this.pages().find((p) => p.path === req.path);
+        if (!target) {
+          this.toast.info(`This link points to a page "${req.path}" that doesn't exist.`);
+        } else if (target.id !== this.pageId()) {
+          this.navigateTo(target.id);
+        }
+      });
     });
     // First-time visitors get the guided tour once the page has loaded
     effect(() => {

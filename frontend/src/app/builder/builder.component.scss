@@ -245,6 +245,8 @@
   box-shadow: var(--shadow-md);
   border-radius: 8px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column; // lets a footer sit at the bottom even on a short page
   transition: max-width 0.15s;
 
   &.tablet {
