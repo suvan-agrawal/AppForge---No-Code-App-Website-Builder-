@@ -2,6 +2,8 @@ import { Component, computed, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { errorMessage } from '../core/errors';
+import { DialogService } from '../core/dialog.service';
+import { ToastService } from '../core/toast.service';
 import { Collection, CollectionField, FieldType } from '../core/models';
 import { cleanRecord, formatValue, inputType } from './data-utils';
 import { DataStore } from './data.store';
@@ -145,6 +147,8 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
 })
 export class DataManagerComponent {
   readonly store = inject(DataStore);
+  private readonly dialog = inject(DialogService);
+  private readonly toast = inject(ToastService);
   readonly closed = output<void>();
   readonly types = TYPES;
 
@@ -217,16 +221,26 @@ export class DataManagerComponent {
   }
 
   removeCollection(c: Collection): void {
-    if (!confirm(`Delete the collection "${c.name}" and all ${c.recordCount} of its records? Components using it will show nothing.`)) {
-      return;
-    }
-    this.store.deleteCollection(c.id).subscribe({
-      next: () => {
-        this.selectedId.set(null);
-        this.error.set(null);
-      },
-      error: (e) => this.error.set(errorMessage(e)),
-    });
+    void this.dialog
+      .confirm({
+        title: `Delete "${c.name}"?`,
+        message: `This removes all ${c.recordCount} of its records. Components using it will show nothing.`,
+        confirmLabel: 'Delete collection',
+        danger: true,
+      })
+      .then((ok) => {
+        if (!ok) {
+          return;
+        }
+        this.store.deleteCollection(c.id).subscribe({
+          next: () => {
+            this.selectedId.set(null);
+            this.error.set(null);
+            this.toast.success('Collection deleted');
+          },
+          error: (e) => this.error.set(errorMessage(e)),
+        });
+      });
   }
 
   setCell(field: string, value: unknown): void {

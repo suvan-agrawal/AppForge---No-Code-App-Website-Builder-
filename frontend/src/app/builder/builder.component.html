@@ -81,8 +81,8 @@
   <div class="banner info">Preview uses your real data: forms add records and lists can be ticked or deleted.</div>
 }
 
-@if (error() || store.notice()) {
-  <div class="banner" role="alert">{{ error() || store.notice() }}</div>
+@if (error() && pageId() === null) {
+  <div class="banner" role="alert">{{ error() }}</div>
 }
 
 <div class="workspace">
