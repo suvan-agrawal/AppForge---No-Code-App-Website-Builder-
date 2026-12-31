@@ -46,3 +46,83 @@ jobs:
       - run: npm ci
       - run: npm run test:ci
       - run: npx ng build
+
+  postgres-smoke:
+    name: Postgres (Flyway migrate + schema validate)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: appforge
+          POSTGRES_USER: appforge
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U appforge" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+      - name: Boot the app against real Postgres
+        working-directory: backend
+        env:
+          SPRING_PROFILES_ACTIVE: postgres
+          DB_PASSWORD: ci-only-password
+          JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-secret
+        run: |
+          chmod +x mvnw && ./mvnw -B -q -DskipTests package
+          java -jar target/*.jar > app.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://localhost:8081/api/health && exit 0
+            sleep 3
+          done
+          cat app.log
+          exit 1
+
+  docker-build:
+    name: Docker images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - run: docker build -t appforge-backend backend
+      - run: docker build -t appforge-frontend frontend
+
+  # Runs only after a merge to main: publishes images to GitHub Container Registry.
+  publish-images:
+    name: Publish images to ghcr.io
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [postgres-smoke, docker-build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Lowercase owner
+        run: echo "OWNER=${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_ENV"
+      - uses: docker/build-push-action@v6
+        with:
+          context: backend
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER }}/appforge-backend:latest
+            ghcr.io/${{ env.OWNER }}/appforge-backend:${{ github.sha }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER }}/appforge-frontend:latest
+            ghcr.io/${{ env.OWNER }}/appforge-frontend:${{ github.sha }}

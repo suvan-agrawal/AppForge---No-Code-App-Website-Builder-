@@ -21,6 +21,17 @@ cd frontend; npm install; npx ng serve     # http://localhost:4200
 ```
 The backend uses port 8081 (change `server.port` in `application.properties` and `frontend/proxy.conf.json` together).
 
+### Run the whole stack with Docker (Postgres + backend + nginx frontend)
+```powershell
+copy .env.example .env      # then set DB_PASSWORD and a 32+ char JWT_SECRET
+docker compose up --build   # http://localhost:8080
+```
+Locally the app uses in-memory H2 (data resets on restart). With the `postgres` profile, schema changes are Flyway migrations in `backend/src/main/resources/db/migration`; Hibernate only validates them.
+
+To browse the data in DBeaver/pgAdmin: host `localhost`, port `5432` (bound to 127.0.0.1 only), database `appforge`, user `appforge`, password = `DB_PASSWORD` from `.env`.
+
+After a merge to `main`, CI publishes `ghcr.io/suvan-agrawal/appforge-backend` and `appforge-frontend` (tags `latest` and the commit SHA).
+
 ## API (so far)
 | Method | Path | Auth | Purpose |
 |---|---|---|---|
