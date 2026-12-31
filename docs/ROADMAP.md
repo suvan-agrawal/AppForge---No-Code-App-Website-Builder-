@@ -24,6 +24,9 @@ Order chosen: **C → D → B → A**, then deployment.
 - ✅ Runs on first project; skippable; "Tour" button in the toolbar; completion stored in localStorage (`appforge.tour.done`).
 - ✅ Dashboard "Getting started" checklist with progress bar, animated drag hint on the empty canvas.
 
+## Builder-pro batch (done)
+Image upload/paste, drag-resize, footer and preview-link fixes, dark toolbar, palette search, duplicate/delete pill, Course and Real-estate templates. Screenshots live in `docs/screenshots/`.
+
 ## Step 16 - Deployment (Postgres + Docker)
 - `postgres` Spring profile, Flyway migrations, secrets (JWT key, DB password) from environment variables.
 - Dockerfile for the backend and for the frontend (nginx serves Angular and proxies `/api`).
