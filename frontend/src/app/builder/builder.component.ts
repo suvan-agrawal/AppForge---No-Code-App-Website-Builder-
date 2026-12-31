@@ -8,6 +8,7 @@ import { DialogService } from '../core/dialog.service';
 import { ToastService } from '../core/toast.service';
 import { Project } from '../core/models';
 import { BuilderStore, DeviceWidth } from './builder.store';
+import { IconComponent } from '../ui/icon.component';
 import { DataManagerComponent } from './data-manager.component';
 import { DataStore } from './data.store';
 import { Debounce } from './debounce';
@@ -26,7 +27,7 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
+  imports: [RouterLink, IconComponent, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
   providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',

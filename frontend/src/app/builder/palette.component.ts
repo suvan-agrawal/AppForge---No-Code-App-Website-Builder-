@@ -1,11 +1,13 @@
 import { Component, inject } from '@angular/core';
 
+import { IconComponent } from '../ui/icon.component';
 import { BuilderStore } from './builder.store';
 import { COMPONENTS } from './component-registry';
 
 @Component({
   selector: 'app-palette',
   standalone: true,
+  imports: [IconComponent],
   template: `
     <h3>Add elements</h3>
     <p class="hint">Drag onto the canvas, or click to add.</p>
@@ -21,7 +23,7 @@ import { COMPONENTS } from './component-registry';
             (dragend)="store.endDrag()"
             (click)="store.addToSelection(c.type)"
           >
-            <span class="icon">{{ c.icon }}</span>
+            <span class="icon"><app-icon [name]="c.type" [size]="22" /></span>
             <span class="lbl">{{ c.label }}</span>
           </button>
         }
@@ -41,9 +43,10 @@ import { COMPONENTS } from './component-registry';
     }
     .item:hover { border-color: var(--brand); background: var(--brand-soft); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .item:active { cursor: grabbing; }
-    .icon { font-size: 1.5rem; }
+    .icon { color: var(--brand); display: inline-flex; }
   `,
-})export class PaletteComponent {
+})
+export class PaletteComponent {
   readonly store = inject(BuilderStore);
   private readonly categories: [string, string[]][] = [
     ['Layout', ['container']],
