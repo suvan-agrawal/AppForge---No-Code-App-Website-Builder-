@@ -30,6 +30,7 @@ export class NodeComponent {
 
   readonly isContainer = computed(() => !!getDef(this.node().type)?.container);
   readonly known = computed(() => !!getDef(this.node().type));
+  readonly typeLabel = computed(() => getDef(this.node().type)?.label ?? this.node().type);
   readonly direction = computed<'column' | 'row'>(() =>
     this.node().props['direction'] === 'row' ? 'row' : 'column',
   );

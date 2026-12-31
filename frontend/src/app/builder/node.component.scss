@@ -14,14 +14,30 @@
     }
 
     &:hover {
-      outline: 1px dashed #60a5fa;
-      outline-offset: -1px;
+      outline: 2px solid rgba(109, 74, 255, 0.35);
+      outline-offset: -2px;
     }
   }
 
   &.selected {
-    outline: 2px solid #2563eb !important;
+    outline: 2px solid var(--brand) !important;
     outline-offset: -2px;
+  }
+
+  > .type-tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 6;
+    padding: 2px 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #fff;
+    background: var(--brand);
+    border-radius: 0 0 8px 0;
+    pointer-events: none;
+    animation: fade-up 0.15s both;
   }
 
   &.drag-source {
