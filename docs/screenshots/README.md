@@ -6,8 +6,9 @@ A visual record of AppForge pages and features. All 17 shots below were retaken 
 |---|---|
 | `01-login.png` | Login page with the website-builder illustration and purpose copy |
 | `02-register.png` | Registration page |
-| `03-dashboard.png` | Dashboard: hero, template gallery, category chips |
-| `04-new-project-dialog.png` | Creating a project from the "Online course" template |
+| `03-dashboard.png` | Modern dashboard: dark hero, stats chips, avatar header |
+| `03b-dashboard-templates.png` | Full dashboard: template cards with category illustrations, your projects |
+| `04-new-project-dialog.png` | Creating a project from a template (cover image in the dialog) |
 | `05-onboarding-tour.png` | First-run guided tour |
 | `06-builder-course-template.png` | Builder with the course template loaded |
 | `07-selected-node-handles-actions.png` | Selected block with resize handles and duplicate/delete actions |

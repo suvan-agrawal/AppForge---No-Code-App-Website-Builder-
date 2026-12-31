@@ -22,6 +22,8 @@ export interface Template {
   description: string;
   category: 'Start' | 'Website' | 'Business' | 'App' | 'Dashboard';
   emoji: string;
+  /** Optional cover image (relative to the site root). */
+  image?: string;
   /** CSS gradient used for the card thumbnail. */
   gradient: string;
   collections: TemplateCollection[];
@@ -279,7 +281,16 @@ const CORE_TEMPLATES: Template[] = [
 ];
 
 /** Builds a page root (with fresh unique ids) from a template page. */
-export const TEMPLATES: Template[] = [...CORE_TEMPLATES, ...BUSINESS_TEMPLATES];
+/** Cover illustration per template id (files live in public/templates). */
+const COVER: Record<string, string> = {
+  portfolio: 'portfolio', 'cafe-site': 'cafe', todo: 'todo', health: 'health', stocks: 'stocks',
+  'cafe-manager': 'cafe', restaurant: 'restaurant', gym: 'gym', salon: 'salon', photographer: 'photographer',
+  agency: 'agency', event: 'event', course: 'course', realestate: 'realestate',
+};
+
+export const TEMPLATES: Template[] = [...CORE_TEMPLATES, ...BUSINESS_TEMPLATES].map((t) =>
+  COVER[t.id] ? { ...t, image: `/templates/${COVER[t.id]}.svg` } : t,
+);
 
 export function buildPageContent(page: TemplatePage, theme?: Theme): ComponentNode {
   return { id: ROOT_ID, type: 'root', props: theme ? themeToProps(theme) : {}, children: page.content.map(cloneWithNewIds) };
