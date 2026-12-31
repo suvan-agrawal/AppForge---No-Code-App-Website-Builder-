@@ -61,7 +61,7 @@ import { ROOT_ID } from './tree-utils';
   `,
   styles: `
     :host { position: fixed; inset: 0; z-index: 40; }
-    .backdrop { position: absolute; inset: 0; background: rgba(4,5,14,.5); backdrop-filter: blur(6px); }
+    .backdrop { position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(6px); }
     .panel { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(384px, 94vw); box-sizing: border-box; border-radius: 16px; background: var(--glass-deep); border: 1px solid var(--line-strong); padding: 24px; overflow-y: auto; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); }
     header { display: flex; justify-content: space-between; align-items: center; }
     h2 { margin: 0; }
@@ -75,8 +75,8 @@ import { ROOT_ID } from './tree-utils';
     .swatch i { width: 40%; height: 10px; border-radius: 99px; }
     .field { display: grid; gap: 4px; margin-bottom: 12px; font-size: .82rem; }
     .field span { color: var(--muted); font-weight: 600; }
-    input[type='color'] { padding: 2px; height: 32px; width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; background: rgba(0,0,0,.25); }
-    select { font: inherit; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: rgba(0,0,0,.25); border-radius: 8px; }
+    input[type='color'] { padding: 2px; height: 32px; width: 100%; box-sizing: border-box; border: 1px solid var(--line);     border-radius: 8px; background: var(--field-bg); }
+        select { font: inherit; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: var(--field-bg); border-radius: 8px; }
     .all { width: 100%; margin-top: 8px; }
     .msg { color: var(--ok); font-weight: 600; font-size: .85rem; }
     .msg.err { color: var(--danger); }

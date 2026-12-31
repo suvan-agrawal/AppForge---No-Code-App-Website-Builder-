@@ -73,7 +73,7 @@ import { ToastService } from './toast.service';
       border: 1px solid var(--line-strong);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
-      color: #fff;
+      color: var(--ink);
       border-radius: 8px;
       box-shadow: var(--shadow-lg);
       font-size: 0.875rem;
@@ -91,7 +91,7 @@ import { ToastService } from './toast.service';
     .toast button {
       background: none;
       border: 0;
-      color: #cbd5e1;
+      color: var(--muted);
       font-size: 1.1rem;
       cursor: pointer;
       line-height: 1;
@@ -102,7 +102,7 @@ import { ToastService } from './toast.service';
       z-index: 1900;
       display: grid;
       place-items: center;
-      background: rgba(4, 5, 14, 0.55);
+      background: var(--scrim);
       backdrop-filter: blur(8px);
     }
     .dlg {

@@ -43,6 +43,42 @@
   --shadow-md: none;
   --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.4);
   --gradient: var(--brand);
+  --field-bg: rgba(8, 9, 14, 0.5);
+  --scrim: rgba(4, 5, 14, 0.55);
+  color-scheme: dark;
+}
+
+// Light scheme: same structure, only colour tokens change. Toggled via <html data-theme>.
+:root[data-theme='light'] {
+  --brand: #4a4fe0;
+  --brand-dark: #3b40c8;
+  --brand-soft: rgba(74, 79, 224, 0.12);
+  --accent: #4a4fe0;
+  --cyan: #4a4fe0;
+  --ink: #14152a;
+  --muted: rgba(20, 21, 42, 0.68);
+  --danger: #c62828;
+  --ok: #15803d;
+  --base: #f4f5f9;
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-strong: rgba(255, 255, 255, 0.95);
+  --glass-deep: rgba(255, 255, 255, 0.92);
+  --line: rgba(20, 21, 42, 0.12);
+  --line-strong: rgba(20, 21, 42, 0.22);
+  --shadow-lg: 0 16px 40px rgba(20, 21, 42, 0.16);
+  --field-bg: rgba(255, 255, 255, 0.9);
+  --scrim: rgba(20, 21, 42, 0.35);
+  color-scheme: light;
+}
+
+:root[data-theme='light'] body::before {
+  background:
+    radial-gradient(50% 40% at 15% 0%, rgba(74, 79, 224, 0.1), transparent 70%),
+    radial-gradient(40% 40% at 100% 100%, rgba(74, 79, 224, 0.05), transparent 70%);
+}
+
+:root[data-theme='light'] * {
+  scrollbar-color: rgba(20, 21, 42, 0.25) transparent;
 }
 
 *,
@@ -157,11 +193,12 @@ app-root {
   padding: 12px var(--s2);
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(8, 9, 14, 0.5);
+  background: var(--field-bg);
   transition: border-color 0.12s;
 
   &::placeholder {
-    color: rgba(226, 228, 240, 0.4);
+    color: var(--muted);
+    opacity: 0.7;
   }
 
   &:focus {
@@ -171,10 +208,25 @@ app-root {
   }
 }
 
-// native dropdown lists stay readable
+// native dropdown lists stay readable in both schemes
 select option {
   color: #14142b;
   background: #fff;
+}
+
+// visible keyboard focus everywhere; mouse clicks stay clean
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @keyframes fade-up {

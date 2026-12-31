@@ -4,13 +4,15 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/errors';
+import { ThemeToggleComponent } from '../core/theme-toggle.component';
 
 /** One component for both /login and /register; the route's data.mode decides which. */
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, ThemeToggleComponent],
   template: `
+    <app-theme-toggle class="tt" />
     <div class="split">
       <aside class="brand">
         <div class="logo"><span class="mark">A</span> AppForge</div>
@@ -87,20 +89,21 @@ import { errorMessage } from '../core/errors';
     </div>
   `,
   styles: `
+    .tt { position: fixed; top: 16px; right: 16px; z-index: 5; }
     .split { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
     .brand { padding: 48px 56px; margin: 24px 0 24px 24px; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; gap: 16px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
     .logo { font-weight: 600; font-size: 1.125rem; display: flex; align-items: center; gap: 8px; }
     .mark { width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #fff; font-size: .9rem; display: grid; place-items: center; }
     .brand h2 { font-size: 1.75rem; font-weight: 600; line-height: 1.25; margin: 16px 0 0; letter-spacing: -0.01em; max-width: 480px; }
     .lead { margin: 0; max-width: 460px; color: var(--muted); line-height: 1.6; }
-    .mock { margin: 16px 0 8px; max-width: 520px; border-radius: 8px; background: rgba(8,9,14,.6); border: 1px solid var(--line); }
+    .mock { margin: 16px 0 8px; max-width: 520px; border-radius: 8px;     background: var(--field-bg); border: 1px solid var(--line); }
     .bar { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
-    .bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); }
+    .bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); }
     .bar span { margin-left: 8px; font-size: .75rem; color: var(--muted); }
     .body { display: grid; grid-template-columns: 56px 1fr 72px; gap: 8px; padding: 8px; }
     .m-left, .m-right { display: grid; gap: 8px; align-content: start; }
     .m-left b { height: 32px; border-radius: 8px; background: var(--brand-soft); border: 1px solid rgba(110,115,255,.35); }
-    .m-right b { height: 8px; border-radius: 4px; background: rgba(255,255,255,.14); }
+    .m-right b { height: 8px; border-radius: 4px;     background: var(--line); }
     .m-right b.s { width: 60%; }
     .m-right i { height: 24px; border-radius: 8px; background: var(--brand); }
     .m-canvas { background: #fff; border-radius: 8px; overflow: hidden; min-height: 192px; }
@@ -118,7 +121,7 @@ import { errorMessage } from '../core/errors';
     h1 { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
     .sub { color: var(--muted); margin: 8px 0 24px; }
     label { display: grid; gap: 8px; margin-bottom: 16px; font-size: 0.875rem; font-weight: 500; }
-    input { font: inherit; color: var(--ink); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,9,14,.5); transition: border-color .12s; }
+    input { font: inherit; color: var(--ink); padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 8px;     background: var(--field-bg); transition: border-color .12s; }
     input:focus { outline: 2px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
     small { font-weight: 400; color: var(--muted); }
     button { width: 100%; padding: 8px 16px; min-height: 40px; font: inherit; font-weight: 600; background: var(--brand); color: #fff; border: 1px solid transparent; border-radius: 8px; cursor: pointer; transition: background .12s; }

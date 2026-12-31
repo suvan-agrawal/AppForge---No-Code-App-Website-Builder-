@@ -117,14 +117,14 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
   styles: [
     `
       :host { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; }
-      .backdrop { position: absolute; inset: 0; background: rgba(4, 5, 14, 0.55); backdrop-filter: blur(8px); }
+      .backdrop { position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(8px); }
       .panel { position: relative; color: var(--ink); background: var(--glass-deep); border: 1px solid var(--line-strong); border-radius: 16px; width: min(904px, 94vw); height: min(624px, 88vh); display: flex; flex-direction: column; padding: 24px; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
       button, input, select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; background: var(--glass); cursor: pointer; }
-      input, select { cursor: text; background: rgba(0,0,0,.25); }
+      input, select { cursor: text; background: var(--field-bg); }
       button:hover:not(:disabled) { border-color: var(--brand); }
       input:focus, select:focus { outline: none; box-shadow: 0 0 0 3px var(--brand-soft); border-color: var(--brand); }
       header button { width: 32px; height: 32px; padding: 0; border-radius: 50%; }
-      th { background: rgba(255,255,255,.08); }
+      th { background: var(--glass-strong); }
       header { display: flex; justify-content: space-between; align-items: center; }
       h2, h3 { margin: 0; }
       .hint { color: var(--muted); font-size: 0.85rem; margin: 8px 0; }

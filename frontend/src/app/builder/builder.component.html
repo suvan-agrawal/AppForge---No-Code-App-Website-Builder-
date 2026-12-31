@@ -36,7 +36,7 @@
   <div class="group">
     <div class="segmented" role="group" aria-label="Preview width">
       @for (d of devices; track d) {
-        <button type="button" [class.active]="store.device() === d" [attr.aria-pressed]="store.device() === d" [title]="d" (click)="store.device.set(d)"><app-icon [name]="d" [size]="17" /></button>
+        <button type="button" [class.active]="store.device() === d" [attr.aria-pressed]="store.device() === d" [title]="d" [attr.aria-label]="d + ' preview'" (click)="store.device.set(d)"><app-icon [name]="d" [size]="17" /></button>
       }
     </div>
   </div>
@@ -48,6 +48,7 @@
     <button type="button" class="ghost" (click)="showTheme.set(true)" title="Colours and font for the whole site"><app-icon name="palette" [size]="16" /> Theme</button>
     <button type="button" class="ghost" data-tour="check" (click)="showCheck.set(true)" title="Get tips to improve this page"><app-icon name="check" [size]="16" /> Check</button>
     <button type="button" class="ghost icon" (click)="startTour()" title="Replay the guided tour" aria-label="Tour"><app-icon name="help" [size]="17" /></button>
+    <app-theme-toggle />
   </div>
 
   <div class="group">
@@ -63,6 +64,8 @@
     </button>
   </div>
 </header>
+
+<p class="small-screen" role="note">The builder works best on a larger screen. Your site itself is fully responsive.</p>
 
 @if (showCheck()) {
   <app-analyzer-panel [published]="!!project()?.published" (closed)="showCheck.set(false)" />

@@ -160,7 +160,7 @@ function sectionOf(f: FieldDef): string {
     .field span { color: var(--muted); font-weight: 600; }
     small { color: var(--muted); }
     input, textarea, select {
-      font: inherit; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: rgba(0,0,0,.25); border-radius: 8px; width: 100%; box-sizing: border-box;
+      font: inherit; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: var(--field-bg); border-radius: 8px; width: 100%; box-sizing: border-box;
     }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
     .optcolor { display: flex; gap: 8px; align-items: center; }

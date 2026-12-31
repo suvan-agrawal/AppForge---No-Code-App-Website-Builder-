@@ -48,7 +48,7 @@ import { COMPONENTS } from './component-registry';
     .none { margin-top: 14px; }
     .search {
       width: 100%; box-sizing: border-box; margin-top: 12px;       padding: 8px 16px; font: inherit; font-size: 0.85rem; color: var(--ink);
-            border: 1px solid var(--line); border-radius: 12px; background: rgba(0,0,0,.25); outline: none;
+            border: 1px solid var(--line); border-radius: 12px; background: var(--field-bg); outline: none;
       transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
           .search:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }

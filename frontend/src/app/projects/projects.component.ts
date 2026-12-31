@@ -7,6 +7,7 @@ import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/errors';
 import { DialogService } from '../core/dialog.service';
+import { ThemeToggleComponent } from '../core/theme-toggle.component';
 import { ToastService } from '../core/toast.service';
 import { TourService } from '../core/tour.service';
 import { Project } from '../core/models';
@@ -24,13 +25,14 @@ const GRADIENTS = [
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [FormsModule, RouterLink, DatePipe],
+  imports: [FormsModule, RouterLink, DatePipe, ThemeToggleComponent],
   template: `
     <header class="top">
       <span class="logo"><span class="mark">A</span> AppForge</span>
       <span class="spacer"></span>
       <span class="avatar" aria-hidden="true">{{ initial() }}</span>
       <span class="who">{{ auth.user()?.displayName }}</span>
+      <app-theme-toggle />
       <button type="button" class="btn-ghost" (click)="auth.logout()">Log out</button>
     </header>
 
@@ -97,6 +99,15 @@ const GRADIENTS = [
 
       <div class="section-head">
         <h2>Your projects</h2>
+        @if (projects().length > 1) {
+          <div class="tools">
+            <input type="search" class="field-input find" name="q" placeholder="Search projects" aria-label="Search projects" [ngModel]="query()" (ngModelChange)="query.set($event)" />
+            <select class="field-input sort" name="sort" aria-label="Sort projects" [ngModel]="sort()" (ngModelChange)="sort.set($event)">
+              <option value="recent">Recently edited</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+        }
       </div>
 
       @if (error()) {
@@ -104,14 +115,21 @@ const GRADIENTS = [
       }
 
       @if (loading()) {
-        <p class="muted">Loading…</p>
+        <div class="grid" aria-busy="true" aria-label="Loading projects">
+          @for (n of [1, 2, 3]; track n) {
+            <div class="pcard skeleton"><div class="pthumb"></div><div class="line a"></div><div class="line b"></div></div>
+          }
+        </div>
       } @else if (projects().length === 0) {
         <div class="empty">
-          <p>No projects yet. Choose a template above to get started.</p>
+          <p>You have no projects yet.</p>
+          <button type="button" class="btn-primary" (click)="startFrom(templates[0])">Start from blank</button>
         </div>
+      } @else if (shownProjects().length === 0) {
+        <div class="empty"><p>No project matches "{{ query() }}".</p></div>
       } @else {
         <div class="grid">
-          @for (p of projects(); track p.id) {
+          @for (p of shownProjects(); track p.id) {
             <article class="pcard">
               <a [routerLink]="['/projects', p.id, 'builder']" class="pthumb" [style.background]="gradientFor(p.id)">
                 <span>{{ p.name.charAt(0).toUpperCase() }}</span>
@@ -121,7 +139,7 @@ const GRADIENTS = [
               </a>
               <div class="pbody">
                 <a [routerLink]="['/projects', p.id, 'builder']" class="pname">{{ p.name }}</a>
-                <small>Updated {{ p.updatedAt | date: 'mediumDate' }}</small>
+                <small [title]="p.updatedAt | date: 'medium'">Edited {{ ago(p.updatedAt) }}</small>
                 <div class="pactions">
                   <button type="button" (click)="rename(p)">Rename</button>
                   <button type="button" class="danger" (click)="remove(p)">Delete</button>
@@ -220,7 +238,16 @@ const GRADIENTS = [
     .pactions button:hover { background: var(--glass-strong); }
     .danger { color: var(--danger) !important; }
     .empty { text-align: center; padding: 40px; background: var(--glass); border: 1px dashed var(--line-strong); border-radius: 8px; color: var(--muted); }
-    .empty p { margin: 0; }
+    .empty p { margin: 0 0 16px; }
+    .tools { display: flex; gap: 8px; flex-wrap: wrap; }
+    .find { min-width: 200px; padding: 8px 16px; }
+    .sort { padding: 8px 16px; }
+    .skeleton { pointer-events: none; }
+    .skeleton .pthumb, .skeleton .line { background: var(--glass-strong); }
+    .skeleton .line { height: 12px; border-radius: 4px; margin: 16px 8px 8px; width: 60%; }
+    .skeleton .line.b { width: 35%; margin-top: 0; }
+    @media (max-width: 640px) { .find { flex: 1; min-width: 0; } .top { padding: 8px 16px; } .who { display: none; } .stats { gap: 24px; } }
+    @media (max-width: 640px) { .top, main, .hero { padding-left: 16px; padding-right: 16px; } .hero { padding-top: 32px; } }
     .error { color: var(--danger); }
     .muted { color: var(--muted); }
     .backdrop { position: fixed; inset: 0; background: rgba(4,5,10,.6); z-index: 20; }
@@ -258,6 +285,15 @@ export class ProjectsComponent implements OnInit {
   readonly progress = computed(
     () => Number(this.projects().length > 0) + Number(this.tourDone) + Number(this.hasPublished()),
   );
+  readonly query = signal('');
+  readonly sort = signal<'recent' | 'name'>('recent');
+  readonly shownProjects = computed(() => {
+    const q = this.query().trim().toLowerCase();
+    const list = this.projects().filter((p) => !q || p.name.toLowerCase().includes(q));
+    return [...list].sort((a, b) =>
+      this.sort() === 'name' ? a.name.localeCompare(b.name) : b.updatedAt.localeCompare(a.updatedAt),
+    );
+  });
   readonly loading = signal(true);
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);
@@ -275,6 +311,16 @@ export class ProjectsComponent implements OnInit {
         this.error.set(errorMessage(e));
       },
     });
+  }
+
+  ago(iso: string): string {
+    const mins = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (mins < 1) return 'just now';
+    if (mins < 60) return `${mins} min ago`;
+    const hours = Math.round(mins / 60);
+    if (hours < 24) return `${hours} h ago`;
+    const days = Math.round(hours / 24);
+    return days < 30 ? `${days} d ago` : new Date(iso).toLocaleDateString();
   }
 
   gradientFor(id: number): string {
