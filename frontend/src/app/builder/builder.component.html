@@ -1,7 +1,16 @@
 <header class="toolbar">
   <div class="group">
-    <button type="button" class="link" (click)="back()">← Projects</button>
+    <button type="button" class="back" (click)="back()" title="Back to projects" aria-label="Back to projects"><app-icon name="back" [size]="18" /></button>
+    <span class="logo" aria-hidden="true">A</span>
     <strong class="title">{{ project()?.name }}</strong>
+    <span class="status" [class.err]="saveState() === 'error'" [class.dirty]="store.dirty()" role="status">
+      @switch (true) {
+        @case (saveState() === 'saving') { Saving… }
+        @case (saveState() === 'error') { Save failed }
+        @case (store.dirty()) { Unsaved }
+        @case (saveState() === 'saved') { ✓ Saved }
+      }
+    </span>
   </div>
 
   <div class="group">
@@ -18,50 +27,39 @@
         <button type="button" class="danger" (click)="deletePage()" [disabled]="pageId() === null || currentPage?.path === 'home'" title="The home page cannot be deleted">🗑 Delete</button>
       </div>
     </details>
-  </div>
-
-  <div class="group">
     <button type="button" class="icon" (click)="store.undo()" [disabled]="!store.canUndo()" title="Undo (Ctrl+Z)" aria-label="Undo"><app-icon name="undo" [size]="18" /></button>
     <button type="button" class="icon" (click)="store.redo()" [disabled]="!store.canRedo()" title="Redo (Ctrl+Y)" aria-label="Redo"><app-icon name="redo" [size]="18" /></button>
-  </div>
-
-  <div class="group">
-    <div class="segmented" role="group" aria-label="Preview width">
-      @for (d of devices; track d) {
-        <button type="button" [class.active]="store.device() === d" [attr.aria-pressed]="store.device() === d" (click)="store.device.set(d)">{{ d }}</button>
-      }
-    </div>
-    <button type="button" data-tour="preview" [class.active]="store.preview()" [attr.aria-pressed]="store.preview()" (click)="store.preview.set(!store.preview())">
-      {{ store.preview() ? '✎ Edit' : '👁 Preview' }}
-    </button>
   </div>
 
   <span class="spacer"></span>
 
   <div class="group">
-    <button type="button" data-tour="data" (click)="showData.set(true)" title="Manage your data collections">🗄 Data</button>
-    <button type="button" (click)="showTheme.set(true)" title="Colours and font for the whole site">🎨 Theme</button>
-    <button type="button" data-tour="check" (click)="showCheck.set(true)" title="Get tips to improve this page">✔ Check</button>
-    <button type="button" (click)="startTour()" title="Replay the guided tour">❔ Tour</button>
+    <div class="segmented" role="group" aria-label="Preview width">
+      @for (d of devices; track d) {
+        <button type="button" [class.active]="store.device() === d" [attr.aria-pressed]="store.device() === d" [title]="d" (click)="store.device.set(d)"><app-icon [name]="d" [size]="17" /></button>
+      }
+    </div>
+  </div>
+
+  <span class="spacer"></span>
+
+  <div class="group">
+    <button type="button" class="ghost" data-tour="data" (click)="showData.set(true)" title="Manage your data collections"><app-icon name="database" [size]="16" /> Data</button>
+    <button type="button" class="ghost" (click)="showTheme.set(true)" title="Colours and font for the whole site"><app-icon name="palette" [size]="16" /> Theme</button>
+    <button type="button" class="ghost" data-tour="check" (click)="showCheck.set(true)" title="Get tips to improve this page"><app-icon name="check" [size]="16" /> Check</button>
+    <button type="button" class="ghost icon" (click)="startTour()" title="Replay the guided tour" aria-label="Tour"><app-icon name="help" [size]="17" /></button>
   </div>
 
   <div class="group">
+    <button type="button" class="ghost" data-tour="preview" [class.active]="store.preview()" [attr.aria-pressed]="store.preview()" (click)="store.preview.set(!store.preview())">
+      <app-icon [name]="store.preview() ? 'pencil' : 'eye'" [size]="16" /> {{ store.preview() ? 'Edit' : 'Preview' }}
+    </button>
+    <button type="button" class="ghost" (click)="save()" [disabled]="loading() || pageId() === null || saveState() === 'saving'" title="Save (Ctrl+S)"><app-icon name="save" [size]="16" /> Save</button>
     @if (project()?.published) {
       <a class="live-link" [href]="siteUrl()" target="_blank" rel="noopener" title="Open your published site">● Live ↗</a>
     }
-    <button type="button" data-tour="publish" (click)="togglePublish()" [disabled]="project() === null || publishing()" [title]="project()?.published ? 'Take the site offline' : 'Make the site public'">
-      {{ project()?.published ? 'Unpublish' : '🚀 Publish' }}
-    </button>
-    <span class="status" [class.err]="saveState() === 'error'" [class.dirty]="store.dirty()" role="status">
-      @switch (true) {
-        @case (saveState() === 'saving') { Saving… }
-        @case (saveState() === 'error') { Save failed }
-        @case (store.dirty()) { Unsaved }
-        @case (saveState() === 'saved') { ✓ Saved }
-      }
-    </span>
-    <button type="button" class="primary" (click)="save()" [disabled]="loading() || pageId() === null || saveState() === 'saving'" title="Save (Ctrl+S)">
-      Save
+    <button type="button" class="primary" data-tour="publish" (click)="togglePublish()" [disabled]="project() === null || publishing()" [title]="project()?.published ? 'Take the site offline' : 'Make the site public'">
+      <app-icon name="rocket" [size]="16" /> {{ project()?.published ? 'Unpublish' : 'Publish' }}
     </button>
   </div>
 </header>
