@@ -31,7 +31,7 @@
         <button type="button" [class.active]="store.device() === d" [attr.aria-pressed]="store.device() === d" (click)="store.device.set(d)">{{ d }}</button>
       }
     </div>
-    <button type="button" [class.active]="store.preview()" [attr.aria-pressed]="store.preview()" (click)="store.preview.set(!store.preview())">
+    <button type="button" data-tour="preview" [class.active]="store.preview()" [attr.aria-pressed]="store.preview()" (click)="store.preview.set(!store.preview())">
       {{ store.preview() ? '✎ Edit' : '👁 Preview' }}
     </button>
   </div>
@@ -39,16 +39,17 @@
   <span class="spacer"></span>
 
   <div class="group">
-    <button type="button" (click)="showData.set(true)" title="Manage your data collections">🗄 Data</button>
+    <button type="button" data-tour="data" (click)="showData.set(true)" title="Manage your data collections">🗄 Data</button>
     <button type="button" (click)="showTheme.set(true)" title="Colours and font for the whole site">🎨 Theme</button>
-    <button type="button" (click)="showCheck.set(true)" title="Get tips to improve this page">✔ Check</button>
+    <button type="button" data-tour="check" (click)="showCheck.set(true)" title="Get tips to improve this page">✔ Check</button>
+    <button type="button" (click)="startTour()" title="Replay the guided tour">❔ Tour</button>
   </div>
 
   <div class="group">
     @if (project()?.published) {
       <a class="live-link" [href]="siteUrl()" target="_blank" rel="noopener" title="Open your published site">● Live ↗</a>
     }
-    <button type="button" (click)="togglePublish()" [disabled]="project() === null || publishing()" [title]="project()?.published ? 'Take the site offline' : 'Make the site public'">
+    <button type="button" data-tour="publish" (click)="togglePublish()" [disabled]="project() === null || publishing()" [title]="project()?.published ? 'Take the site offline' : 'Make the site public'">
       {{ project()?.published ? 'Unpublish' : '🚀 Publish' }}
     </button>
     <span class="status" [class.err]="saveState() === 'error'" [class.dirty]="store.dirty()" role="status">
@@ -77,6 +78,8 @@
   <app-data-manager (closed)="showData.set(false)" />
 }
 
+<app-tour />
+
 @if (store.preview()) {
   <div class="banner info">Preview uses your real data: forms add records and lists can be ticked or deleted.</div>
 }
@@ -87,11 +90,12 @@
 
 <div class="workspace">
   @if (!store.preview()) {
-    <aside class="left"><app-palette /></aside>
+    <aside class="left" data-tour="palette"><app-palette /></aside>
   }
 
   <main
     class="canvas"
+    data-tour="canvas"
     (dragover)="onCanvasDragOver($event)"
     (drop)="onCanvasDrop($event)"
     (dragleave)="onCanvasDragLeave($event)"
@@ -108,6 +112,7 @@
             <div class="empty">
               <p><strong>Your page is empty.</strong></p>
               <p>Drag a component from the left, or click one to add it.</p>
+              <span class="hint-card">⠿ Drag a block here</span>
             </div>
           }
         }
@@ -116,6 +121,6 @@
   </main>
 
   @if (!store.preview()) {
-    <aside class="right"><app-properties /></aside>
+    <aside class="right" data-tour="properties"><app-properties /></aside>
   }
 </div>

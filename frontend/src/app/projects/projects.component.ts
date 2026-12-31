@@ -8,6 +8,7 @@ import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/errors';
 import { DialogService } from '../core/dialog.service';
 import { ToastService } from '../core/toast.service';
+import { TourService } from '../core/tour.service';
 import { Project } from '../core/models';
 import { TemplateService } from '../templates/template.service';
 import { TEMPLATES, Template } from '../templates/templates';
@@ -39,6 +40,21 @@ const GRADIENTS = [
     </section>
 
     <main>
+      @if (!loading() && progress() < 3) {
+        <section class="start" aria-label="Getting started">
+          <div class="shead">
+            <strong>Getting started</strong>
+            <span>{{ progress() }} of 3 done</span>
+          </div>
+          <div class="bar"><i [style.width.%]="(progress() / 3) * 100"></i></div>
+          <ul>
+            <li [class.done]="projects().length > 0"><b>{{ projects().length > 0 ? '✓' : '1' }}</b> Create your first project from a template</li>
+            <li [class.done]="tourDone"><b>{{ tourDone ? '✓' : '2' }}</b> Take the builder tour (opens automatically in your first project)</li>
+            <li [class.done]="hasPublished()"><b>{{ hasPublished() ? '✓' : '3' }}</b> Publish a site and share the link</li>
+          </ul>
+        </section>
+      }
+
       <div class="section-head">
         <h2>Start from a template</h2>
         <div class="chips" role="group" aria-label="Template category">
@@ -135,6 +151,16 @@ const GRADIENTS = [
     .big { background: #fff; color: var(--brand-dark); padding: 13px 26px; font-size: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); animation: fade-up .5s .2s both; }
     .big:hover:not(:disabled) { background: #fff; transform: translateY(-2px); }
     main { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+    .start { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow-sm); animation: fade-up .4s both; }
+    .shead { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .shead span { color: var(--muted); font-size: .85rem; }
+    .bar { height: 6px; background: var(--line); border-radius: 4px; overflow: hidden; }
+    .bar i { display: block; height: 100%; background: var(--gradient); transition: width .5s; }
+    .start ul { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; font-size: .92rem; }
+    .start li { display: flex; gap: 10px; align-items: center; }
+    .start li b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; background: var(--brand-soft); color: var(--brand-dark); }
+    .start li.done { color: var(--muted); text-decoration: line-through; }
+    .start li.done b { background: #d1fae5; color: #059669; }
     .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 16px; }
     .section-head h2 { margin: 0; font-size: 1.3rem; }
     .chips { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -193,6 +219,11 @@ export class ProjectsComponent implements OnInit {
   );
 
   readonly projects = signal<Project[]>([]);
+  readonly tourDone = inject(TourService).done;
+  readonly hasPublished = computed(() => this.projects().some((p) => p.published));
+  readonly progress = computed(
+    () => Number(this.projects().length > 0) + Number(this.tourDone) + Number(this.hasPublished()),
+  );
   readonly loading = signal(true);
   readonly busy = signal(false);
   readonly error = signal<string | null>(null);

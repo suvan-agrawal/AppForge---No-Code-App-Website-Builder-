@@ -262,8 +262,32 @@
 }
 
 .empty {
-  padding: 80px 24px;
+  margin: 40px 24px;
+  padding: 56px 24px;
   text-align: center;
-  color: #94a3b8;
+  color: #64748b;
   pointer-events: none;
+  border: 2px dashed #c4b5fd;
+  border-radius: 16px;
+  background: rgba(109, 74, 255, 0.04);
+}
+.empty .hint-card {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--brand);
+  animation: drag-hint 2.4s ease-in-out infinite;
+}
+@keyframes drag-hint {
+  0%, 100% { transform: translateX(-70px); opacity: 0.4; }
+  50% { transform: translateX(0); opacity: 1; box-shadow: var(--shadow-md); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .empty .hint-card { animation: none; }
 }

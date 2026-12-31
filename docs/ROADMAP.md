@@ -20,9 +20,9 @@ Order chosen: **C → D → B → A**, then deployment.
 - Builder: cleaner toolbar ✅ (single row, Pages menu, segmented device switch), collapsible sectioned properties panel ✅, Canva-like hover and selection outlines ✅.
 
 ## Step 15 - Phase A: Onboarding tutorial
-- Animated guided tour (spotlight + tooltip) over palette, canvas, properties, Data, Preview, Check and Publish; custom Angular component, no library.
-- Runs on first project; skippable; "Take the tour" button in the toolbar; completion stored in localStorage.
-- Dashboard "Getting started" checklist with progress, friendlier empty states, animated drag hint on the empty canvas.
+- ✅ Animated guided tour (spotlight + tooltip) over palette, canvas, properties, Data, Preview, Check and Publish; custom Angular component (`core/tour.component.ts`, `tour.service.ts`), no library. Keyboard: Esc, arrows, Enter.
+- ✅ Runs on first project; skippable; "Tour" button in the toolbar; completion stored in localStorage (`appforge.tour.done`).
+- ✅ Dashboard "Getting started" checklist with progress bar, animated drag hint on the empty canvas.
 
 ## Step 16 - Deployment (Postgres + Docker)
 - `postgres` Spring profile, Flyway migrations, secrets (JWT key, DB password) from environment variables.
