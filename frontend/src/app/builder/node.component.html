@@ -19,6 +19,10 @@
 >
   @if (editing && isSelected() && node().type !== 'root') {
     <span class="type-tag">{{ typeLabel() }}</span>
+    <span class="actions">
+      <button type="button" aria-label="Duplicate" title="Duplicate" (click)="duplicate($event)"><app-icon name="copy" [size]="14" /></button>
+      <button type="button" aria-label="Delete" title="Delete" class="del" (click)="removeSelf($event)"><app-icon name="trash" [size]="14" /></button>
+    </span>
     <span class="handle h-e" (pointerdown)="startResize($event, 'e')" aria-label="Resize width"></span>
     <span class="handle h-s" (pointerdown)="startResize($event, 's')" aria-label="Resize height"></span>
     <span class="handle h-se" (pointerdown)="startResize($event, 'se')" aria-label="Resize"></span>

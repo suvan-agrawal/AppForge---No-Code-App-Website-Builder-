@@ -44,6 +44,44 @@
     animation: fade-up 0.15s both;
   }
 
+  > .actions {
+    position: absolute;
+    top: -30px;
+    right: 8px;
+    z-index: 7;
+    display: flex;
+    gap: 2px;
+    padding: 3px;
+    background: #15162b;
+    border-radius: 9px;
+    box-shadow: 0 6px 18px rgba(20, 20, 43, 0.3);
+    animation: fade-up 0.15s both;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #e7e8f5;
+      cursor: pointer;
+
+      &:hover {
+        background: #2f3156;
+      }
+
+      &.del:hover {
+        background: #dc2626;
+      }
+    }
+  }
+
+  &.selected > .actions {
+    top: 6px;
+  }
+
   &.sized {
     max-width: 100%;
     margin-inline: auto;
@@ -51,7 +89,7 @@
   }
 
   &.sized-h {
-    > :not(.type-tag):not(.handle) {
+    > :not(.type-tag):not(.handle):not(.actions) {
       height: 100%;
       box-sizing: border-box;
     }

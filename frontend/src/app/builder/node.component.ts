@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
 import { ComponentNode } from '../core/models';
+import { IconComponent } from '../ui/icon.component';
 import { backgroundOf, mailtoHref, parseItems, parseLines, splitList, videoEmbedUrl } from './blocks';
 import { BuilderStore, DropTarget } from './builder.store';
 import { FONT_STACKS, PAGE_LINK_PREFIX, getDef, parseLinks, resolveHref } from './component-registry';
@@ -14,7 +15,7 @@ import { DataWidgetComponent } from './data-widget.component';
 @Component({
   selector: 'app-node',
   standalone: true,
-  imports: [DataWidgetComponent],
+  imports: [DataWidgetComponent, IconComponent],
   templateUrl: './node.component.html',
   styleUrl: './node.component.scss',
   host: { '[class.is-footer]': "node().type === 'footer'" },
@@ -137,6 +138,16 @@ export class NodeComponent {
 
   dropInside(): boolean {
     return this.store.dropTarget()?.parentId === this.node().id;
+  }
+
+  duplicate(event: Event): void {
+    event.stopPropagation();
+    this.store.duplicate(this.node().id);
+  }
+
+  removeSelf(event: Event): void {
+    event.stopPropagation();
+    this.store.remove(this.node().id);
   }
 
   onClick(event: Event): void {
