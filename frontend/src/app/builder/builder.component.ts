@@ -9,6 +9,8 @@ import { ToastService } from '../core/toast.service';
 import { Project } from '../core/models';
 import { BuilderStore, DeviceWidth } from './builder.store';
 import { IconComponent } from '../ui/icon.component';
+import { TourComponent } from '../core/tour.component';
+import { TourService } from '../core/tour.service';
 import { DataManagerComponent } from './data-manager.component';
 import { DataStore } from './data.store';
 import { Debounce } from './debounce';
@@ -27,7 +29,7 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, IconComponent, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
+  imports: [RouterLink, IconComponent, TourComponent, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
   providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',
@@ -44,6 +46,13 @@ export class BuilderComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router);
   private readonly dialog = inject(DialogService);
   private readonly toast = inject(ToastService);
+  readonly tour = inject(TourService);
+  private tourOffered = false;
+
+  startTour(): void {
+    this.store.preview.set(false);
+    this.tour.start();
+  }
 
   readonly project = signal<Project | null>(null);
   readonly pages = this.store.pages;
@@ -381,6 +390,13 @@ export class BuilderComponent implements OnInit, OnDestroy {
       const e = this.error();
       if (e && !this.loading() && this.pageId() !== null) {
         this.toast.error(e);
+      }
+    });
+    // First-time visitors get the guided tour once the page has loaded
+    effect(() => {
+      if (!this.loading() && this.pageId() !== null && !this.tourOffered) {
+        this.tourOffered = true;
+        setTimeout(() => this.tour.startIfFirstTime(), 600);
       }
     });
     // Autosave: every edit restarts the countdown; loading a page (dirty = false) cancels it.

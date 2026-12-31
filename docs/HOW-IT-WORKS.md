@@ -64,6 +64,12 @@ The **Check** button in the builder runs `analyzer/analyzer.ts` on the current p
 - **Theme** (🎨 Theme button): accent colour, page background, text colour and font are saved as `themePrimary`, `themeBackground`, `themeText`, `themeFont` props on the page's root node, so no backend change is needed. `builder/theme.ts` turns them into inline styles (including the CSS variable `--af-primary`) on the builder sheet and the published page. Values are checked against a hex regex and a font allowlist. "Apply to all pages" copies the theme to every page.
 - **Business templates** (`templates/business-templates.ts`) are built from section blocks and carry a `theme`; `buildPageContent(page, theme)` writes it onto the root when a project is created.
 
+## 6c. UI polish and onboarding (steps 14-15)
+
+- **Toasts and dialogs** (`core/toast.service.ts`, `core/dialog.service.ts`) replace `alert/confirm/prompt`; `confirm()` and `prompt()` return Promises and are rendered by `app-overlays`. Icons are inline SVG via `app-icon`.
+- **Guided tour** (`core/tour.service.ts`, `core/tour.component.ts`): 7 steps, each pointing at an element tagged `data-tour="..."`. The component measures that element's rectangle and draws a spotlight (a transparent box with a huge `box-shadow` that dims everything else) plus a tooltip card. It auto-starts once in the first builder visit; completion is saved in localStorage (`appforge.tour.done`). The toolbar "Tour" button replays it. Keys: Esc skips, arrows/Enter navigate.
+- **Getting started checklist** on the dashboard is derived from data: has a project, tour done, has a published project.
+
 ## 7. Security in short
 
 - Passwords are hashed; login returns a JWT that the frontend sends on every owner request.
