@@ -44,7 +44,7 @@ const GRADIENTS = [
         <button type="button" class="ghostbig" (click)="startFrom(templates[3])">Try a To-do app →</button>
       </div>
       <div class="stats">
-        <div><b>{{ templates.length }}</b><span>Templates</span></div>
+        <div><b>{{ templateCount }}</b><span>Templates</span></div>
         <div><b>{{ projects().length }}</b><span>Your projects</span></div>
         <div><b>{{ liveCount() }}</b><span>Live sites</span></div>
       </div>
@@ -256,6 +256,7 @@ export class ProjectsComponent implements OnInit {
   private readonly toast = inject(ToastService);
 
   readonly templates = TEMPLATES;
+  readonly templateCount = TEMPLATES.filter((t) => t.id !== 'blank').length;
   readonly categories = ['All', 'Website', 'Business', 'App', 'Dashboard'];
   readonly category = signal('All');
   readonly visibleTemplates = computed(() =>

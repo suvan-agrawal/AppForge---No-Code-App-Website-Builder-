@@ -98,7 +98,12 @@ export class BuilderStore {
         return false;
       }
       parent.children ??= [];
-      const i = clamp(index ?? parent.children.length, 0, parent.children.length);
+      let end = parent.children.length;
+      // appended content goes above a page footer so the footer stays last
+      if (index === undefined && parentId === ROOT_ID && type !== 'footer' && parent.children[end - 1]?.type === 'footer') {
+        end--;
+      }
+      const i = clamp(index ?? end, 0, parent.children.length);
       parent.children.splice(i, 0, node);
       return true;
     });

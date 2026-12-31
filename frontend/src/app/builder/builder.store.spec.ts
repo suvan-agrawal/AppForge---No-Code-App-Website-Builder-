@@ -45,6 +45,19 @@ describe('BuilderStore', () => {
     expect(kids(box)).toEqual([inner]);
   });
 
+  it('keeps the footer last when content is appended after it', () => {
+    const footer = store.add('footer', ROOT_ID)!;
+    const text = store.add('text', ROOT_ID)!;
+    const btn = store.addToSelection('button')!;
+    expect(kids()).toEqual([text, btn, footer]);
+  });
+
+  it('still honours an explicit index next to the footer', () => {
+    const footer = store.add('footer', ROOT_ID)!;
+    const text = store.add('text', ROOT_ID, 1)!;
+    expect(kids()).toEqual([footer, text]);
+  });
+
   it('inserts at a given index', () => {
     const a = store.add('text', ROOT_ID)!;
     const b = store.add('text', ROOT_ID)!;
