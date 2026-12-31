@@ -28,10 +28,10 @@
   <div class="group">
     <div class="segmented" role="group" aria-label="Preview width">
       @for (d of devices; track d) {
-        <button type="button" [class.active]="store.device() === d" (click)="store.device.set(d)">{{ d }}</button>
+        <button type="button" [class.active]="store.device() === d" [attr.aria-pressed]="store.device() === d" (click)="store.device.set(d)">{{ d }}</button>
       }
     </div>
-    <button type="button" [class.active]="store.preview()" (click)="store.preview.set(!store.preview())">
+    <button type="button" [class.active]="store.preview()" [attr.aria-pressed]="store.preview()" (click)="store.preview.set(!store.preview())">
       {{ store.preview() ? '✎ Edit' : '👁 Preview' }}
     </button>
   </div>
@@ -98,7 +98,7 @@
     (click)="onCanvasClick()"
   >
     @if (loading()) {
-      <p class="loading">Loadingâ€¦</p>
+      <p class="loading">Loading…</p>
     } @else {
       <div class="sheet" [style]="themeStyle()" [class.tablet]="store.device() === 'tablet'" [class.mobile]="store.device() === 'mobile'" [class.drop-end]="store.dropTarget()?.parentId === rootId && !(store.root().children?.length)">
         @for (child of store.root().children ?? []; track child.id; let i = $index; let isLast = $last) {
