@@ -27,11 +27,11 @@ Order chosen: **C → D → B → A**, then deployment.
 ## Builder-pro batch (done)
 Image upload/paste, drag-resize, footer and preview-link fixes, dark toolbar, palette search, duplicate/delete pill, Course and Real-estate templates. Screenshots live in `docs/screenshots/`.
 
-## Step 16 - Deployment (Postgres + Docker)
-- `postgres` Spring profile, Flyway migrations, secrets (JWT key, DB password) from environment variables.
+## Step 16 - Deployment (Postgres + Docker) - built
+- `postgres` Spring profile: Flyway owns the schema (`V1__initial_schema.sql`), Hibernate `validate`; secrets (JWT key, DB password) come from environment variables.
 - Dockerfile for the backend and for the frontend (nginx serves Angular and proxies `/api`).
-- `docker-compose.yml` starting Postgres + backend + frontend with one command: `docker compose up`.
-- CI builds the images; README/HOW-IT-WORKS updated with the deployment steps.
+- `docker-compose.yml` starting Postgres + backend + frontend with one command: `docker compose up --build`.
+- CI boots the app against a real Postgres service (proves migrations match the entities) and builds both images.
 
 ## Working rules
 - One feature branch and PR per step, branched from the latest `origin/main`; CI must pass before merge.
