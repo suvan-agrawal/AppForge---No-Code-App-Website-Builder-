@@ -51,7 +51,9 @@ Set `JWT_SECRET` (32+ chars) in any real environment; the default is for local d
    - **Charts and tables** (health tracker, stock dashboard): table, bar/line chart, stat card
 9. Publish and render ✅
 10. ? Templates (portfolio, cafe site, to-do, health tracker, stock dashboard, cafe manager) + UI redesign
-11. ? Site analyzer (tips to keep the site good) - see docs/HOW-IT-WORKS.md
+11. ✅ Site analyzer (tips to keep the site good) - see docs/HOW-IT-WORKS.md
+12. ✅ Modern section blocks (hero, features, pricing, testimonials, FAQ, gallery, video, contact, footer), gradients, fonts
+13. ✅ Theme editor (site-wide colours + font) and six business templates (restaurant, gym, salon, photographer, agency, event)
 
 ## Using the builder
 Register, create a project, open it. Drag components from the left palette (or click them) onto the canvas;
