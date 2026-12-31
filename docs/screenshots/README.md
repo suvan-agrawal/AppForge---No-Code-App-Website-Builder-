@@ -13,3 +13,4 @@ A visual record of AppForge pages and features. Add new shots for every feature 
 | `07-selected-node-handles-actions.png` | Selected block: resize handles, duplicate/delete pill, upload-from-device in Properties |
 | `08-palette-search.png` | Searching the element palette |
 | `09-data-panel.png` | Data collections panel |
+| `13-modern-hero.png` | Modern published-site styling: glow hero, floating preview, accent headings, icon-tile cards |
