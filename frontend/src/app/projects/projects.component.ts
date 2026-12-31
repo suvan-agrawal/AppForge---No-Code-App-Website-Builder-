@@ -6,6 +6,8 @@ import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
 import { AuthService } from '../core/auth.service';
 import { errorMessage } from '../core/errors';
+import { DialogService } from '../core/dialog.service';
+import { ToastService } from '../core/toast.service';
 import { Project } from '../core/models';
 import { TemplateService } from '../templates/template.service';
 import { TEMPLATES, Template } from '../templates/templates';
@@ -180,6 +182,8 @@ export class ProjectsComponent implements OnInit {
   private readonly api = inject(ApiService);
   private readonly templateService = inject(TemplateService);
   private readonly router = inject(Router);
+  private readonly dialog = inject(DialogService);
+  private readonly toast = inject(ToastService);
 
   readonly templates = TEMPLATES;
   readonly categories = ['All', 'Website', 'Business', 'App', 'Dashboard'];
@@ -244,26 +248,40 @@ export class ProjectsComponent implements OnInit {
   }
 
   rename(p: Project): void {
-    const name = prompt('New project name', p.name)?.trim();
-    if (!name || name === p.name) {
-      return;
-    }
-    this.api.renameProject(p.id, name).subscribe({
-      next: (updated) => {
-        this.projects.update((list) => list.map((x) => (x.id === p.id ? updated : x)));
-        this.error.set(null);
-      },
-      error: (e) => this.error.set(errorMessage(e)),
+    void this.dialog.prompt({ title: 'Rename project', value: p.name, confirmLabel: 'Rename' }).then((name) => {
+      if (!name || name === p.name) {
+        return;
+      }
+      this.api.renameProject(p.id, name).subscribe({
+        next: (updated) => {
+          this.projects.update((list) => list.map((x) => (x.id === p.id ? updated : x)));
+          this.error.set(null);
+          this.toast.success('Project renamed');
+        },
+        error: (e) => this.error.set(errorMessage(e)),
+      });
     });
   }
 
   remove(p: Project): void {
-    if (!confirm(`Delete "${p.name}" and all its pages? This cannot be undone.`)) {
-      return;
-    }
-    this.api.deleteProject(p.id).subscribe({
-      next: () => this.projects.update((list) => list.filter((x) => x.id !== p.id)),
-      error: (e) => this.error.set(errorMessage(e)),
-    });
+    void this.dialog
+      .confirm({
+        title: `Delete "${p.name}"?`,
+        message: 'The project and all its pages will be removed. This cannot be undone.',
+        confirmLabel: 'Delete project',
+        danger: true,
+      })
+      .then((ok) => {
+        if (!ok) {
+          return;
+        }
+        this.api.deleteProject(p.id).subscribe({
+          next: () => {
+            this.projects.update((list) => list.filter((x) => x.id !== p.id));
+            this.toast.success('Project deleted');
+          },
+          error: (e) => this.error.set(errorMessage(e)),
+        });
+      });
   }
 }

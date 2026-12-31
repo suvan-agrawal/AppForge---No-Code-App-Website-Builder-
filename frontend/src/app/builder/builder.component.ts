@@ -4,8 +4,11 @@ import { forkJoin } from 'rxjs';
 
 import { ApiService } from '../core/api.service';
 import { errorMessage } from '../core/errors';
+import { DialogService } from '../core/dialog.service';
+import { ToastService } from '../core/toast.service';
 import { Project } from '../core/models';
 import { BuilderStore, DeviceWidth } from './builder.store';
+import { IconComponent } from '../ui/icon.component';
 import { DataManagerComponent } from './data-manager.component';
 import { DataStore } from './data.store';
 import { Debounce } from './debounce';
@@ -24,7 +27,7 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
+  imports: [RouterLink, IconComponent, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
   providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',
@@ -39,6 +42,8 @@ export class BuilderComponent implements OnInit, OnDestroy {
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly dialog = inject(DialogService);
+  private readonly toast = inject(ToastService);
 
   readonly project = signal<Project | null>(null);
   readonly pages = this.store.pages;
@@ -58,16 +63,28 @@ export class BuilderComponent implements OnInit, OnDestroy {
       return;
     }
     const publish = !p.published;
-    if (publish && !confirm('Publish this site? Anyone with the link will be able to view it and submit your forms.')) {
+    if (!publish) {
+      this.runPublish(p.id, false);
       return;
     }
+    void this.dialog
+      .confirm({
+        title: 'Publish this site?',
+        message: 'Anyone with the link will be able to view it and submit your forms.',
+        confirmLabel: 'Publish',
+      })
+      .then((ok) => ok && this.runPublish(p.id, true));
+  }
+
+  private runPublish(projectId: number, publish: boolean): void {
     this.publishing.set(true);
     const go = () =>
-      this.api.setPublished(p.id, publish).subscribe({
+      this.api.setPublished(projectId, publish).subscribe({
         next: (updated) => {
           this.project.set(updated);
           this.publishing.set(false);
           this.store.notice.set(null);
+          this.toast.success(publish ? 'Site published 🎉' : 'Site unpublished');
         },
         error: (e) => {
           this.publishing.set(false);
@@ -129,16 +146,21 @@ export class BuilderComponent implements OnInit, OnDestroy {
 
   renamePage(): void {
     const page = this.currentPage;
-    const name = page && prompt('New name for this page', page.name)?.trim();
-    if (!page || !name || name === page.name) {
+    if (!page) {
       return;
     }
-    this.api.renamePage(this.projectId, page.id, name).subscribe({
-      next: (updated) => {
-        this.pages.update((list) => list.map((p) => (p.id === page.id ? { ...p, name: updated.name } : p)));
-        this.error.set(null);
-      },
-      error: (e) => this.error.set(errorMessage(e)),
+    void this.dialog.prompt({ title: 'Rename page', value: page.name, confirmLabel: 'Rename' }).then((name) => {
+      if (!name || name === page.name) {
+        return;
+      }
+      this.api.renamePage(this.projectId, page.id, name).subscribe({
+        next: (updated) => {
+          this.pages.update((list) => list.map((p) => (p.id === page.id ? { ...p, name: updated.name } : p)));
+          this.error.set(null);
+          this.toast.success('Page renamed');
+        },
+        error: (e) => this.error.set(errorMessage(e)),
+      });
     });
   }
 
@@ -147,21 +169,31 @@ export class BuilderComponent implements OnInit, OnDestroy {
     if (!page || page.path === 'home') {
       return;
     }
-    if (!confirm(`Delete the page "${page.name}"? This cannot be undone.`)) {
-      return;
-    }
-    this.autosave.cancel();
-    this.api.deletePage(this.projectId, page.id).subscribe({
-      next: () => {
-        const remaining = this.pages().filter((p) => p.id !== page.id);
-        this.pages.set(remaining);
-        const next = remaining.find((p) => p.path === 'home') ?? remaining[0];
-        if (next) {
-          this.openPage(next.id);
+    void this.dialog
+      .confirm({
+        title: `Delete "${page.name}"?`,
+        message: 'This page and its content will be removed. This cannot be undone.',
+        confirmLabel: 'Delete page',
+        danger: true,
+      })
+      .then((ok) => {
+        if (!ok) {
+          return;
         }
-      },
-      error: (e) => this.error.set(errorMessage(e)),
-    });
+        this.autosave.cancel();
+        this.api.deletePage(this.projectId, page.id).subscribe({
+          next: () => {
+            const remaining = this.pages().filter((p) => p.id !== page.id);
+            this.pages.set(remaining);
+            const next = remaining.find((p) => p.path === 'home') ?? remaining[0];
+            if (next) {
+              this.openPage(next.id);
+            }
+            this.toast.success('Page deleted');
+          },
+          error: (e) => this.error.set(errorMessage(e)),
+        });
+      });
   }
 
   openPage(id: number): void {
@@ -181,21 +213,33 @@ export class BuilderComponent implements OnInit, OnDestroy {
     });
   }
 
+  /** Resolves true when it is safe to replace the current page content. */
+  private confirmDiscard(message: string, confirmLabel: string): Promise<boolean> {
+    if (!this.store.dirty()) {
+      return Promise.resolve(true);
+    }
+    return this.dialog.confirm({ title: 'Unsaved changes', message, confirmLabel, danger: true });
+  }
+
   onPageSelect(event: Event): void {
     const select = event.target as HTMLSelectElement;
     const id = Number(select.value);
-    if (this.store.dirty() && !confirm('You have unsaved changes. Discard them?')) {
-      select.value = String(this.pageId()); // put the dropdown back
-      return;
-    }
-    this.openPage(id);
+    void this.confirmDiscard('Your unsaved edits on this page will be lost.', 'Discard & switch').then((ok) => {
+      if (ok) {
+        this.openPage(id);
+      } else {
+        select.value = String(this.pageId()); // put the dropdown back
+      }
+    });
   }
 
   addPage(): void {
-    const name = prompt('Name of the new page (e.g. About)')?.trim();
-    if (!name) {
-      return;
-    }
+    void this.dialog
+      .prompt({ title: 'New page', message: 'Give it a name, e.g. About or Menu.', placeholder: 'Page name', confirmLabel: 'Add page' })
+      .then((name) => name && this.createPage(name));
+  }
+
+  private createPage(name: string): void {
     const path = name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
@@ -208,11 +252,13 @@ export class BuilderComponent implements OnInit, OnDestroy {
     this.api.createPage(this.projectId, name, path).subscribe({
       next: (page) => {
         this.pages.update((list) => [...list, { id: page.id, name: page.name, path: page.path, updatedAt: page.updatedAt }]);
-        if (this.store.dirty() && !confirm('You have unsaved changes. Discard them and open the new page?')) {
-          this.pageId.set(this.pageId()); // stay; the new page is in the dropdown
-          return;
-        }
-        this.openPage(page.id);
+        void this.confirmDiscard('Your unsaved edits will be lost if you open the new page.', 'Discard & open').then((ok) => {
+          if (ok) {
+            this.openPage(page.id);
+          } else {
+            this.toast.info('Page added. Pick it from the Pages menu when ready.');
+          }
+        });
       },
       error: (e) => this.error.set(errorMessage(e)),
     });
@@ -248,10 +294,11 @@ export class BuilderComponent implements OnInit, OnDestroy {
   }
 
   back(): void {
-    if (this.store.dirty() && !confirm('You have unsaved changes. Leave anyway?')) {
-      return;
-    }
-    void this.router.navigate(['/projects']);
+    void this.confirmDiscard('Your unsaved edits will be lost if you leave.', 'Leave anyway').then((ok) => {
+      if (ok) {
+        void this.router.navigate(['/projects']);
+      }
+    });
   }
 
   // ----- canvas drop zone for the empty space around the nodes (target = end of the page) -----
@@ -323,6 +370,19 @@ export class BuilderComponent implements OnInit, OnDestroy {
 
   constructor() {
     window.addEventListener('beforeunload', this.warnOnUnload);
+    // Store notices (e.g. "can't nest here") and action errors surface as toasts
+    effect(() => {
+      const n = this.store.notice();
+      if (n) {
+        this.toast.info(n);
+      }
+    });
+    effect(() => {
+      const e = this.error();
+      if (e && !this.loading() && this.pageId() !== null) {
+        this.toast.error(e);
+      }
+    });
     // Autosave: every edit restarts the countdown; loading a page (dirty = false) cancels it.
     // A failed save is not retried until the next edit, so errors never loop.
     effect(() => {

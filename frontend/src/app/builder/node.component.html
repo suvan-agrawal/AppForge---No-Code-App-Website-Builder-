@@ -13,6 +13,9 @@
   (dragover)="onDragOver($event)"
   (drop)="onDrop($event)"
 >
+  @if (editing && isSelected() && node().type !== 'root') {
+    <span class="type-tag">{{ typeLabel() }}</span>
+  }
   @switch (node().type) {
     @case ('navbar') {
       <nav class="navbar" [style.background]="str('background')" [style.color]="str('color')">

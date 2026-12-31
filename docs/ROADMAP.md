@@ -15,9 +15,9 @@ Order chosen: **C → D → B → A**, then deployment.
 - Template spec keeps checking that bindings match collections and fields.
 
 ## Step 14 - Phase B: Modern UI polish
-- Design system: consistent spacing, SVG icons instead of emoji, light/dark option, smooth transitions.
-- Toasts and proper dialogs instead of `prompt()` / `confirm()` / banners.
-- Builder: cleaner toolbar ✅ (single row, Pages menu, segmented device switch), collapsible sectioned properties panel, Canva-like hover and selection outlines.
+- Design system: consistent spacing, SVG icons ✅ (palette, properties, undo/redo; toolbar/dashboard emoji remain), light/dark option, smooth transitions.
+- Toasts and proper dialogs ✅ instead of `prompt()` / `confirm()` / banners.
+- Builder: cleaner toolbar ✅ (single row, Pages menu, segmented device switch), collapsible sectioned properties panel ✅, Canva-like hover and selection outlines ✅.
 
 ## Step 15 - Phase A: Onboarding tutorial
 - Animated guided tour (spotlight + tooltip) over palette, canvas, properties, Data, Preview, Check and Publish; custom Angular component, no library.

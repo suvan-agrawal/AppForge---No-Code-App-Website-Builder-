@@ -1,18 +1,35 @@
 import { Component, computed, inject } from '@angular/core';
 
+import { IconComponent } from '../ui/icon.component';
 import { BuilderStore } from './builder.store';
 import { FieldDef, PAGE_LINK_PREFIX, getDef } from './component-registry';
 import { DataStore } from './data.store';
 
+const SECTION_ORDER = ['Content', 'Data', 'Style'];
+
+function sectionOf(f: FieldDef): string {
+  if (f.kind === 'color' || f.kind === 'optcolor' || /color|align|size|width|height|padding|radius|font/i.test(f.key)) {
+    return 'Style';
+  }
+  if (f.kind === 'collection' || f.kind === 'field') {
+    return 'Data';
+  }
+  return 'Content';
+}
+
 @Component({
   selector: 'app-properties',
   standalone: true,
+  imports: [IconComponent],
   template: `
     <h3>Properties</h3>
     @if (node(); as n) {
-      <p class="type">{{ def()?.icon }} {{ def()?.label ?? n.type }}</p>
+      <p class="type"><app-icon [name]="n.type" [size]="18" /> {{ def()?.label ?? n.type }}</p>
 
-      @for (f of def()?.fields ?? []; track f.key) {
+      @for (s of sections(); track s.name) {
+        <details class="section" open>
+          <summary>{{ s.name }} <em>{{ s.fields.length }}</em></summary>
+          @for (f of s.fields; track f.key) {
         <label class="field">
           <span>{{ f.label }}</span>
           @switch (f.kind) {
@@ -82,6 +99,8 @@ import { DataStore } from './data.store';
             <small>{{ f.hint }}</small>
           }
         </label>
+          }
+        </details>
       }
 
       <div class="actions">
@@ -96,6 +115,12 @@ import { DataStore } from './data.store';
     h3 { margin: 0 0 8px; font-size: 0.95rem; }
     .type { margin: 0 0 12px; font-weight: 600; }
     .hint { font-size: 0.85rem; color: #64748b; }
+    .section { border-top: 1px solid #e2e8f0; padding: 8px 0 2px; }
+    .section summary { cursor: pointer; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 8px; list-style: none; display: flex; justify-content: space-between; }
+    .section summary::-webkit-details-marker { display: none; }
+    .section summary::after { content: '▾'; }
+    .section:not([open]) summary::after { content: '▸'; }
+    .section summary em { margin-left: auto; margin-right: 8px; font-style: normal; opacity: 0.6; }
     .field { display: grid; gap: 4px; margin-bottom: 12px; font-size: 0.82rem; }
     .field span { color: #475569; font-weight: 600; }
     small { color: #94a3b8; }
@@ -119,6 +144,15 @@ export class PropertiesComponent {
   readonly def = computed(() => {
     const n = this.node();
     return n ? getDef(n.type) : undefined;
+  });
+
+  readonly sections = computed(() => {
+    const groups = new Map<string, FieldDef[]>();
+    for (const f of this.def()?.fields ?? []) {
+      const name = sectionOf(f);
+      groups.set(name, [...(groups.get(name) ?? []), f]);
+    }
+    return SECTION_ORDER.filter((n) => groups.has(n)).map((name) => ({ name, fields: groups.get(name)! }));
   });
 
   /** Field names of the collection chosen in the prop `f.fieldOf`, filtered by type if asked. */
