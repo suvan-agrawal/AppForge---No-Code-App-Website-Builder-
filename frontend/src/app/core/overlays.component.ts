@@ -68,11 +68,14 @@ import { ToastService } from './toast.service';
       gap: 10px;
       min-width: 220px;
       max-width: 360px;
-      padding: 10px 12px;
-      background: #1b1535;
+      padding: 16px;
+      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(16,17,40,.8);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       color: #fff;
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg, 0 12px 32px rgba(20, 10, 60, 0.28));
+      border-radius: 16px;
+      box-shadow: var(--highlight), var(--shadow-lg);
       font-size: 0.88rem;
       animation: fade-up 0.2s both;
     }
@@ -100,22 +103,26 @@ import { ToastService } from './toast.service';
       z-index: 1900;
       display: grid;
       place-items: center;
-      background: rgba(20, 10, 60, 0.45);
-      backdrop-filter: blur(3px);
+      background: rgba(4, 5, 14, 0.55);
+      backdrop-filter: blur(8px);
     }
     .dlg {
-      width: min(420px, 92vw);
-      padding: 22px;
-      background: #fff;
-      border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(20, 10, 60, 0.35);
+      width: min(432px, 92vw);
+      padding: 24px;
+      color: var(--ink);
+      background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.06)), rgba(16,17,40,.75);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-radius: 24px;
+      box-shadow: var(--highlight), var(--shadow-lg);
       animation: fade-up 0.18s both;
     }
-    h3 { margin: 0 0 6px; }
-    p { margin: 0 0 14px; color: var(--muted, #64748b); font-size: 0.92rem; line-height: 1.45; }
-    .field-input { width: 100%; box-sizing: border-box; margin-bottom: 14px; }
+    h3 { margin: 0 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .field-input { width: 100%; box-sizing: border-box; margin-bottom: 16px; }
     .actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .danger { background: #dc2626; }
+    .danger { background: linear-gradient(135deg, #ff6b7a, #dc2626); }
   `,
 })
 export class AppOverlaysComponent {

@@ -48,8 +48,8 @@ interface Box {
     }
     @keyframes pulse { 50% { outline: 6px solid rgba(109, 74, 255, 0.25); } }
     .tip {
-      position: fixed; z-index: 1002; width: 300px; background: #fff; border-radius: 14px; padding: 16px 18px;
-      box-shadow: var(--shadow-lg, 0 20px 50px rgba(0, 0, 0, 0.3));
+      position: fixed; z-index: 1002; width: 304px; color: var(--ink); background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.06)), rgba(16,17,40,.8); border: 1px solid var(--line-strong); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-radius: 24px; padding: 24px;
+      box-shadow: var(--highlight), var(--shadow-lg);
       transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1), left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
       animation: pop 0.25s ease-out;
     }

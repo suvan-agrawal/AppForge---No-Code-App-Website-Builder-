@@ -149,31 +149,32 @@ function sectionOf(f: FieldDef): string {
   styles: `
     h3 { margin: 0 0 8px; font-size: 0.95rem; }
     .type { margin: 0 0 12px; font-weight: 600; }
-    .hint { font-size: 0.85rem; color: #64748b; }
-    .section { border-top: 1px solid #e2e8f0; padding: 8px 0 2px; }
-    .section summary { cursor: pointer; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; margin-bottom: 8px; list-style: none; display: flex; justify-content: space-between; }
+    .hint { font-size: 0.85rem; color: var(--muted); }
+    .section { border-top: 1px solid var(--line); padding: 8px 0 8px; }
+    .section summary { cursor: pointer; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 8px; list-style: none; display: flex; justify-content: space-between; }
     .section summary::-webkit-details-marker { display: none; }
     .section summary::after { content: '▾'; }
     .section:not([open]) summary::after { content: '▸'; }
     .section summary em { margin-left: auto; margin-right: 8px; font-style: normal; opacity: 0.6; }
     .field { display: grid; gap: 4px; margin-bottom: 12px; font-size: 0.82rem; }
-    .field span { color: #475569; font-weight: 600; }
-    small { color: #94a3b8; }
+    .field span { color: var(--muted); font-weight: 600; }
+    small { color: var(--muted); }
     input, textarea, select {
-      font: inherit; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; width: 100%; box-sizing: border-box;
+      font: inherit; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: rgba(0,0,0,.25); border-radius: 8px; width: 100%; box-sizing: border-box;
     }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
     .optcolor { display: flex; gap: 8px; align-items: center; }
-    .optcolor button { padding: 6px 10px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; }
+    .optcolor button { padding: 8px 16px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); border-radius: 8px; cursor: pointer; font: inherit; }
     .optcolor button:disabled { opacity: 0.5; cursor: default; }
     input[type='color'] { padding: 2px; height: 34px; }
     .actions { display: flex; gap: 8px; margin-top: 8px; }
-    .thumb { max-width: 100%; max-height: 90px; object-fit: cover; border-radius: 6px; border: 1px solid #e2e8f0; }
-    .upload { padding: 7px 10px; border: 1px dashed var(--brand, #6d4aff); color: var(--brand, #6d4aff); background: var(--brand-soft, #f3f0ff); border-radius: 6px; cursor: pointer; font: inherit; font-size: 0.82rem; margin-bottom: 8px; }
+    .thumb { max-width: 100%; max-height: 90px; object-fit: cover;     border-radius: 8px; border: 1px solid var(--line); }
+        .upload { padding: 8px 16px; border: 1px dashed var(--brand); color: #cdbfff; background: var(--brand-soft); border-radius: 8px; cursor: pointer; font: inherit; font-size: 0.82rem; margin-bottom: 8px; }
     .upload:disabled { opacity: 0.6; cursor: default; }
     .size { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .actions button { flex: 1; padding: 8px; border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; cursor: pointer; font: inherit; }
-    .actions .danger { color: #b91c1c; border-color: #fecaca; }
-    .actions .danger:hover { background: #fef2f2; }
+    .actions button { flex: 1; padding: 8px; border: 1px solid var(--line); background: var(--glass); color: var(--ink); border-radius: 8px; cursor: pointer; font: inherit; }
+    .actions .danger { color: var(--danger); border-color: rgba(255,107,122,.4); }
+    .actions .danger:hover { background: rgba(255,107,122,.15); }
   `,
 })
 export class PropertiesComponent {
