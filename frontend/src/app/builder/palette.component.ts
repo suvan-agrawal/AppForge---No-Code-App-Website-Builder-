@@ -55,16 +55,16 @@ import { COMPONENTS } from './component-registry';
     .items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .item {
       display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px;
-      background: var(--glass); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--highlight);
-      font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--ink); cursor: grab;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      background: var(--glass); border: 1px solid var(--line);       border-radius: 8px;
+            font: inherit; font-size: 0.78rem; font-weight: 500; color: var(--ink); cursor: grab;
+            transition: border-color 0.12s, background 0.12s;
     }
-    .item:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: var(--highlight), 0 8px 32px rgba(139, 107, 255, 0.35); }
-    .item:hover .icon { background: var(--gradient); color: #fff; }
+          .item:hover { border-color: var(--brand); background: var(--glass-strong); }
+          .item:hover .icon { background: var(--brand); color: #fff; }
     .item:active { cursor: grabbing; }
     .icon {
       color: var(--brand); display: inline-grid; place-items: center; width: 40px; height: 40px;
-      border-radius: 11px; background: var(--brand-soft); transition: background 0.15s, color 0.15s;
+      border-radius: 8px; background: var(--brand-soft); transition: background 0.12s, color 0.12s;
     }
   `,
 })

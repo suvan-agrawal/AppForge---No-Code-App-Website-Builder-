@@ -9,12 +9,11 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  background: var(--glass);
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
   color: var(--ink);
   border-bottom: 1px solid var(--line);
-  box-shadow: var(--highlight);
   position: relative;
   z-index: 3;
   flex-wrap: wrap;
@@ -25,9 +24,9 @@
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    background: var(--gradient);
+    background: var(--brand);
     color: #fff;
-    font-weight: 800;
+    font-weight: 600;
   }
 
   button.back {
@@ -80,14 +79,13 @@
     }
 
     &.primary {
-      background: var(--gradient);
+      background: var(--brand);
       border-color: transparent;
       color: #fff;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(109, 74, 255, 0.45);
 
       &:hover:not(:disabled) {
-        filter: brightness(1.1);
+        background: var(--brand-dark);
       }
     }
 
@@ -181,14 +179,13 @@
       display: grid;
       gap: 8px;
       padding: 8px;
-      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(16,17,40,.75);
+      background: var(--glass-deep);
       border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      box-shadow: var(--highlight), var(--shadow-lg);
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
       z-index: 10;
-      animation: fade-up 0.15s both;
 
       button {
         text-align: left;
@@ -261,10 +258,9 @@
 .right {
   width: 256px;
   padding: 16px;
-  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+  background: var(--glass);
   border: 1px solid var(--line);
-  border-radius: 24px;
-  box-shadow: var(--highlight), var(--shadow-md);
+  border-radius: 16px;
   backdrop-filter: var(--blur);
   -webkit-backdrop-filter: var(--blur);
   overflow-y: auto;
@@ -295,8 +291,8 @@
   min-height: 600px;
   background: #fff;
   color: #14142b;
-  border: 1px solid rgba(255,255,255,.4);
-  box-shadow: 0 0 0 8px rgba(255,255,255,.08), 0 32px 96px rgba(0, 0, 0, 0.5), 0 0 96px rgba(139,107,255,.25);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
   border-radius: 16px;
   display: flex;
   flex-direction: column; // lets a footer sit at the bottom even on a short page
@@ -330,19 +326,10 @@
   display: inline-block;
   margin-top: 14px;
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--brand);
-  animation: drag-hint 2.4s ease-in-out infinite;
-}
-@keyframes drag-hint {
-  0%, 100% { transform: translateX(-70px); opacity: 0.4; }
-  50% { transform: translateX(0); opacity: 1; box-shadow: var(--shadow-md); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .empty .hint-card { animation: none; }
 }

@@ -33,7 +33,7 @@ import { DataStore } from './data.store';
   styles: `
     :host { position: fixed; inset: 0; z-index: 40; }
     .backdrop { position: absolute; inset: 0; background: rgba(4,5,14,.5); backdrop-filter: blur(6px); }
-    .panel { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(384px, 94vw); box-sizing: border-box; border-radius: 24px; background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(16,17,40,.7); border: 1px solid var(--line-strong); padding: 24px; overflow-y: auto; box-shadow: var(--highlight), var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); animation: fade-up .2s both; }
+    .panel { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(384px, 94vw); box-sizing: border-box; border-radius: 16px; background: var(--glass-deep); border: 1px solid var(--line-strong); padding: 24px; overflow-y: auto; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); }
     header { display: flex; justify-content: space-between; align-items: center; }
     h2 { margin: 0; }
     .x { border: 0; background: none; color: var(--ink); font-size: 1.1rem; cursor: pointer; }

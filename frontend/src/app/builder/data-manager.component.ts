@@ -118,7 +118,7 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
     `
       :host { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; }
       .backdrop { position: absolute; inset: 0; background: rgba(4, 5, 14, 0.55); backdrop-filter: blur(8px); }
-      .panel { position: relative; color: var(--ink); background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(16,17,40,.72); border: 1px solid var(--line-strong); border-radius: 32px; width: min(904px, 94vw); height: min(624px, 88vh); display: flex; flex-direction: column; padding: 24px; box-shadow: var(--highlight), var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
+      .panel { position: relative; color: var(--ink); background: var(--glass-deep); border: 1px solid var(--line-strong); border-radius: 16px; width: min(904px, 94vw); height: min(624px, 88vh); display: flex; flex-direction: column; padding: 24px; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); }
       button, input, select { font: inherit; color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 16px; background: var(--glass); cursor: pointer; }
       input, select { cursor: text; background: rgba(0,0,0,.25); }
       button:hover:not(:disabled) { border-color: var(--brand); }
@@ -147,7 +147,7 @@ const TYPES: FieldType[] = ['text', 'number', 'boolean', 'date'];
       .frow input { flex: 1; }
       .actions { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
       .danger { color: var(--danger); }
-      .primary { background: var(--gradient); color: #fff; border-color: transparent; }
+      .primary { background: var(--brand); color: #fff; border-color: transparent; }
     `,
   ],
 })

@@ -69,15 +69,14 @@ import { ToastService } from './toast.service';
       min-width: 220px;
       max-width: 360px;
       padding: 16px;
-      background: linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.06)), rgba(16,17,40,.8);
+      background: var(--glass-deep);
       border: 1px solid var(--line-strong);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
       color: #fff;
-      border-radius: 16px;
-      box-shadow: var(--highlight), var(--shadow-lg);
-      font-size: 0.88rem;
-      animation: fade-up 0.2s both;
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.875rem;
     }
     .dot {
       width: 8px;
@@ -110,19 +109,18 @@ import { ToastService } from './toast.service';
       width: min(432px, 92vw);
       padding: 24px;
       color: var(--ink);
-      background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(255,255,255,.06)), rgba(16,17,40,.75);
+      background: var(--glass-deep);
       border: 1px solid var(--line-strong);
       backdrop-filter: var(--blur);
       -webkit-backdrop-filter: var(--blur);
-      border-radius: 24px;
-      box-shadow: var(--highlight), var(--shadow-lg);
-      animation: fade-up 0.18s both;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
     }
     h3 { margin: 0 0 8px; }
     p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
     .field-input { width: 100%; box-sizing: border-box; margin-bottom: 16px; }
     .actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .danger { background: linear-gradient(135deg, #ff6b7a, #dc2626); }
+    .danger { background: var(--danger); }
   `,
 })
 export class AppOverlaysComponent {
