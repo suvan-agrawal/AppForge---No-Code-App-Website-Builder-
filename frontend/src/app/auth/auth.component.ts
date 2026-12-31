@@ -14,12 +14,34 @@ import { errorMessage } from '../core/errors';
     <div class="split">
       <aside class="brand">
         <div class="logo"><span class="mark">A</span> AppForge</div>
-        <h2>Build websites &amp; apps.<br />No code. Just drag, drop, publish.</h2>
-        <ul>
-          <li>🎨 Ready-made templates</li>
-          <li>🧩 Forms, lists, charts &amp; dashboards</li>
-          <li>🚀 One-click publishing</li>
-        </ul>
+        <h2>Build a website or app <span class="hl">without writing code</span></h2>
+        <p class="lead">Drag blocks onto a canvas, connect your own data, and publish a live site with one click.</p>
+
+        <div class="mock" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i><span>appforge.app / builder</span></div>
+          <div class="body">
+            <div class="m-left">
+              <b></b><b></b><b></b><b></b>
+            </div>
+            <div class="m-canvas">
+              <div class="m-nav"></div>
+              <div class="m-hero">
+                <span class="l1"></span><span class="l2"></span><span class="pill"></span>
+              </div>
+              <div class="m-cards"><em></em><em></em><em></em></div>
+              <svg class="cursor" viewBox="0 0 24 24" width="26" height="26"><path d="M4 3l16 7-7 2-2 7z" fill="#fff" stroke="#15162b" stroke-width="1.5" stroke-linejoin="round" /></svg>
+            </div>
+            <div class="m-right"><b></b><b></b><b class="s"></b><i></i></div>
+          </div>
+          <div class="float f1">🧩 Drag &amp; drop</div>
+          <div class="float f2">🚀 Published</div>
+        </div>
+
+        <ol class="steps">
+          <li><strong>Pick</strong> a template</li>
+          <li><strong>Customise</strong> by dragging</li>
+          <li><strong>Publish</strong> and share</li>
+        </ol>
       </aside>
     <main class="auth">
       <h1>{{ register ? 'Create your account' : 'Welcome back' }}</h1>
@@ -69,11 +91,42 @@ import { errorMessage } from '../core/errors';
   `,
   styles: `
     .split { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
-    .brand { color: #fff; padding: 56px; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: radial-gradient(circle at 20% 15%, #8b6bff, transparent 55%), radial-gradient(circle at 85% 85%, #ff6b9d, transparent 55%), #4a2fd0; }
+    .brand { position: relative; overflow: hidden; color: #fff; padding: 48px 56px; display: flex; flex-direction: column; justify-content: center; gap: 18px; background: radial-gradient(circle at 15% 10%, rgba(109,74,255,.55), transparent 50%), radial-gradient(circle at 90% 95%, rgba(56,189,248,.28), transparent 50%), #0f1024; }
+    .brand::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(#000, transparent 85%); pointer-events: none; }
+    .brand > * { position: relative; }
     .logo { font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
-    .mark { width: 36px; height: 36px; border-radius: 10px; background: rgba(255,255,255,.2); display: grid; place-items: center; }
-    .brand h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2; margin: 12px 0; letter-spacing: -0.02em; }
-    .brand ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 1.05rem; opacity: .95; }
+    .mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg,#8b6bff,#ff6b9d); display: grid; place-items: center; }
+    .brand h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); line-height: 1.12; margin: 10px 0 0; letter-spacing: -0.03em; }
+    .hl { background: linear-gradient(90deg,#a78bfa,#38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0; max-width: 460px; color: #b9bbd9; line-height: 1.55; }
+    .mock { position: relative; margin: 14px 0 6px; max-width: 520px; border-radius: 16px; background: #181a36; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+    .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .bar i { width: 9px; height: 9px; border-radius: 50%; background: #475075; }
+    .bar i:nth-child(1) { background: #ff6b6b; } .bar i:nth-child(2) { background: #fbbf24; } .bar i:nth-child(3) { background: #34d399; }
+    .bar span { margin-left: 10px; font-size: .7rem; color: #8b8fb5; }
+    .body { display: grid; grid-template-columns: 54px 1fr 70px; gap: 10px; padding: 12px; }
+    .m-left, .m-right { display: grid; gap: 8px; align-content: start; }
+    .m-left b { height: 34px; border-radius: 8px; background: rgba(139,107,255,.25); border: 1px solid rgba(139,107,255,.4); }
+    .m-right b { height: 10px; border-radius: 4px; background: rgba(255,255,255,.14); }
+    .m-right b.s { width: 60%; }
+    .m-right i { height: 26px; border-radius: 6px; background: #6d4aff; }
+    .m-canvas { position: relative; background: #fff; border-radius: 10px; overflow: hidden; min-height: 190px; }
+    .m-nav { height: 16px; background: #15162b; }
+    .m-hero { height: 86px; padding: 14px; display: grid; gap: 7px; align-content: center; background: linear-gradient(120deg,#6d4aff,#0ea5e9); }
+    .m-hero span { display: block; height: 8px; border-radius: 4px; background: rgba(255,255,255,.85); }
+    .m-hero .l1 { width: 62%; height: 11px; } .m-hero .l2 { width: 40%; opacity: .6; } .m-hero .pill { width: 34px; height: 12px; border-radius: 99px; background: #fff; }
+    .m-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; padding: 10px; }
+    .m-cards em { height: 48px; border-radius: 8px; background: #f1f2fb; border: 1px solid #e4e6f5; }
+    .cursor { position: absolute; right: 36px; bottom: 28px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); animation: nudge 3.2s ease-in-out infinite; }
+    .float { position: absolute; padding: 7px 12px; font-size: .78rem; font-weight: 700; border-radius: 99px; color: #15162b; background: #fff; box-shadow: 0 12px 30px rgba(0,0,0,.35); animation: bob 4s ease-in-out infinite; }
+    .f1 { top: 52px; left: -18px; } .f2 { bottom: 22px; right: -14px; animation-delay: -2s; }
+    @keyframes bob { 50% { transform: translateY(-8px); } }
+    @keyframes nudge { 50% { transform: translate(-26px, -22px); } }
+    .steps { list-style: none; counter-reset: s; display: flex; gap: 22px; margin: 8px 0 0; padding: 0; color: #b9bbd9; font-size: .9rem; flex-wrap: wrap; }
+    .steps li { counter-increment: s; display: flex; align-items: center; gap: 8px; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: .75rem; font-weight: 700; color: #fff; background: rgba(139,107,255,.45); }
+    .steps strong { color: #fff; }
+    @media (prefers-reduced-motion: reduce) { .cursor, .float { animation: none; } }
     .auth { align-self: center; justify-self: center; width: min(380px, 90%); padding: 24px 0; animation: fade-up .4s both; }
     h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; }
     .sub { color: var(--muted); margin: 6px 0 24px; }
