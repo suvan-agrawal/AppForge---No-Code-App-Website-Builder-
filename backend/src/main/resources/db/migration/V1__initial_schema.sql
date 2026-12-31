@@ -46,11 +46,11 @@ CREATE TABLE data_records (
 );
 CREATE INDEX idx_data_records_collection ON data_records (collection_id);
 
-CREATE TABLE asset (
+CREATE TABLE assets (
     id           VARCHAR(32)  PRIMARY KEY,
     project_id   BIGINT       NOT NULL,
     content_type VARCHAR(50)  NOT NULL,
     data         BYTEA        NOT NULL,
     created_at   TIMESTAMP(6) WITH TIME ZONE NOT NULL
 );
-CREATE INDEX idx_asset_project ON asset (project_id);
+CREATE INDEX idx_assets_project ON assets (project_id);
