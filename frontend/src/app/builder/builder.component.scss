@@ -342,8 +342,36 @@
   color: var(--muted);
   background: var(--brand-soft);
   border-bottom: 1px solid var(--line);
+}
 
-  @media (max-width: 900px) {
+@media (max-width: 900px) {
+  .small-screen {
     display: block;
+  }
+
+  .toolbar {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .workspace {
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .canvas {
+    order: -1;
+    flex: none;
+    min-height: 70vh;
+    padding: 16px 0 24px;
+  }
+
+  .left,
+  .right {
+    width: auto;
+    flex: none;
+    max-height: 45vh;
   }
 }

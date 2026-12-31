@@ -42,7 +42,7 @@ interface Box {
     .shield { position: fixed; inset: 0; z-index: 1000; }
     .spot {
       position: fixed; z-index: 1001; border-radius: 12px; pointer-events: none;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62), 0 0 0 3px var(--brand);
+      box-shadow: 0 0 0 9999px var(--scrim), 0 0 0 3px var(--brand);
     }
     .tip {
       position: fixed; z-index: 1002; width: 304px; color: var(--ink);       background: var(--glass-deep); border: 1px solid var(--line-strong); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-radius: 16px; padding: 24px;

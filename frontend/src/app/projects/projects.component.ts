@@ -197,7 +197,7 @@ const GRADIENTS = [
     .start { background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 24px; backdrop-filter: var(--blur); }
     .shead { display: flex; justify-content: space-between; margin-bottom: 8px; }
     .shead span { color: var(--muted); font-size: .875rem; }
-    .bar { height: 8px; background: rgba(255,255,255,.1); border-radius: 8px; overflow: hidden; }
+    .bar { height: 8px; background: var(--line); border-radius: 8px; overflow: hidden; }
     .bar i { display: block; height: 100%; background: var(--brand); transition: width .3s; }
     .start ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; font-size: .875rem; }
     .start li { display: flex; gap: 8px; align-items: center; }
@@ -229,7 +229,7 @@ const GRADIENTS = [
     .pcard { background: var(--glass); border: 1px solid var(--line); border-radius: 8px; padding: 8px; overflow: hidden; backdrop-filter: var(--blur); transition: border-color .12s; }
     .pcard:hover { border-color: var(--line-strong); }
     .pthumb { border-radius: 8px; height: 112px; display: grid; place-items: center; position: relative; text-decoration: none; color: rgba(255,255,255,.9); font-size: 2.5rem; font-weight: 600; }
-    .live { position: absolute; top: 8px; right: 8px; font-style: normal; font-size: .75rem; font-weight: 600; background: rgba(8,9,14,.7); color: var(--ok); padding: 0 8px; border-radius: 8px; }
+    .live { position: absolute; top: 8px; right: 8px; font-style: normal; font-size: .75rem; font-weight: 600; background: var(--glass-strong); border: 1px solid var(--line); color: var(--ok); padding: 0 8px; border-radius: 8px; }
     .pbody { display: grid; gap: 8px; padding: 16px 8px 8px; }
     .pname { font-weight: 600; color: var(--ink); text-decoration: none; }
     .pbody small { color: var(--muted); }
@@ -250,7 +250,7 @@ const GRADIENTS = [
     @media (max-width: 640px) { .top, main, .hero { padding-left: 16px; padding-right: 16px; } .hero { padding-top: 32px; } }
     .error { color: var(--danger); }
     .muted { color: var(--muted); }
-    .backdrop { position: fixed; inset: 0; background: rgba(4,5,10,.6); z-index: 20; }
+    .backdrop { position: fixed; inset: 0; background: var(--scrim); z-index: 20; }
     .modal { position: fixed; z-index: 21; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(432px, 92vw); background: var(--glass-deep); border: 1px solid var(--line-strong); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); display: grid; gap: 16px; }
     .mthumb { height: 150px; border-radius: 8px; display: grid; place-items: center; font-size: 2.4rem; overflow: hidden; }
     .mthumb img { width: 100%; height: 100%; object-fit: cover; }
