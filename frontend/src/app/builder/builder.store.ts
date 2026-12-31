@@ -45,6 +45,11 @@ export class BuilderStore {
   readonly notice = signal<string | null>(null);
   /** Pages of the open project; the properties panel uses them for link pickers. */
   readonly pages = signal<PageSummary[]>([]);
+  /** Open project id; needed for uploading images. */
+  readonly projectId = signal(0);
+
+  /** Path of the page a visitor clicked a link to in Preview; the builder page reacts by opening it. */
+  readonly navRequest = signal<{ path: string } | null>(null);
 
   readonly dragging = signal<DragPayload | null>(null);
   readonly dropTarget = signal<DropTarget | null>(null);
@@ -207,6 +212,24 @@ export class BuilderStore {
       return true;
     });
     this.lastEdit = null;
+  }
+
+  /** Live resize while dragging a handle: one undo step per gesture (edits within 1s merge). */
+  resize(id: string, patch: Record<string, unknown>): void {
+    const now = Date.now();
+    const same = this.lastEdit && this.lastEdit.id === id && this.lastEdit.key === '@resize';
+    const coalesce = !!same && now - this.lastEdit!.at < COALESCE_MS;
+    const ok = this.commit((draft) => {
+      const node = findNode(draft, id);
+      if (!node) {
+        return false;
+      }
+      node.props = { ...node.props, ...patch };
+      return true;
+    }, coalesce);
+    if (ok) {
+      this.lastEdit = { id, key: '@resize', at: now };
+    }
   }
 
   // ---------- undo / redo ----------

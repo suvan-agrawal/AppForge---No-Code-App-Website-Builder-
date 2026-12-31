@@ -30,7 +30,7 @@ describe('page links', () => {
   it('keeps normal URLs and neutralises page: links in the editor', () => {
     expect(resolveHref('https://example.com')).toBe('https://example.com');
     expect(resolveHref('/contact')).toBe('/contact');
-    expect(resolveHref(`${PAGE_LINK_PREFIX}about`)).toBe('#');
+    expect(resolveHref(`${PAGE_LINK_PREFIX}about`)).toBe('#page:about');
   });
 
   it('turns page: links into /site/<slug>/<path> on a published site', () => {

@@ -44,6 +44,13 @@ export class ApiService {
     return this.http.put<PageDetail>(`/api/projects/${projectId}/pages/${pageId}`, { content });
   }
 
+  /** Uploads a picture from the user's device; resolves to a URL like /api/assets/<id>. */
+  uploadAsset(projectId: number, file: File): Observable<{ url: string }> {
+    const form = new FormData();
+    form.append('file', file, file.name);
+    return this.http.post<{ url: string }>(`/api/projects/${projectId}/assets`, form);
+  }
+
   renamePage(projectId: number, pageId: number, name: string): Observable<PageDetail> {
     return this.http.put<PageDetail>(`/api/projects/${projectId}/pages/${pageId}`, { name });
   }

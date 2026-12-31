@@ -3,7 +3,7 @@
  * 'collection' = pick one of the project's data collections; 'field' = pick a field of the collection
  * chosen in the prop named by `fieldOf`.
  */
-export type FieldKind = 'text' | 'textarea' | 'number' | 'color' | 'optcolor' | 'select' | 'link' | 'links' | 'collection' | 'field';
+export type FieldKind = 'text' | 'textarea' | 'number' | 'color' | 'optcolor' | 'select' | 'link' | 'links' | 'collection' | 'field' | 'image' | 'images';
 
 export interface FieldDef {
   key: string;
@@ -80,7 +80,7 @@ export const COMPONENTS: ComponentDef[] = [
     defaults: () => ({ src: 'https://placehold.co/600x300', alt: 'Placeholder image',     width: 100, align: 'center', radius: 0 }),
     fields: [
           { key: 'radius', label: 'Rounded corners (px)', kind: 'number', min: 0, max: 200 },
-      { key: 'src', label: 'Image URL', kind: 'text' },
+      { key: 'src', label: 'Image', kind: 'image', hint: 'Upload from your device, paste a screenshot (Ctrl+V), or type a link' },
       { key: 'alt', label: 'Alt text', kind: 'text', hint: 'Describe the image for screen readers and SEO' },
       { key: 'width', label: 'Width (%)', kind: 'number', min: 5, max: 100 },
       { key: 'align', label: 'Alignment', kind: 'select', options: ALIGN },
@@ -205,7 +205,7 @@ export const COMPONENTS: ComponentDef[] = [
       { key: 'subheading', label: 'Subheading', kind: 'textarea' },
       { key: 'buttonLabel', label: 'Button label', kind: 'text', hint: 'Leave empty to hide the button' },
       { key: 'buttonLink', label: 'Button link', kind: 'link' },
-      { key: 'image', label: 'Picture URL', kind: 'text', hint: 'Optional picture shown beside or under the text' },
+      { key: 'image', label: 'Picture', kind: 'image', hint: 'Optional picture shown beside or under the text' },
       { key: 'background', label: 'Background', kind: 'color' },
       { key: 'background2', label: 'Gradient to', kind: 'optcolor' },
       { key: 'color', label: 'Text colour', kind: 'color' },
@@ -307,7 +307,7 @@ export const COMPONENTS: ComponentDef[] = [
     }),
     fields: [
       { key: 'title', label: 'Heading', kind: 'text' },
-      { key: 'images', label: 'Image URLs', kind: 'textarea', hint: 'One image link per line' },
+      { key: 'images', label: 'Images', kind: 'images', hint: 'One image link per line; use Upload to add pictures from your device' },
       { key: 'columns', label: 'Columns', kind: 'number', min: 1, max: 4 },
       { key: 'radius', label: 'Rounded corners (px)', kind: 'number', min: 0, max: 60 },
       { key: 'background', label: 'Background', kind: 'color' },
@@ -388,7 +388,8 @@ export function resolveHref(url: string, siteSlug: string | null = null): string
     return url;
   }
   if (siteSlug === null) {
-    return '#';
+    // Keep the target in the hash so Preview can still switch to that page
+    return `#${url}`;
   }
   const path = url.slice(PAGE_LINK_PREFIX.length);
   return `/site/${encodeURIComponent(siteSlug)}/${encodeURIComponent(path)}`;
