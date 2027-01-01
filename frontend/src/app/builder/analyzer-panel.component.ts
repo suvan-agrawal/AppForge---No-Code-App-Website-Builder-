@@ -32,23 +32,23 @@ import { DataStore } from './data.store';
   `,
   styles: `
     :host { position: fixed; inset: 0; z-index: 40; }
-    .backdrop { position: absolute; inset: 0; background: rgba(20,20,43,.35); }
-    .panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(380px, 94vw); background: #fff; padding: 20px; overflow-y: auto; box-shadow: var(--shadow-lg); animation: fade-up .2s both; }
+    .backdrop { position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(6px); }
+    .panel { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(384px, 94vw); box-sizing: border-box; border-radius: 16px; background: var(--glass-deep); border: 1px solid var(--line-strong); padding: 24px; overflow-y: auto; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); }
     header { display: flex; justify-content: space-between; align-items: center; }
     h2 { margin: 0; }
-    .x { border: 0; background: none; font-size: 1.1rem; cursor: pointer; }
-    .score { margin: 16px 0; display: flex; align-items: baseline; gap: 6px; color: #dc2626; }
+    .x { border: 0; background: none; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
+    .score { margin: 16px 0; display: flex; align-items: baseline; gap: 8px; color: var(--danger); }
     .score strong { font-size: 3rem; }
-    .score.mid { color: #d97706; }
-    .score.good { color: #059669; }
+    .score.mid { color: #fbbf24; }
+    .score.good { color: var(--ok); }
     ul { list-style: none; padding: 0; display: grid; gap: 8px; }
     li { padding: 10px 12px; border-radius: 10px; font-size: .88rem; border-left: 4px solid; }
     li.click { cursor: pointer; }
     li.click:hover { filter: brightness(.97); }
-    li.error { background: #fef2f2; border-color: #dc2626; }
-    li.warning { background: #fffbeb; border-color: #f59e0b; }
-    li.tip { background: #eff6ff; border-color: #3b82f6; }
-    .ok { color: #059669; font-weight: 600; }
+    li.error { background: rgba(255,107,122,.14); border-color: #ff6b7a; }
+    li.warning { background: rgba(251,191,36,.14); border-color: #fbbf24; }
+    li.tip { background: rgba(56,189,248,.14); border-color: #38bdf8; }
+    .ok { color: var(--ok); font-weight: 600; }
     .hint { color: var(--muted); font-size: .78rem; }
   `,
 })

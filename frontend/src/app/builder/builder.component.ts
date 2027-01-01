@@ -20,6 +20,7 @@ import { PropertiesComponent } from './properties.component';
 import { ROOT_ID } from './tree-utils';
 import { AnalyzerPanelComponent } from './analyzer-panel.component';
 import { ThemePanelComponent } from './theme-panel.component';
+import { ThemeToggleComponent } from '../core/theme-toggle.component';
 import { readTheme, themeStyle } from './theme';
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error';
@@ -29,7 +30,7 @@ const AUTOSAVE_DELAY_MS = 2500;
 @Component({
   selector: 'app-builder',
   standalone: true,
-  imports: [RouterLink, IconComponent, TourComponent, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent],
+  imports: [RouterLink, IconComponent, TourComponent, NodeComponent, PaletteComponent, PropertiesComponent, DataManagerComponent, AnalyzerPanelComponent, ThemePanelComponent, ThemeToggleComponent],
   providers: [BuilderStore, DataStore], // one store per open builder, destroyed with it
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',

@@ -61,25 +61,25 @@ import { ROOT_ID } from './tree-utils';
   `,
   styles: `
     :host { position: fixed; inset: 0; z-index: 40; }
-    .backdrop { position: absolute; inset: 0; background: rgba(20,20,43,.35); }
-    .panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(380px, 94vw); background: #fff; padding: 20px; overflow-y: auto; box-shadow: var(--shadow-lg); animation: fade-up .2s both; }
+    .backdrop { position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(6px); }
+    .panel { position: absolute; right: 16px; top: 16px; bottom: 16px; width: min(384px, 94vw); box-sizing: border-box; border-radius: 16px; background: var(--glass-deep); border: 1px solid var(--line-strong); padding: 24px; overflow-y: auto; box-shadow: var(--shadow-lg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); color: var(--ink); }
     header { display: flex; justify-content: space-between; align-items: center; }
     h2 { margin: 0; }
     h3 { margin: 18px 0 8px; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-    .x { border: 0; background: none; font-size: 1.1rem; cursor: pointer; }
+    .x { border: 0; background: none; color: var(--ink); font-size: 1.1rem; cursor: pointer; }
     .hint { color: var(--muted); font-size: .8rem; }
     .presets { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    .preset { display: grid; gap: 6px; justify-items: center; padding: 8px 4px; background: #fff; border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: .8rem; cursor: pointer; transition: transform .15s, border-color .15s; }
+    .preset { display: grid; gap: 6px; justify-items: center; padding: 8px; background: var(--glass); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: .8rem; cursor: pointer; transition: transform .15s, border-color .15s; }
     .preset:hover { transform: translateY(-2px); border-color: var(--brand); }
     .swatch { width: 100%; height: 36px; border-radius: 8px; border: 1px solid var(--line); display: grid; place-items: center; }
     .swatch i { width: 40%; height: 10px; border-radius: 99px; }
     .field { display: grid; gap: 4px; margin-bottom: 12px; font-size: .82rem; }
-    .field span { color: #475569; font-weight: 600; }
-    input[type='color'] { padding: 2px; height: 34px; width: 100%; box-sizing: border-box; }
-    select { font: inherit; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .field span { color: var(--muted); font-weight: 600; }
+    input[type='color'] { padding: 2px; height: 32px; width: 100%; box-sizing: border-box; border: 1px solid var(--line);     border-radius: 8px; background: var(--field-bg); }
+        select { font: inherit; padding: 8px; color: var(--ink); border: 1px solid var(--line); background: var(--field-bg); border-radius: 8px; }
     .all { width: 100%; margin-top: 8px; }
-    .msg { color: #059669; font-weight: 600; font-size: .85rem; }
-    .msg.err { color: #dc2626; }
+    .msg { color: var(--ok); font-weight: 600; font-size: .85rem; }
+    .msg.err { color: var(--danger); }
   `,
 })
 export class ThemePanelComponent {

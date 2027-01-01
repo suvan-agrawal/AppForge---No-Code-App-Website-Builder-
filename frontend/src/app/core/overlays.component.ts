@@ -68,13 +68,15 @@ import { ToastService } from './toast.service';
       gap: 10px;
       min-width: 220px;
       max-width: 360px;
-      padding: 10px 12px;
-      background: #1b1535;
-      color: #fff;
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg, 0 12px 32px rgba(20, 10, 60, 0.28));
-      font-size: 0.88rem;
-      animation: fade-up 0.2s both;
+      padding: 16px;
+      background: var(--glass-deep);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      color: var(--ink);
+      border-radius: 8px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.875rem;
     }
     .dot {
       width: 8px;
@@ -89,7 +91,7 @@ import { ToastService } from './toast.service';
     .toast button {
       background: none;
       border: 0;
-      color: #cbd5e1;
+      color: var(--muted);
       font-size: 1.1rem;
       cursor: pointer;
       line-height: 1;
@@ -100,22 +102,25 @@ import { ToastService } from './toast.service';
       z-index: 1900;
       display: grid;
       place-items: center;
-      background: rgba(20, 10, 60, 0.45);
-      backdrop-filter: blur(3px);
+      background: var(--scrim);
+      backdrop-filter: blur(8px);
     }
     .dlg {
-      width: min(420px, 92vw);
-      padding: 22px;
-      background: #fff;
+      width: min(432px, 92vw);
+      padding: 24px;
+      color: var(--ink);
+      background: var(--glass-deep);
+      border: 1px solid var(--line-strong);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
       border-radius: 16px;
-      box-shadow: 0 24px 60px rgba(20, 10, 60, 0.35);
-      animation: fade-up 0.18s both;
+      box-shadow: var(--shadow-lg);
     }
-    h3 { margin: 0 0 6px; }
-    p { margin: 0 0 14px; color: var(--muted, #64748b); font-size: 0.92rem; line-height: 1.45; }
-    .field-input { width: 100%; box-sizing: border-box; margin-bottom: 14px; }
+    h3 { margin: 0 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .field-input { width: 100%; box-sizing: border-box; margin-bottom: 16px; }
     .actions { display: flex; justify-content: flex-end; gap: 8px; }
-    .danger { background: #dc2626; }
+    .danger { background: var(--danger); }
   `,
 })
 export class AppOverlaysComponent {

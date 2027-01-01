@@ -42,18 +42,12 @@ interface Box {
     .shield { position: fixed; inset: 0; z-index: 1000; }
     .spot {
       position: fixed; z-index: 1001; border-radius: 12px; pointer-events: none;
-      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.62), 0 0 0 3px var(--brand);
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      animation: pulse 1.8s ease-in-out infinite;
+      box-shadow: 0 0 0 9999px var(--scrim), 0 0 0 3px var(--brand);
     }
-    @keyframes pulse { 50% { outline: 6px solid rgba(109, 74, 255, 0.25); } }
     .tip {
-      position: fixed; z-index: 1002; width: 300px; background: #fff; border-radius: 14px; padding: 16px 18px;
-      box-shadow: var(--shadow-lg, 0 20px 50px rgba(0, 0, 0, 0.3));
-      transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1), left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      animation: pop 0.25s ease-out;
-    }
-    @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+      position: fixed; z-index: 1002; width: 304px; color: var(--ink);       background: var(--glass-deep); border: 1px solid var(--line-strong); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border-radius: 16px; padding: 24px;
+            box-shadow: var(--shadow-lg);
+          }
     .count { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
     h4 { margin: 4px 0 6px; font-size: 1.05rem; }
     p { margin: 0 0 12px; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }

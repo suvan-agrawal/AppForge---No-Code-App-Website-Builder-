@@ -47,24 +47,24 @@ import { COMPONENTS } from './component-registry';
     .hint { margin: 0; font-size: 0.78rem; color: var(--muted); }
     .none { margin-top: 14px; }
     .search {
-      width: 100%; box-sizing: border-box; margin-top: 12px; padding: 9px 12px; font: inherit; font-size: 0.85rem;
-      border: 1px solid var(--line); border-radius: 10px; background: #f6f7fc; outline: none;
+      width: 100%; box-sizing: border-box; margin-top: 12px;       padding: 8px 16px; font: inherit; font-size: 0.85rem; color: var(--ink);
+            border: 1px solid var(--line); border-radius: 12px; background: var(--field-bg); outline: none;
       transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .search:focus { border-color: var(--brand); background: #fff; box-shadow: 0 0 0 3px var(--brand-soft); }
+          .search:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
     .items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .item {
       display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 6px 10px;
-      background: #fff; border: 1px solid var(--line); border-radius: 12px;
-      font: inherit; font-size: 0.78rem; font-weight: 600; color: var(--ink); cursor: grab;
-      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      background: var(--glass); border: 1px solid var(--line);       border-radius: 8px;
+            font: inherit; font-size: 0.78rem; font-weight: 500; color: var(--ink); cursor: grab;
+            transition: border-color 0.12s, background 0.12s;
     }
-    .item:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(109, 74, 255, 0.15); }
-    .item:hover .icon { background: var(--gradient); color: #fff; }
+          .item:hover { border-color: var(--brand); background: var(--glass-strong); }
+          .item:hover .icon { background: var(--brand); color: #fff; }
     .item:active { cursor: grabbing; }
     .icon {
       color: var(--brand); display: inline-grid; place-items: center; width: 40px; height: 40px;
-      border-radius: 11px; background: var(--brand-soft); transition: background 0.15s, color 0.15s;
+      border-radius: 8px; background: var(--brand-soft); transition: background 0.12s, color 0.12s;
     }
   `,
 })

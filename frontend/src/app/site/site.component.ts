@@ -50,8 +50,8 @@ export function pickPage<T extends { path: string }>(pages: T[], path: string | 
     }
   `,
   styles: `
-    .page { max-width: 1100px; margin: 0 auto; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
-    .msg { text-align: center; padding: 80px 16px; color: #334155; font-family: sans-serif; }
+    .page { max-width: 1100px; margin: 0 auto; background: #fff; color: #14142b; min-height: 100vh; display: flex; flex-direction: column; }
+    .msg { text-align: center; padding: 80px 16px; color: var(--ink); font-family: sans-serif; }
   `,
 })
 export class SiteComponent implements OnInit {
